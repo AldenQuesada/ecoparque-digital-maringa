@@ -24,7 +24,7 @@ const PAGINAS = {
 };
 // metadados de cada página (prévia no WhatsApp, Instagram e buscadores)
 const SITE = {
-  inicio: { arq: 'index.html', titulo: 'Ecoparque Digital Maringá', desc: 'Proposta cidadã para um data center ao lado do aeroporto de Maringá: energia nova, quase sem água, nascentes protegidas e painel público. Veja em 2 minutos.' },
+  inicio: { arq: 'index.html', titulo: 'Ecoparque Digital Maringá', desc: 'Proposta cidadã para um data center ao lado do aeroporto de Maringá: energia de usinas contratadas, zero água da cidade, nascentes protegidas e painel público. Veja em 2 minutos.' },
   mapa: { arq: 'mapa.html', titulo: 'Mapa 3D · Ecoparque Digital Maringá', desc: 'O terreno, as proteções e os planos de ruído, energia e água em 3D, com simuladores e comparação lado a lado com casos reais.' },
   documento: { arq: 'documento.html', titulo: 'Documento da live · Ecoparque Digital Maringá', desc: 'Cada crítica aos data centers com a resposta, os números, o exemplo de fora e o que Maringá aplica.' },
   estudo: { arq: 'estudo.html', titulo: 'Estudo econômico · Ecoparque Digital Maringá', desc: 'Quanto Maringá ganha com o data center, em reais: receita por ano, compras locais na obra e empregos.' },

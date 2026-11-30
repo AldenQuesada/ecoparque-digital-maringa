@@ -8,7 +8,7 @@ const OUT = path.join(ROOT, 'og');
 fs.mkdirSync(OUT, { recursive: true });
 
 const CARTOES = {
-  inicio: { img: 'onde-fica', olho: 'Proposta cidadã · Maringá, PR', t: 'Data center sim, com garantias', s: 'Ao lado do aeroporto, a ~2,6 km das casas. Energia nova, quase sem água e painel público.' },
+  inicio: { img: 'onde-fica', olho: 'Proposta cidadã · Maringá, PR', t: 'Data center sim, com garantias', s: 'Ao lado do aeroporto, a ~2,6 km das casas. Energia de usinas contratadas, zero água da cidade e painel público.' },
   mapa: { img: 'terreno', olho: 'Mapa 3D interativo', t: 'Veja o Ecoparque em 3D', s: 'O terreno, as proteções, os planos de ruído, energia e água e os simuladores.' },
   documento: { img: 'silencio', olho: 'Documento da live', t: 'Cada crítica, com a resposta', s: 'Os números, o exemplo de fora e o que Maringá aplica, com as fontes.' },
   estudo: { img: 'calor', olho: 'Estudo econômico', t: 'Quanto fica em Maringá', s: 'De R$ 9 a 38 milhões por ano, conforme as cláusulas do contrato.' },

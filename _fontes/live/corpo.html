@@ -188,14 +188,14 @@ body.notas .np{display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh;p
     <div class="nums">
       <div><b>~2,6 km</b><span>até as casas mais próximas, em bairros de Paiçandu</span></div>
       <div><b>&lt; 20 dB(A)</b><span>de ruído estimado na casa mais próxima; o contrato limita a 40</span></div>
-      <div><b>0,05 L/kWh</b><span>teto de água no ano, o limite da Lei do Redata; sem torre de água</span></div>
+      <div><b>0 litro</b><span>de água da cidade no resfriamento: ele usa a chuva guardada nas cisternas</span></div>
       <div><b>10 MW</b><span>na fase 1, com teto de 30 MW no terreno</span></div>
     </div>
   </div>
   <aside class="nota"><ul>
     <li>Os quatro números que resumem tudo: distância, ruído, água e tamanho.</li>
     <li>Ruído: menos de 20 dB(A) estimados na casa mais próxima; o contrato põe o limite em 40.</li>
-    <li>Água: teto de 0,05 litro por kWh, o limite da Lei do Redata. Sem torre de água.</li>
+    <li>Água: nenhum litro da cidade. O resfriamento usa a chuva guardada nas cisternas, sem torre de água.</li>
   </ul></aside>
 </section>
 
@@ -222,8 +222,8 @@ body.notas .np{display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh;p
     <div class="caso"><span class="tag">Som</span><h3>Great Oak, Virgínia</h3><p>Zumbido grave e constante desde 2022. Casas a ~200 m.</p><p class="em"><b>Em Maringá</b>Casas a ~2.600 m, morro de terra, muro e cinturão verde</p></div>
     <div class="caso"><span class="tag">Som</span><h3>Chandler, Arizona</h3><p>Zumbido do ar-condicionado industrial, pior à noite. Regras novas só em 2023.</p><p class="em"><b>Em Maringá</b>Estudo de ruído antes da licença, limite no contrato e medição pública</p></div>
     <div class="caso"><span class="tag">Energia e ar</span><h3>Memphis, Tennessee</h3><p>Turbinas a gás no próprio terreno. Moradores relatam falta de ar e cheiro de gás.</p><p class="em"><b>Em Maringá</b>Sem gás: usina renovável nova contratada antes</p></div>
-    <div class="caso"><span class="tag">Rede elétrica</span><h3>Irlanda, região de Dublin</h3><p>22% da eletricidade do país em 2024. Novas ligações travadas desde 2021.</p><p class="em"><b>Em Maringá</b>7 a 8% do consumo da cidade na fase 1; teto de 30 MW</p></div>
-    <div class="caso"><span class="tag">Água</span><h3>Querétaro, México</h3><p>Aquífero em déficit, sem estudo de impacto e sem dados públicos de água.</p><p class="em"><b>Em Maringá</b>Circuito fechado, chuva primeiro, conta de água publicada</p></div>
+    <div class="caso"><span class="tag">Rede elétrica</span><h3>Irlanda, região de Dublin</h3><p>22% da eletricidade do país em 2024. Novas ligações travadas desde 2021.</p><p class="em"><b>Em Maringá</b>100% de usinas novas contratadas; teto de 30 MW</p></div>
+    <div class="caso"><span class="tag">Água</span><h3>Querétaro, México</h3><p>Aquífero em déficit, sem estudo de impacto e sem dados públicos de água.</p><p class="em"><b>Em Maringá</b>Circuito fechado, só água da chuva, conta de água publicada</p></div>
     <div class="caso"><span class="tag">Calor</span><h3>Estudo global de 2026</h3><p>Preprint estima ~2 °C a mais na superfície em volta de data centers de IA.</p><p class="em"><b>Em Maringá</b>Calor reaproveitado (10 a 30%), cinturão verde, casas a 2,6 km</p></div>
   </div>
   <aside class="nota"><ul>
@@ -236,24 +236,25 @@ body.notas .np{display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh;p
 <section class="s dz" data-t="Água">
   <div class="txt">
     <p class="diz"><small>O que dizem</small><s>vai gastar quase 1 milhão de litros por dia</s></p>
-    <div class="e"><small>O que é</small><b>~15 mil L/dia</b><p>no máximo, na média do ano: cerca de 45 vezes menos. O milhão vale para data center com torre de água, que aqui é proibida. O limite é 0,05 litro por kWh (Lei do Redata).</p></div>
+    <div class="e"><small>O que é</small><b>0 litro da cidade</b><p>O resfriamento usa a chuva guardada nas cisternas: os telhados captam ~20 milhões de litros por ano, mais de 3 vezes o que ele usa. O milhão por dia vale para data center com torre de água, que aqui é proibida.</p></div>
   </div>
   <div class="fig"><img src="img/historia/agua.webp" alt="" loading="lazy"></div>
   <aside class="nota"><ul>
-    <li>~15 mil litros por dia na média do ano, no máximo; de 7 a 23 m³ por dia conforme a estação.</li>
-    <li>Circuito fechado, sem torre de água. Chuva primeiro: ~20 mil m³ captáveis por ano.</li>
-    <li>Em racionamento, nada da rede vai para o resfriamento.</li>
+    <li>Nenhum litro da rede da cidade vai para o resfriamento, com ou sem racionamento.</li>
+    <li>Circuito fechado, sem torre de água. A reposição, de 7 a 23 m³ por dia conforme a estação, vem da chuva: ~20 mil m³ captados por ano contra até ~6 mil m³ de uso.</li>
+    <li>Reúso e poço ficam só de reserva. Teto de 0,05 L/kWh (Lei do Redata).</li>
   </ul></aside>
 </section>
 
 <section class="s dz" data-t="Energia">
   <div class="txt">
     <p class="diz"><small>O que dizem</small><s>vai faltar luz e a conta vai subir</s></p>
-    <div class="e"><small>O que é</small><b>7 a 8%</b><p>do consumo médio de Maringá na fase 1, coberto por usina renovável nova contratada antes de ligar. Linha e subestação pagas pelo investidor. Teto de 30 MW.</p></div>
+    <div class="e"><small>O que é</small><b>100% contratada</b><p>de usinas novas, contratadas antes de ligar: ~20% da solar dos maringaenses e o resto de eólica, hidrelétrica e bagaço de cana. Não usa a energia que a cidade consome hoje. Linha e subestação pagas pelo investidor.</p></div>
   </div>
   <div class="fig"><img src="img/historia/energia.webp" alt="" loading="lazy"></div>
   <aside class="nota"><ul>
-    <li>Gás natural fica de fora. Usina nova contratada antes de ligar.</li>
+    <li>Fase 1: ~6 MW médios de eólica, ~2 de hidrelétrica, ~2 de bagaço e ~2,4 da solar dos maringaenses (divisão ilustrativa; a real sai dos preços).</li>
+    <li>Gás natural fica de fora. Tudo contratado antes de ligar.</li>
     <li>O estudo da Copel publicado antes da assinatura.</li>
     <li>No Brasil o gargalo é a fila da transmissão, não a falta de energia.</li>
   </ul></aside>
@@ -409,7 +410,7 @@ body.notas .np{display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh;p
     <div>
       <p class="olho">A proposta em uma frase</p>
       <h1 style="font-size:5.2cqw">Data center sim, com essas garantias</h1>
-      <p class="lead">Energia nova, quase sem água, nascentes protegidas, silêncio para os vizinhos e um painel público que qualquer pessoa confere no celular.</p>
+      <p class="lead">Energia nova, zero água da cidade, nascentes protegidas, silêncio para os vizinhos e um painel público que qualquer pessoa confere no celular.</p>
       <p class="url">aldenquesada.github.io/ecoparque-digital-maringa</p>
     </div>
     <div class="qr">{{QR}}<p>Aponte a câmera e veja tudo</p></div>

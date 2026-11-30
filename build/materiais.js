@@ -35,8 +35,8 @@ const pagina = (css, corpo) => `<!doctype html><html><head><meta charset="utf-8"
 
 // os seis cartões "o que dizem x o que é" (mesmo texto da página de início)
 const DIZEM = [
-  { id: 'agua', tema: 'Água', diz: 'vai gastar quase 1 milhão de litros por dia', e: '~15 mil L/dia', p: 'no máximo, na média do ano: cerca de 45 vezes menos. O milhão vale para data center com torre de água, que aqui é proibida. O limite é 0,05 litro por kWh (Lei do Redata).', im: 'historia/agua.webp' },
-  { id: 'energia', tema: 'Energia', diz: 'vai faltar luz e a conta vai subir', e: '7 a 8%', p: 'do consumo médio de Maringá na fase 1, coberto por usina renovável nova contratada antes de ligar. Linha e subestação pagas pelo investidor. Teto de 30 MW.', im: 'historia/energia.webp' },
+  { id: 'agua', tema: 'Água', diz: 'vai gastar quase 1 milhão de litros por dia', e: '0 litro da cidade', p: 'O resfriamento usa a chuva guardada nas cisternas: os telhados captam ~20 milhões de litros por ano, mais de 3 vezes o que ele usa. O milhão por dia vale para data center com torre de água, que aqui é proibida.', im: 'historia/agua.webp' },
+  { id: 'energia', tema: 'Energia', diz: 'vai faltar luz e a conta vai subir', e: '100% contratada', p: 'de usinas novas, contratadas antes de ligar: ~20% da solar dos maringaenses e o resto de eólica, hidrelétrica e bagaço de cana. Não usa a energia que a cidade consome hoje. Linha e subestação pagas pelo investidor.', im: 'historia/energia.webp' },
   { id: 'calor', tema: 'Calor', diz: 'vai esquentar a cidade', e: '~0,01%', p: 'do sol que cai sobre o município: é o calor que o data center joga no ar. As casas estão a 2,6 km, e parte do calor vira peixe, hortaliça e café.', im: 'historia/calor.webp' },
   { id: 'barulho', tema: 'Barulho', diz: 'ninguém vai dormir', e: '~19 dB(A)', p: 'nas casas de Paiçandu, a 2,6 km: mais baixo que um sussurro. O contrato limita a 40 dB(A), medido ao vivo, inclusive o zumbido grave.', im: 'historia/silencio.webp' },
   { id: 'dinheiro', tema: 'Dinheiro', diz: 'só o investidor ganha', e: 'R$ 17 a 38 mi', p: 'por ano ficam em Maringá com as cláusulas certas, mais R$ 58 a 116 milhões na obra. E a cidade é sócia, pela Maringá Data e Tecnologia, com veto nas decisões estratégicas.', im: 'historia/terreno.webp' },
@@ -78,7 +78,7 @@ h1{font-size:118px;margin-top:22px}
   `<img class="bg" src="${img('historia/final.webp')}"><div class="v"></div>
 <div class="c"><div class="m">${marca}Ecoparque Digital Maringá</div>
 <p class="o">Proposta cidadã · Maringá, Paraná</p><h1>Data center sim, com garantias</h1>
-<div class="n"><div><b>~2,6 km</b><span>até as casas mais próximas</span></div><div><b>&lt; 20 dB(A)</b><span>estimados na casa mais próxima; limite de 40 no contrato</span></div><div><b>0,05 L/kWh</b><span>teto de água no ano; sem torre de água</span></div><div><b>R$ 20 mi</b><span>no máximo, para Maringá ser sócia com veto</span></div></div>
+<div class="n"><div><b>~2,6 km</b><span>até as casas mais próximas</span></div><div><b>&lt; 20 dB(A)</b><span>estimados na casa mais próxima; limite de 40 no contrato</span></div><div><b>0 litro</b><span>de água da cidade; o resfriamento usa a chuva guardada</span></div><div><b>R$ 20 mi</b><span>no máximo, para Maringá ser sócia com veto</span></div></div>
 <div class="q"><div class="qr">${qr(URL_SITE, '#121A15')}</div><p>Veja o mapa 3D e as contas, com as fontes.<span class="u">${URL_CURTA}</span></p></div></div>`);
 
 const capaLive = pagina(`body{width:1920px;height:1080px}
