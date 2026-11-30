@@ -1,0 +1,435 @@
+<style>
+/* Início: história em 2 minutos. Faixa escura com a vista real do mapa 3D, casos de fora contra as garantias, visita em 8 paradas (imagem fixa que troca com a rolagem), crescimento em etapas, dinheiro e o convite para explorar. Texto em coluna de leitura; só as imagens do mapa usam a largura toda. */
+:root{
+  --bg:#F4F5EF;--surface:#FFFFFF;--fg:#16201A;--muted:#58635B;--line:#D9DED3;
+  --terra:#8E3B22;--terra-soft:#F3E4DC;--verde:#2E6A42;--verde-soft:#E3EEE4;--agua:#2563A8;--calor:#C2571A;--sol:#9A6A00;
+  --ink-band:#121A15;--ink-band-fg:#F2F6F1;--ink-band-muted:#B9C6BC;
+  --bar-ruim:#C9A79B;--bar-bom:#2E6A42;
+  --font-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --radius:14px;--leitura:1120px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1411;--surface:#171E1A;--fg:#E5EAE3;--muted:#9BA69E;--line:#2A332D;
+  --terra:#E0805C;--terra-soft:#2A1A14;--verde:#74B98A;--verde-soft:#17261C;--agua:#6EA6E8;--calor:#E08A55;--sol:#E2B65C;
+  --ink-band:#0A100C;--bar-ruim:#6E4A3E;--bar-bom:#74B98A;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1411;--surface:#171E1A;--fg:#E5EAE3;--muted:#9BA69E;--line:#2A332D;
+  --terra:#E0805C;--terra-soft:#2A1A14;--verde:#74B98A;--verde-soft:#17261C;--agua:#6EA6E8;--calor:#E08A55;--sol:#E2B65C;
+  --ink-band:#0A100C;--bar-ruim:#6E4A3E;--bar-bom:#74B98A;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--terra);text-underline-offset:2px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0;text-wrap:pretty}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:var(--leitura);margin:0 auto}
+.eyebrow{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.sec{padding-block:clamp(3rem,8vw,6rem)}
+.sec-head{display:grid;gap:.8rem;max-width:760px;margin-bottom:2.2rem}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:850;font-stretch:108%;letter-spacing:-.01em}
+.sec-head p{font-size:1.08rem;color:var(--muted);max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;font-size:.98rem;text-decoration:none;border-radius:999px;padding:.75rem 1.25rem;border:1px solid transparent;transition:transform .15s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-1{background:var(--terra);color:#FFF6EF}
+.btn-2{border-color:currentColor;color:inherit}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:6px}
+
+/* abertura */
+.abre{position:relative;background:var(--ink-band);color:var(--ink-band-fg);overflow:hidden}
+.abre-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.abre::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,16,12,.94) 0%,rgba(10,16,12,.82) 38%,rgba(10,16,12,.25) 75%,rgba(10,16,12,.1) 100%),linear-gradient(0deg,rgba(10,16,12,.9) 0%,rgba(10,16,12,0) 40%)}
+.abre-in{position:relative;z-index:1;min-height:min(86svh,800px);display:grid;align-content:end;gap:1.2rem;padding-block:4rem 2rem}
+.abre .eyebrow{color:#F2C14E}
+.abre h1{font-size:clamp(2.1rem,4.3vw,3.6rem);font-weight:880;font-stretch:110%;letter-spacing:-.015em;max-width:19ch}
+.abre h1 em{font-style:normal;color:#9FD8AE}
+.abre .lead{font-size:clamp(1.05rem,1.8vw,1.25rem);max-width:54ch;color:var(--ink-band-fg);opacity:.92}
+.abre .acoes{display:flex;flex-wrap:wrap;gap:.7rem}
+.abre .btn-2{color:var(--ink-band-fg)}
+.numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(242,246,241,.18);border-radius:var(--radius);overflow:hidden;margin-top:1.2rem;backdrop-filter:blur(6px)}
+.numeros div{background:rgba(12,19,15,.78);padding:1rem 1.1rem;display:grid;gap:.25rem;align-content:start}
+.numeros b{font-family:var(--font-display);font-weight:850;font-stretch:106%;font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1;color:#F2C14E;font-variant-numeric:tabular-nums}
+.numeros span{font-size:.86rem;line-height:1.4;color:var(--ink-band-muted)}
+.aviso{font-size:.8rem;color:var(--ink-band-muted);max-width:80ch}
+@media (max-width:860px){
+  .abre-img{position:relative;height:56vw;min-height:240px}
+  .abre::after{background:linear-gradient(0deg,rgba(10,16,12,1) calc(100% - 56vw),rgba(10,16,12,0) 100%)}
+  .abre-in{min-height:0;padding-block:0 2rem;margin-top:-3rem}
+  .numeros{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* casos de fora */
+.dist{margin:0 0 1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem;margin-bottom:1.4rem;display:grid;gap:.9rem;max-width:860px}
+.dist h3{font-size:1.1rem}
+.dist .linha{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:.8rem;align-items:center}
+.dist .nome{font-size:.9rem;font-weight:650;line-height:1.25}
+.dist .nome small{display:block;font-weight:400;color:var(--muted);font-size:.78rem}
+.dist .trilho{position:relative;height:28px}
+.dist .barra{height:100%;border-radius:0 6px 6px 0;background:var(--bar-ruim);min-width:4px;display:flex;align-items:center;justify-content:flex-end}
+.dist .barra.bom{background:var(--bar-bom)}
+.dist .val{position:absolute;top:50%;transform:translateY(-50%);font-family:var(--font-mono);font-size:.82rem;font-weight:500;white-space:nowrap;padding-left:.5rem;color:var(--fg)}
+.dist .nota{font-size:.8rem;color:var(--muted)}
+.casos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem}
+.caso{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);display:grid;grid-template-rows:auto 1fr auto;overflow:hidden}
+.caso .topo{padding:1.1rem 1.2rem .9rem;display:grid;gap:.45rem}
+.tema{justify-self:start;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border-radius:999px;background:var(--terra-soft);color:var(--terra)}
+.caso h3{font-size:1.12rem}
+.caso .prob{font-size:.92rem;color:var(--muted);line-height:1.5}
+.caso .aqui{background:var(--verde-soft);padding:.9rem 1.2rem 1rem;display:grid;gap:.35rem}
+.caso .aqui b{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--verde)}
+.caso ul{list-style:none;margin:0;padding:0;display:grid;gap:.3rem}
+.caso li{font-size:.9rem;line-height:1.4;padding-left:1.35rem;position:relative}
+.caso li::before{content:"";position:absolute;left:0;top:.3em;width:.8rem;height:.45rem;border-left:2px solid var(--verde);border-bottom:2px solid var(--verde);transform:rotate(-45deg)}
+.caso .fonte{font-size:.78rem;padding:.55rem 1.2rem .8rem;background:var(--verde-soft);color:var(--muted)}
+.mais{margin-top:1.4rem;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+
+/* visita em 8 paradas */
+.visita{background:var(--surface);border-block:1px solid var(--line)}
+.vgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:2.5rem;align-items:start}
+.palco{--ph:min(calc(100svh - 140px),620px);position:sticky;top:calc(50svh - var(--ph) / 2);height:var(--ph);border-radius:var(--radius);overflow:hidden;background:#DCE3D6;border:1px solid var(--line)}
+.palco img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.03);transition:opacity .7s ease,transform 1.4s ease}
+.palco img.on{opacity:1;transform:none}
+.palco .selo{position:absolute;left:12px;bottom:12px;z-index:2;font-family:var(--font-mono);font-size:.72rem;background:rgba(18,26,21,.82);color:#F2F6F1;border-radius:999px;padding:.3rem .7rem}
+.palco .cont{position:absolute;right:12px;top:12px;z-index:2;display:flex;gap:4px}
+.palco .cont i{width:18px;height:4px;border-radius:2px;background:rgba(18,26,21,.25)}
+.palco .cont i.on{background:var(--terra)}
+.paradas{display:grid;gap:0}
+.parada{min-height:72svh;display:grid;align-content:center;gap:.7rem;padding-block:2rem;opacity:.35;transition:opacity .4s ease}
+.parada.on{opacity:1}
+.parada .eyebrow{color:var(--terra)}
+.parada h3{font-size:clamp(1.5rem,2.6vw,2rem);font-weight:820;font-stretch:106%}
+.parada .big{font-family:var(--font-display);font-weight:880;font-stretch:108%;font-size:clamp(2.6rem,5vw,3.8rem);line-height:1;color:var(--verde);font-variant-numeric:tabular-nums}
+.parada p{max-width:46ch;color:var(--fg)}
+.parada .ver{font-size:.88rem;font-weight:650}
+.parada .mini{display:none}
+@media (max-width:900px){
+  .vgrid{grid-template-columns:minmax(0,1fr)}
+  .palco{display:none}
+  .parada{min-height:0;opacity:1;padding-block:1.6rem;border-top:1px solid var(--line)}
+  .parada .mini{display:block;border-radius:12px;border:1px solid var(--line);aspect-ratio:1532/1000;object-fit:cover;width:100%;margin-bottom:.4rem}
+}
+
+/* crescimento */
+.etapas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;position:relative;margin-top:.5rem}
+.etapa{position:relative;padding:0 .9rem 0 0}
+.etapa .trilho{height:6px;background:var(--line);border-radius:3px;margin:0 0 1rem;position:relative}
+.etapa .trilho::before{content:"";position:absolute;left:0;top:50%;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--verde);transform:translate(0,-50%)}
+.etapa .trilho span{position:absolute;inset:0;border-radius:3px;background:var(--verde);transform-origin:left;transform:scaleX(0);transition:transform 1s ease}
+.etapas.on .etapa .trilho span{transform:scaleX(1)}
+.etapas.on .etapa:nth-child(2) .trilho span{transition-delay:.25s}.etapas.on .etapa:nth-child(3) .trilho span{transition-delay:.5s}.etapas.on .etapa:nth-child(4) .trilho span{transition-delay:.75s}.etapas.on .etapa:nth-child(5) .trilho span{transition-delay:1s}
+.etapa .quando{font-family:var(--font-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--verde)}
+.etapa h3{font-size:1.08rem;margin:.25rem 0 .6rem}
+.etapa ul{margin:0;padding:0 0 0 1rem;display:grid;gap:.35rem;font-size:.88rem;line-height:1.45;color:var(--muted)}
+.etapa .mw{display:inline-block;margin-top:.8rem;font-family:var(--font-mono);font-size:.78rem;font-weight:500;padding:.25rem .55rem;border-radius:8px;background:var(--verde-soft);color:var(--verde)}
+.etapa .mw.porta{background:var(--terra-soft);color:var(--terra)}
+.capac{margin-top:2.4rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem;max-width:860px}
+.capac h3{font-size:1.1rem;margin-bottom:.3rem}
+.capac p{font-size:.88rem;color:var(--muted);margin-bottom:.8rem}
+.capac svg{width:100%;height:auto;display:block;font-family:var(--font-body)}
+.capac .tk{font-family:var(--font-mono);font-size:11px;fill:var(--muted)}
+.capac .lb{font-size:12px;fill:var(--fg);font-weight:600}
+.capac .grid{stroke:var(--line)}
+.portao{margin-top:1.4rem;display:flex;gap:.8rem;align-items:flex-start;background:var(--terra-soft);border-radius:12px;padding:1rem 1.2rem;max-width:860px}
+.portao svg{flex:0 0 auto;margin-top:.15rem}
+.portao p{font-size:.95rem}
+@media (max-width:900px){
+  .etapas{grid-template-columns:minmax(0,1fr);gap:0}
+  .etapa{padding:0 0 1.6rem 1.6rem;border-left:3px solid var(--line)}
+  .etapa .trilho{position:absolute;left:-3px;top:0;bottom:0;width:3px;height:auto;margin:0}
+  .etapa .trilho::before{left:-7px;top:.5rem;transform:none}
+  .etapa .trilho span{transform:scaleY(0);transform-origin:top}
+  .etapas.on .etapa .trilho span{transform:scaleY(1)}
+}
+
+/* dinheiro */
+.dinheiro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem}
+.cartao{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem 1.4rem;display:grid;gap:.8rem;align-content:start}
+.cartao h3{font-size:1.1rem}
+.faixa{display:grid;gap:.35rem}
+.faixa .rot{display:flex;justify-content:space-between;gap:1rem;font-size:.9rem}
+.faixa .rot b{font-family:var(--font-display);font-weight:800;font-size:1.25rem;font-variant-numeric:tabular-nums}
+.faixa .eixo{position:relative;height:14px;background:var(--line);border-radius:7px}
+.faixa .eixo span{position:absolute;top:0;bottom:0;border-radius:7px;background:var(--verde)}
+.faixa.fraca .eixo span{background:color-mix(in srgb,var(--verde) 45%,var(--line))}
+.escala{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.cartao .gigante{font-family:var(--font-display);font-weight:880;font-stretch:108%;font-size:clamp(2.2rem,4vw,3rem);line-height:1;color:var(--sol)}
+.cartao p{font-size:.92rem;color:var(--muted)}
+@media (max-width:860px){.dinheiro{grid-template-columns:minmax(0,1fr)}}
+
+/* Brasil e Gera */
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.trio .cartao b.n{font-family:var(--font-display);font-weight:880;font-size:clamp(2.4rem,4.5vw,3.4rem);line-height:1;color:var(--verde)}
+.trio .cartao strong{font-size:1rem}
+@media (max-width:760px){.trio{grid-template-columns:minmax(0,1fr)}}
+.gera{background:#1D2A1F;color:#F2F6F1;border-radius:var(--radius);padding:clamp(1.4rem,4vw,2.6rem);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.6rem;align-items:center}
+.gera .eyebrow{color:#F2C14E}
+.gera h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:850;margin:.4rem 0 .6rem}
+.gera p{color:#D5DED6;max-width:52ch}
+.gera .btn-1{background:#F2C14E;color:#1A1405;margin-top:1rem}
+.gera .solar{display:grid;gap:.2rem;justify-items:start}
+.gera .solar b{font-family:var(--font-display);font-weight:880;font-size:clamp(3rem,7vw,4.6rem);line-height:1;color:#F2C14E}
+.gera .solar span{font-size:.92rem;color:#D5DED6}
+@media (max-width:760px){.gera{grid-template-columns:minmax(0,1fr)}}
+
+/* explorar */
+.explorar{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
+.ir{display:grid;gap:.5rem;align-content:start;text-decoration:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem 1.3rem;transition:border-color .2s ease,transform .2s ease}
+.ir:hover{border-color:var(--terra);transform:translateY(-2px)}
+.ir .ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--verde-soft);color:var(--verde)}
+.ir h3{font-size:1.12rem}
+.ir p{font-size:.9rem;color:var(--muted)}
+.ir .seta{font-weight:700;color:var(--terra);font-size:.9rem}
+
+.fim{position:relative;color:#F2F6F1;background:var(--ink-band);overflow:hidden}
+.fim img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.fim .wrap{position:relative;padding-block:clamp(3.5rem,9vw,6rem);display:grid;gap:1rem;justify-items:start}
+.fim h2{font-size:clamp(1.9rem,4.4vw,3.2rem);font-weight:880;font-stretch:108%;max-width:20ch}
+.fim p{max-width:60ch;color:#D5DED6}
+.fim .btn-2{color:#F2F6F1}
+footer.rodape{padding-block:2rem 3rem;color:var(--muted);font-size:.85rem}
+footer.rodape .wrap{display:grid;gap:.4rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="abre">
+  <img class="abre-img" src="img/historia/onde-fica.webp" srcset="img/historia/onde-fica-800.webp 800w, img/historia/onde-fica.webp 1532w" sizes="100vw" alt="Vista do mapa 3D: o terreno do Ecoparque ao sul do aeroporto de Maringá, cercado de lavoura, com a pista ao fundo" fetchpriority="high">
+  <div class="abre-in wrap gutter">
+    <span class="eyebrow">Proposta cidadã · Maringá, Paraná</span>
+    <h1>No mundo, data centers criaram problemas. <em>Em Maringá, o data center vira o exemplo.</em></h1>
+    <p class="lead">O primeiro data center autossustentável e autogerenciável, em harmonia com a natureza, ao lado do aeroporto. Cada crítica que apareceu lá fora tem aqui uma resposta medida e publicada ao vivo.</p>
+    <div class="acoes">
+      <a class="btn btn-1" href="#visita">Ver em 2 minutos ↓</a>
+      <a class="btn btn-2" href="mapa.html">Abrir o mapa 3D</a>
+    </div>
+    <div class="numeros" role="list">
+      <div role="listitem"><b>~2,6 km</b><span>até as casas mais próximas, em bairros de Paiçandu</span></div>
+      <div role="listitem"><b>&lt; 20 dB(A)</b><span>de ruído estimado na casa mais próxima; o contrato limita a 40</span></div>
+      <div role="listitem"><b>0,05 L/kWh</b><span>teto de água no ano, o limite da Lei do Redata; sem torre de água</span></div>
+      <div role="listitem"><b>10 MW</b><span>na fase 1, com teto de 30 MW no terreno</span></div>
+    </div>
+    <p class="aviso">Proposta independente, feita por cidadãos. A prefeitura ainda não publicou o mapa do terreno: a posição é uma estimativa a partir dos documentos públicos.</p>
+  </div>
+</header>
+
+<main>
+<section class="sec gutter" id="casos" aria-labelledby="h-casos">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">O que deu errado lá fora</span>
+      <h2 id="h-casos">Cada problema conhecido já tem resposta no contrato</h2>
+      <p>Barulho, gás, rede elétrica, água e calor. Os seis casos mais citados pelos críticos, e o que Maringá exige para não repetir nenhum deles.</p>
+    </div>
+
+    <figure class="dist" aria-labelledby="h-dist">
+      <h3 id="h-dist">Distância até as casas mais próximas</h3>
+      <div class="linha"><span class="nome">Great Oak, Virgínia<small>zumbido desde 2022</small></span><div class="trilho"><div class="barra" style="width:7.7%" title="Great Oak: ~200 m"></div><span class="val" style="left:7.7%">~200 m</span></div></div>
+      <div class="linha"><span class="nome">Chandler, Arizona<small>regras novas só em 2023</small></span><div class="trilho"><div class="barra" style="width:30.8%" title="Chandler: ~800 m"></div><span class="val" style="left:30.8%">~800 m</span></div></div>
+      <div class="linha"><span class="nome">Ecoparque Maringá<small>posição estimada</small></span><div class="trilho"><div class="barra bom" style="width:100%" title="Ecoparque: ~2.600 m"></div><span class="val" style="left:auto;right:.5rem;color:#fff">~2.600 m · 13 vezes mais longe</span></div></div>
+      <figcaption class="nota">Distâncias de Great Oak e Chandler segundo as reportagens citadas na aba Comparar; a do Ecoparque, medida no OpenStreetMap.</figcaption>
+    </figure>
+
+    <div class="casos">
+      <article class="caso"><div class="topo"><span class="tema">Som</span><h3>Great Oak, Virgínia (EUA)</h3><p class="prob">Desde 2022, moradores reclamam de um zumbido grave e constante que atravessa as paredes e atrapalha o sono. Casas a ~200 m.</p></div>
+        <div class="aqui"><b>Em Maringá</b><ul><li>Casas a ~2.600 m</li><li>Morro de terra, muro no topo e cinturão verde</li><li>Ventiladores lentos em pátio com muro; 40 dB(A) medido ao vivo</li></ul></div>
+        <p class="fonte">Fonte: <a href="https://www.potomaclocal.com/2025/06/11/data-center-noise-still-shakes-homes-in-great-oak-county-slow-to-act" target="_blank" rel="noopener">Potomac Local, jun/2025</a></p></article>
+      <article class="caso"><div class="topo"><span class="tema">Som</span><h3>Chandler, Arizona (EUA)</h3><p class="prob">O zumbido dos aparelhos de ar-condicionado industrial, pior à noite, levou a cidade a criar regras novas só em 2023.</p></div>
+        <div class="aqui"><b>Em Maringá</b><ul><li>Proteção projetada antes de construir</li><li>Estudo de ruído antes da licença, limite no contrato e medição pública</li></ul></div>
+        <p class="fonte">Fonte: <a href="https://www.chandleraz.gov/index%2Ephp/news-center/chandlers-data-center-ordinance-now-effect" target="_blank" rel="noopener">Prefeitura de Chandler</a></p></article>
+      <article class="caso"><div class="topo"><span class="tema">Energia e ar</span><h3>Memphis, Tennessee (EUA)</h3><p class="prob">Para ligar antes da rede ficar pronta, o data center usou turbinas a gás no próprio terreno. Moradores relatam falta de ar e cheiro de gás.</p></div>
+        <div class="aqui"><b>Em Maringá</b><ul><li>Sem gás: usina renovável nova contratada antes</li><li>Linha e subestação prontas antes de ligar</li></ul></div>
+        <p class="fonte">Fonte: <a href="https://insideclimatenews.org/news/17072025/elon-musk-xai-data-center-gas-turbines-memphis/" target="_blank" rel="noopener">Inside Climate News, jul/2025</a></p></article>
+      <article class="caso"><div class="topo"><span class="tema">Rede elétrica</span><h3>Irlanda, região de Dublin</h3><p class="prob">Os data centers chegaram a 22% da eletricidade do país em 2024. Desde 2021, novas ligações na região de Dublin ficaram praticamente travadas.</p></div>
+        <div class="aqui"><b>Em Maringá</b><ul><li>7 a 8% do consumo de Maringá na fase 1 (base: cidade)</li><li>Teto de 30 MW neste terreno</li><li>Cada degrau só com usina nova</li></ul></div>
+        <p class="fonte">Fonte: <a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2024/keyfindings" target="_blank" rel="noopener">CSO, Irlanda</a></p></article>
+      <article class="caso"><div class="topo"><span class="tema">Água</span><h3>Querétaro, México</h3><p class="prob">Data centers chegaram a uma região com aquífero em déficit, sem estudo de impacto e sem dados públicos de consumo de água.</p></div>
+        <div class="aqui"><b>Em Maringá</b><ul><li>Circuito fechado, sem torre evaporativa</li><li>Chuva primeiro: ~20 milhões de L/ano</li><li>Poço só de reserva; conta de água publicada</li></ul></div>
+        <p class="fonte">Fonte: <a href="https://www.context.news/ai/thirsty-data-centres-spring-up-in-water-poor-mexican-town" target="_blank" rel="noopener">Context (Thomson Reuters Foundation)</a></p></article>
+      <article class="caso"><div class="topo"><span class="tema">Calor</span><h3>Estudo global: "ilha de calor de dados"</h3><p class="prob">Um estudo de 2026, ainda não revisado por outros cientistas, estimou que a superfície em volta esquenta ~2 °C em média depois que um data center de IA começa a operar.</p></div>
+        <div class="aqui"><b>Em Maringá</b><ul><li>Calor reaproveitado pelos vizinhos (10 a 30%)</li><li>Cinturão verde e mata nas nascentes</li><li>Casas a ~2.600 m</li></ul></div>
+        <p class="fonte">Fonte: <a href="https://arxiv.org/abs/2603.20897" target="_blank" rel="noopener">arXiv 2603.20897 (preprint)</a></p></article>
+    </div>
+    <div class="mais"><a class="btn btn-2" href="mapa.html#comparar">Ver cada caso lado a lado no 3D, na mesma escala</a></div>
+  </div>
+</section>
+
+<section class="visita sec gutter" id="visita" aria-labelledby="h-visita">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Visita guiada · imagens do mapa 3D</span>
+      <h2 id="h-visita">Conheça o terreno em 8 paradas</h2>
+      <p>Role a página. A imagem acompanha cada parada; no mapa 3D, dá para girar, aproximar e tocar em cada parte.</p>
+    </div>
+    <div class="vgrid">
+      <div class="palco" aria-hidden="true">
+        <img src="img/historia/onde-fica.webp" alt="" class="on" data-i="0">
+        <img src="img/historia/pista.webp" alt="" data-i="1" loading="lazy">
+        <img src="img/historia/terreno.webp" alt="" data-i="2" loading="lazy">
+        <img src="img/historia/silencio.webp" alt="" data-i="3" loading="lazy">
+        <img src="img/historia/calor.webp" alt="" data-i="4" loading="lazy">
+        <img src="img/historia/nascentes.webp" alt="" data-i="5" loading="lazy">
+        <img src="img/historia/agua.webp" alt="" data-i="6" loading="lazy">
+        <img src="img/historia/energia.webp" alt="" data-i="7" loading="lazy">
+        <span class="selo" id="selo">Parada 1 de 8</span>
+        <span class="cont" id="cont"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      </div>
+      <div class="paradas">
+        <article class="parada on" data-i="0"><img class="mini" src="img/historia/onde-fica-800.webp" alt="Vista geral do terreno ao lado do aeroporto" loading="lazy">
+          <span class="eyebrow">Parada 1 · Onde fica</span><h3>Ao lado do aeroporto, longe das casas</h3><span class="big">~2,6 km</span>
+          <p>até as casas mais próximas, em bairros de Paiçandu. Nenhuma moradia identificada no mapa aberto num raio de 1,5 km. O terreno fica ao sul do terminal, entre o aeroporto e a PR-317, cercado de lavoura, indústria e o próprio aeroporto.</p></article>
+        <article class="parada" data-i="1"><img class="mini" src="img/historia/pista-800.webp" alt="A pista do aeroporto e o terreno ao lado" loading="lazy">
+          <span class="eyebrow">Parada 2 · A pista</span><h3>Fora da linha de pouso</h3><span class="big">~1 km</span>
+          <p>até o eixo da pista, de lado para ela. Os painéis solares só entram com estudo de ofuscamento aprovado pelo aeroporto.</p></article>
+        <article class="parada" data-i="2"><img class="mini" src="img/historia/terreno-800.webp" alt="O prédio de dados, as árvores e os painéis solares de perto" loading="lazy">
+          <span class="eyebrow">Parada 3 · O terreno</span><h3>10 ha, 10 MW na fase 1</h3><span class="big">10 MW</span>
+          <p>Resfriamento líquido direto no chip, com resfriadores secos. O terreno tem teto de 30 MW, e cada degrau seguinte só vem com números auditados do anterior.</p></article>
+        <article class="parada" data-i="3"><img class="mini" src="img/historia/silencio-800.webp" alt="O morro de terra com árvores em volta do terreno" loading="lazy">
+          <span class="eyebrow">Parada 4 · O som</span><h3>Silêncio para os vizinhos</h3><span class="big">&lt; 20 dB(A)</span>
+          <p>estimados na casa mais próxima, menos que o de uma biblioteca. O contrato limita a 40 dB(A), com medição também em dB(C) para o zumbido grave e monitores públicos na divisa. Morro de terra de 6 m com árvores nos lados norte e oeste.</p></article>
+        <article class="parada" data-i="4"><img class="mini" src="img/historia/calor-800.webp" alt="Estufas e galpões de tilápia ao lado do data center" loading="lazy">
+          <span class="eyebrow">Parada 5 · O calor</span><h3>O calor vira comida</h3><span class="big">~10%</span>
+          <p>do calor reaproveitado no início, com meta de 30%. Tilápia em galpões fechados, estufas com hortaliças para a merenda escolar, secador de grãos e café, viveiro de mudas e biodigestor, fora do perímetro do data center.</p></article>
+        <article class="parada" data-i="5"><img class="mini" src="img/historia/nascentes-800.webp" alt="As nascentes do Tatupeba e do Tagoçaba com mata em volta" loading="lazy">
+          <span class="eyebrow">Parada 6 · As nascentes</span><h3>Nascentes protegidas</h3><span class="big">100 m</span>
+          <p>de mata nativa em volta das nascentes do Tatupeba e do Tagoçaba, o dobro do mínimo do Código Florestal, com mudas do viveiro do próprio parque.</p></article>
+        <article class="parada" data-i="6"><img class="mini" src="img/historia/agua-800.webp" alt="Cisternas cobertas e a estação de reúso" loading="lazy">
+          <span class="eyebrow">Parada 7 · A água</span><h3>Água da chuva, cisternas fechadas</h3><span class="big">~20 mil m³</span>
+          <p>de chuva captável por ano nos telhados e pátios. O resfriamento usa de 7 a 23 m³ por dia, em circuito fechado e sem torre de água, com teto de 0,05 L/kWh no ano. Em racionamento, nada da rede vai para o resfriamento.</p></article>
+        <article class="parada" data-i="7"><img class="mini" src="img/historia/energia-800.webp" alt="A subestação e a linha de energia" loading="lazy">
+          <span class="eyebrow">Parada 8 · A energia</span><h3>Energia sem pesar na cidade</h3><span class="big">7 a 8%</span>
+          <p>do consumo médio de energia de Maringá na fase 1, coberto por usina renovável nova contratada antes de ligar. Gás natural fica de fora. Linha e subestação pagas pelo investidor, com o estudo da Copel publicado antes da assinatura.</p>
+          <a class="ver" href="mapa.html">Abrir o mapa 3D e fazer o tour completo →</a></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gutter" id="crescimento" aria-labelledby="h-cresc">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Crescimento programado</span>
+      <h2 id="h-cresc">Etapa por etapa, o verde vem primeiro</h2>
+      <p>Nada liga antes do contrato, da audiência pública e das árvores plantadas. Depois, cada degrau de crescimento só abre com os números do anterior auditados.</p>
+    </div>
+    <ol class="etapas" id="etapas" style="list-style:none;padding:0;margin:0">
+      <li class="etapa"><div class="trilho"><span></span></div><span class="quando">Meses 0 a 6</span><h3>Contrato e confiança</h3><ul><li>Publicar o mapa, a matrícula e o laudo do terreno</li><li>Audiência pública, estudo acústico e estudo de água antes da licença</li><li>Contrato de energia de usina nova</li><li>O viveiro começa a produzir mudas</li></ul><span class="mw">0 MW</span></li>
+      <li class="etapa"><div class="trilho"><span></span></div><span class="quando">Meses 6 a 12</span><h3>Obra, com o verde na frente</h3><ul><li>Morro de terra feito com a terra da própria obra</li><li>Plantio do cinturão verde e recomposição das nascentes</li><li>Cisternas, estação de reúso, linha e subestação</li></ul><span class="mw">0 MW</span></li>
+      <li class="etapa"><div class="trilho"><span></span></div><span class="quando">Meses 12 a 18</span><h3>Liga a fase 1</h3><ul><li>Data center com resfriamento líquido</li><li>Painel público ao vivo desde o primeiro dia</li><li>Galpão-piloto de tilápia e a primeira estufa</li><li>Anel solar e baterias</li></ul><span class="mw">10 MW · ~10% do calor reaproveitado</span></li>
+      <li class="etapa"><div class="trilho"><span></span></div><span class="quando">Ano 2</span><h3>O calor vira negócio</h3><ul><li>Secador de grãos e café com cooperativa</li><li>Mais estufas, com hortaliças para a merenda escolar</li><li>Biodigestor fechando o ciclo dos restos</li></ul><span class="mw">Meta de 20% do calor</span></li>
+      <li class="etapa"><div class="trilho"><span></span></div><span class="quando">Anos 3 a 5</span><h3>Cresce só com números</h3><ul><li>Degraus até 30 MW, cada um com ruído, água e energia auditados</li><li>Centro de visitantes, trilha das nascentes e certificações</li></ul><span class="mw porta">Até 30 MW · meta de 30% do calor</span></li>
+    </ol>
+
+    <figure class="capac" aria-labelledby="h-capac">
+      <h3 id="h-capac">Capacidade ligada em cada etapa</h3>
+      <p>Em megawatts. A barra tracejada é o teto do terreno: só se chega lá degrau por degrau.</p>
+      <svg viewBox="0 0 720 220" role="img" aria-label="Capacidade: 0 MW nos meses 0 a 12, 10 MW dos meses 12 a 18 e no ano 2, e até 30 MW nos anos 3 a 5, só com números auditados.">
+        <line class="grid" x1="60" x2="710" y1="170" y2="170"/><line class="grid" x1="60" x2="710" y1="120" y2="120" stroke-dasharray="2 4"/><line class="grid" x1="60" x2="710" y1="70" y2="70" stroke-dasharray="2 4"/><line class="grid" x1="60" x2="710" y1="20" y2="20" stroke-dasharray="2 4"/>
+        <text class="tk" x="50" y="174" text-anchor="end">0</text><text class="tk" x="50" y="124" text-anchor="end">10</text><text class="tk" x="50" y="74" text-anchor="end">20</text><text class="tk" x="50" y="24" text-anchor="end">30 MW</text>
+        <rect x="74" y="166" width="104" height="4" rx="2" fill="var(--line)"/>
+        <rect x="204" y="166" width="104" height="4" rx="2" fill="var(--line)"/>
+        <path d="M334 170 V124 a4 4 0 0 1 4 -4 H434 a4 4 0 0 1 4 4 V170 Z" fill="var(--verde)"/>
+        <path d="M464 170 V124 a4 4 0 0 1 4 -4 H564 a4 4 0 0 1 4 4 V170 Z" fill="var(--verde)"/>
+        <path d="M594 170 V124 a4 4 0 0 1 4 -4 H694 a4 4 0 0 1 4 4 V170 Z" fill="var(--verde)"/>
+        <rect x="594" y="20" width="104" height="100" rx="4" fill="none" stroke="var(--terra)" stroke-width="2" stroke-dasharray="6 5"/>
+        <text class="lb" x="386" y="112" text-anchor="middle">10 MW</text><text class="lb" x="516" y="112" text-anchor="middle">10 MW</text><text class="lb" x="646" y="62" text-anchor="middle" style="fill:var(--terra)">até 30</text><text class="tk" x="646" y="78" text-anchor="middle">degrau a degrau</text>
+        <text class="tk" x="126" y="192" text-anchor="middle">Meses 0 a 6</text><text class="tk" x="256" y="192" text-anchor="middle">6 a 12</text><text class="tk" x="386" y="192" text-anchor="middle">12 a 18</text><text class="tk" x="516" y="192" text-anchor="middle">Ano 2</text><text class="tk" x="646" y="192" text-anchor="middle">Anos 3 a 5</text>
+        <text class="tk" x="126" y="208" text-anchor="middle">contrato</text><text class="tk" x="256" y="208" text-anchor="middle">obra</text>
+      </svg>
+    </figure>
+    <div class="portao"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--terra)" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <p><b>Cada degrau tem cadeado.</b> Para passar dos 10 MW, o anterior precisa mostrar ruído, água e energia auditados, e uma usina nova equivalente precisa estar contratada.</p></div>
+  </div>
+</section>
+
+<section class="sec gutter" id="dinheiro" aria-labelledby="h-din" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Estudo econômico</span>
+      <h2 id="h-din">Quanto fica em Maringá, em reais</h2>
+      <p>Estimativas em faixas, com as contas e as fontes no estudo econômico. O que faz a diferença são as cláusulas do contrato.</p>
+    </div>
+    <div class="dinheiro">
+      <div class="cartao">
+        <h3>Por ano, na operação</h3>
+        <div class="faixa fraca"><div class="rot"><span>Sem cláusulas especiais</span><b>R$ 9 a 22 mi</b></div><div class="eixo"><span style="left:22.5%;width:32.5%"></span></div></div>
+        <div class="faixa"><div class="rot"><span>Com energia regional, compras locais e contrapartida anual</span><b>R$ 17 a 38 mi</b></div><div class="eixo"><span style="left:42.5%;width:52.5%"></span></div></div>
+        <div class="escala"><span>R$ 0</span><span>10</span><span>20</span><span>30</span><span>40 mi</span></div>
+      </div>
+      <div class="cartao">
+        <h3>Durante a obra</h3>
+        <span class="gigante">R$ 58 a 116 mi</span>
+        <p>para empresas da região. Por isso as cláusulas de compras e contratação local importam mais na construção.</p>
+        <a class="ver" href="estudo.html">Ver as contas no estudo →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gutter" id="brasil" aria-labelledby="h-br" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">No Brasil</span>
+      <h2 id="h-br">Os parecidos com o Ecoparque já usam circuito fechado</h2>
+    </div>
+    <div class="trio">
+      <div class="cartao"><b class="n">169</b><strong>data centers mapeados no Brasil, 5 no Paraná</strong><p>132 já operando (<a href="https://startups.com.br/negocios/brasil-tem-169-data-centers-mapeados-veja-onde-estao/" target="_blank" rel="noopener">Maravalley, agosto de 2026</a>).</p></div>
+      <div class="cartao"><b class="n">0</b><strong>casos de falta de água ou de luz</strong><p>causada por data center já funcionando no Brasil. As queixas que existem são sobre projetos de 300 MW a 1 GW, no papel ou em obra.</p></div>
+      <div class="cartao"><b class="n">38 GW</b><strong>em pedidos de ligação à rede</strong><p>O problema real no Brasil não é faltar energia, é a fila da transmissão (<a href="https://eixos.com.br/politica/pedidos-de-data-centers-chegam-a-38-gw-diz-ministro-que-cobra-aprovacao-do-redata/" target="_blank" rel="noopener">ministro de Minas e Energia, junho de 2026</a>). Os 10 MW do Ecoparque são um pedido pequeno.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gutter" style="padding-top:0" aria-labelledby="h-gera">
+  <div class="wrap">
+    <div class="gera">
+      <div><span class="eyebrow">Energia cidadã · nome provisório do programa</span><h2 id="h-gera">Maringá Gera</h2>
+        <p>Maringá já é uma cidade solar. O programa transforma essa força em usinas de cooperativas e empresas da região que vendem energia ao data center por contrato, com o dinheiro ficando com quem mora aqui.</p>
+        <a class="btn btn-1" href="mapa.html#maringa-gera">Conhecer o programa</a></div>
+      <div class="solar"><b>320,6 MW</b><span>de energia solar já instalados em Maringá, a 2ª cidade do Paraná em energia solar (dados abertos da ANEEL)</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec gutter" id="explorar" aria-labelledby="h-exp" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Para ir a fundo</span><h2 id="h-exp">Tudo aberto, com as fontes</h2></div>
+    <div class="explorar">
+      <a class="ir" href="mapa.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="m3 7 9 5 9-5M12 12v10"/></svg></span><h3>Mapa 3D</h3><p>O terreno, as proteções, os planos de ruído, energia e água e os simuladores de som, calor e chuva.</p><span class="seta">Abrir →</span></a>
+      <a class="ir" href="mapa.html#comparar"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="8" height="16" rx="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5"/></svg></span><h3>Comparar com casos reais</h3><p>Cada caso de fora ao lado do Ecoparque, na mesma escala e com a mesma câmera.</p><span class="seta">Abrir →</span></a>
+      <a class="ir" href="documento.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h6"/></svg></span><h3>Documento da live</h3><p>Cada crítica com a resposta, os números, o exemplo de fora e o que Maringá aplica.</p><span class="seta">Ler →</span></a>
+      <a class="ir" href="estudo.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M6 16V10M11 16V6M16 16v-4M21 16V8"/></svg></span><h3>Estudo econômico</h3><p>Quanto Maringá ganha com o data center, em reais, com casos dos EUA.</p><span class="seta">Ler →</span></a>
+      <a class="ir" href="autocritica.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Autocrítica</h3><p>A proposta revisada como faria um crítico bem informado.</p><span class="seta">Ler →</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="fim" aria-labelledby="h-fim">
+  <img src="img/historia/final.webp" alt="" loading="lazy">
+  <div class="wrap gutter">
+    <span class="eyebrow" style="color:#F2C14E">A proposta em uma frase</span>
+    <h2 id="h-fim">Data center sim, com essas garantias</h2>
+    <p>Energia nova, quase sem água, nascentes protegidas, silêncio para os vizinhos e um painel público que qualquer pessoa confere no celular.</p>
+    <a class="btn btn-2" href="mapa.html">Explorar o mapa 3D</a>
+  </div>
+</section>
+</main>
+
+<footer class="rodape gutter"><div class="wrap">
+  <p>Proposta cidadã independente. Não é documento da Prefeitura de Maringá, da Maringá Data e Tecnologia nem de nenhum investidor.</p>
+  <p>Atualizado em {{DATA}}.</p>
+</div></footer>
+
+<script>
+(function(){
+  var paradas=[].slice.call(document.querySelectorAll('.parada')),imgs=[].slice.call(document.querySelectorAll('.palco img')),pts=[].slice.call(document.querySelectorAll('#cont i')),selo=document.getElementById('selo'),atual=0;
+  function ativa(i){if(i===atual)return;atual=i;imgs.forEach(function(im){im.classList.toggle('on',+im.dataset.i===i)});paradas.forEach(function(p){p.classList.toggle('on',+p.dataset.i===i)});pts.forEach(function(p,k){p.classList.toggle('on',k===i)});if(selo)selo.textContent='Parada '+(i+1)+' de 8'}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)ativa(+e.target.dataset.i)})},{rootMargin:'-45% 0px -45% 0px'});
+    paradas.forEach(function(p){io.observe(p)});
+    var et=document.getElementById('etapas');
+    var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){et.classList.add('on');io2.disconnect()}})},{threshold:.3});
+    io2.observe(et);
+  } else { document.getElementById('etapas').classList.add('on') }
+})();
+</script>

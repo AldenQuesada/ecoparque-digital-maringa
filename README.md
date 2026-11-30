@@ -6,11 +6,20 @@ Site: https://aldenquesada.github.io/ecoparque-digital-maringa/
 
 | Página | O que tem |
 |---|---|
-| [Mapa 3D](https://aldenquesada.github.io/ecoparque-digital-maringa/) | O terreno estimado, as proteções, os planos de ruído, energia e água, simuladores, comparação com casos reais, plano de crescimento e a aba Maringá Gera |
+| [Início](https://aldenquesada.github.io/ecoparque-digital-maringa/) | A proposta em 2 minutos: casos de fora contra as garantias, visita em 8 paradas com imagens do mapa 3D, crescimento em etapas, dinheiro e Maringá Gera |
+| [Mapa 3D](https://aldenquesada.github.io/ecoparque-digital-maringa/mapa.html) | O terreno estimado, as proteções, os planos de ruído, energia e água, simuladores, comparação com casos reais, plano de crescimento e a aba Maringá Gera |
 | [Documento da live](https://aldenquesada.github.io/ecoparque-digital-maringa/documento.html) | Cada crítica com a resposta, os números, o exemplo de fora e o que Maringá aplica; a estratégia (Brasil e UEM); fontes |
 | [Estudo econômico](https://aldenquesada.github.io/ecoparque-digital-maringa/estudo.html) | Quanto Maringá ganha com o data center, em reais |
 | [Autocrítica](https://aldenquesada.github.io/ecoparque-digital-maringa/autocritica.html) | A proposta revisada como faria um crítico bem informado |
 
 ## Como atualizar
 
-As páginas nascem nos artefatos do Claude. As cópias ficam em `_fontes/`, e `node build/montar.js` gera o site na raiz (troca os links entre as páginas, desenha os gráficos do documento e põe a barra de navegação). Depois é só fazer commit e push.
+As páginas do mapa, do estudo e da autocrítica nascem nos artefatos do Claude, e o documento nasce no Claude Docs. As cópias ficam em `_fontes/`; a página de início é escrita direto em `_fontes/inicio/corpo.html`.
+
+- `node build/montar.js` gera o site na raiz: troca os links entre as páginas, desenha os gráficos do documento, põe a barra de navegação, as prévias de compartilhamento e a camada de layout do mapa (`build/camada-mapa.css`: só o mapa e o Comparar usam a largura toda).
+- `node build/capturar.js` tira as imagens do mapa 3D em cada parada do tour (`img/tour/`, fora do git); as escolhidas vão para `img/historia/` em WebP.
+- `node build/og.js` gera as imagens de prévia do WhatsApp (`og/`) e o ícone do celular.
+
+Abas do mapa com endereço próprio: `mapa.html#comparar`, `mapa.html#plano`, `mapa.html#maringa-gera`. Links antigos para a raiz com essas marcas vão para o mapa.
+
+Depois é só fazer commit e push.
