@@ -1,0 +1,461 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Autocrítica do Ecoparque</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:ital,wght@0,400..700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: faixa de abertura escura (o "advogado do diabo"), documento em coluna de leitura, cenários em grade filtrável */
+:root{
+  --bg:#F4F5EF; --surface:#FFFFFF; --fg:#16201A; --muted:#58635B; --line:#D9DED3;
+  --hero:#1E2A24; --hero-ink:#F1F4EE; --terra:#8E3B22; --terra-soft:#F3E4DC;
+  --verde:#2E6A42; --verde-soft:#E3EEE4; --agua:#2563A8; --calor:#C2571A;
+  --alta:#A3271B; --media:#9A6400; --baixa:#2E6A42;
+  --font-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --radius:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1411; --surface:#171E1A; --fg:#E5EAE3; --muted:#9BA69E; --line:#2A332D;
+  --hero:#08100C; --hero-ink:#E9EEE7; --terra:#E0805C; --terra-soft:#2A1A14;
+  --verde:#74B98A; --verde-soft:#17261C; --agua:#5B9BE0; --calor:#D9773A;
+  --alta:#F07B6B; --media:#E0B04F; --baixa:#74B98A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1411; --surface:#171E1A; --fg:#E5EAE3; --muted:#9BA69E; --line:#2A332D;
+  --hero:#08100C; --hero-ink:#E9EEE7; --terra:#E0805C; --terra-soft:#2A1A14;
+  --verde:#74B98A; --verde-soft:#17261C; --agua:#5B9BE0; --calor:#D9773A;
+  --alta:#F07B6B; --media:#E0B04F; --baixa:#74B98A; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--terra);text-underline-offset:2px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--terra);outline-offset:2px;border-radius:4px}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);text-wrap:balance;line-height:1.12;margin:0}
+h1{font-size:clamp(2.1rem,5.6vw,3.8rem);font-weight:850;font-stretch:112%}
+h2{font-size:clamp(1.5rem,3.2vw,2.15rem);font-weight:800;font-stretch:108%}
+h3{font-size:1.12rem;font-weight:750;font-stretch:104%}
+p{margin:0}
+.eyebrow{font-family:var(--font-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.hero{background:var(--hero);color:var(--hero-ink);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.6rem);padding-bottom:2.4rem}
+.hero .eyebrow{color:inherit;opacity:.75}
+.hero-in{display:grid;gap:1.1rem}
+.hero .lead{font-size:clamp(1.05rem,2vw,1.25rem);max-width:60ch;line-height:1.5}
+.hero a{color:#F2C14E}
+.verdicts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;background:rgba(255,255,255,.14);border-radius:var(--radius);overflow:hidden;margin-top:.4rem}
+.verdict{background:var(--hero);padding:1rem 1.1rem;display:grid;gap:.35rem;align-content:start}
+.verdict b{font-family:var(--font-display);font-size:1.05rem;font-weight:780;font-stretch:104%;line-height:1.25}
+.verdict span{font-size:.9rem;opacity:.82;line-height:1.45}
+.verdict .n{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.08em;color:#F2C14E}
+main{padding-block:2.4rem 4rem}
+.toc{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:0 0 2.4rem;padding:0;list-style:none}
+.toc a{display:inline-block;font-size:.85rem;font-weight:600;color:var(--fg);text-decoration:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.3rem .75rem}
+.toc a:hover{border-color:var(--terra);color:var(--terra)}
+section.doc{display:grid;gap:1.1rem;padding-block:2.3rem;border-top:1px solid var(--line)}
+section.doc>p,section.doc>ul,section.doc>ol{max-width:70ch}
+section.doc ul,section.doc ol{margin:0;padding-left:1.2rem;display:grid;gap:.5rem}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:.92rem;line-height:1.45}
+th,td{text-align:left;vertical-align:top;padding:.7rem .85rem;border-bottom:1px solid var(--line)}
+th{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:650}
+.pill{display:inline-block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;padding:.12rem .45rem;border-radius:4px;white-space:nowrap}
+.pill.alta{background:color-mix(in srgb,var(--alta) 15%,transparent);color:var(--alta)}
+.pill.media{background:color-mix(in srgb,var(--media) 17%,transparent);color:var(--media)}
+.pill.baixa{background:color-mix(in srgb,var(--baixa) 15%,transparent);color:var(--baixa)}
+.callout{background:var(--terra-soft);border-radius:var(--radius);padding:1rem 1.2rem;max-width:74ch}
+.callout.v{background:var(--verde-soft)}
+.crit{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.ci{background:var(--surface);padding:1rem 1.15rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:.5rem 1.5rem}
+.ci .q{font-family:var(--font-display);font-weight:760;font-stretch:104%;font-size:1.04rem;line-height:1.28;display:grid;gap:.4rem;align-content:start}
+.ci .a{display:grid;gap:.45rem;font-size:.95rem}
+.ci .fix{font-size:.88rem;border-left:3px solid var(--verde);padding-left:.7rem}
+.ci .fix b{color:var(--verde)}
+@media (max-width:720px){.ci{grid-template-columns:1fr}}
+.timeline{display:grid;gap:0;border-left:2px solid var(--line);margin-left:.4rem;max-width:78ch}
+.tl{position:relative;padding:.2rem 0 1.2rem 1.3rem;display:grid;gap:.3rem}
+.tl::before{content:"";position:absolute;left:-7px;top:.45rem;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--calor)}
+.tl.night::before{border-color:var(--agua)}
+.tl .h{font-family:var(--font-mono);font-size:.8rem;color:var(--muted)}
+.tl b{font-family:var(--font-display);font-weight:760;font-stretch:104%}
+.tl .risk{font-size:.86rem;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:.4rem}
+.fbtn{font:600 .84rem var(--font-body);border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:.32rem .8rem;cursor:pointer}
+.fbtn[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;display:grid;gap:.55rem;align-content:start}
+.card .top{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline;flex-wrap:wrap}
+.card .meta{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.card dl{margin:0;display:grid;gap:.45rem;font-size:.9rem}
+.card dt{font-family:var(--font-mono);font-size:.7rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.card dd{margin:0}
+.card dd.fixd{border-left:3px solid var(--verde);padding-left:.6rem}
+.bars{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;display:grid;gap:.75rem}
+.bars .ttl{font-weight:700}
+.bars .sub{font-size:.85rem;color:var(--muted)}
+.br{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:.8rem;align-items:center;font-size:.88rem}
+.track{position:relative;height:26px;border-bottom:1px solid var(--line)}
+.rng{position:absolute;top:4px;height:18px;border-radius:4px;background:var(--agua)}
+.rng.dc{background:var(--terra)}
+.rng-l{position:absolute;top:4px;font-family:var(--font-mono);font-size:.76rem;line-height:18px;white-space:nowrap;color:var(--fg)}
+.rain{position:absolute;top:-4px;bottom:-4px;width:0;border-left:2px dashed var(--verde)}
+.axis{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr);gap:.8rem;font-family:var(--font-mono);font-size:.72rem;color:var(--muted)}
+.axis .ticks{position:relative;height:16px}
+.axis .ticks span{position:absolute;transform:translateX(-50%)}
+.reflist{font-size:.88rem;display:grid;gap:.45rem;padding-left:1.6rem;margin:0}
+.reflist .src{color:var(--muted)}
+footer{padding-block:2rem 3rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--line)}
+sup.ref a{font-family:var(--font-mono);font-size:.7em;text-decoration:none;padding:0 1px}
+.tag{display:inline-block;font-family:var(--font-mono);font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;padding:.12rem .45rem;border-radius:4px;white-space:nowrap}
+.tag.proc{background:color-mix(in srgb,var(--alta) 14%,transparent);color:var(--alta)}
+.tag.parcial{background:color-mix(in srgb,var(--media) 16%,transparent);color:var(--media)}
+.tag.nao{background:color-mix(in srgb,var(--baixa) 14%,transparent);color:var(--baixa)}
+.rebate{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.rb{background:var(--surface);padding:1.1rem 1.2rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:.6rem 1.6rem}
+.rb .q{font-family:var(--font-display);font-weight:780;font-stretch:104%;font-size:1.08rem;line-height:1.25}
+.rb .q small{display:block;font-family:var(--font-body);font-weight:400;font-size:.82rem;color:var(--muted);margin-top:.35rem}
+.rb .a{display:grid;gap:.45rem;font-size:.95rem}
+.rb .a .cond{font-size:.86rem;border-left:3px solid var(--verde);padding-left:.7rem}
+.rb .a .cond b{color:var(--verde)}
+@media (max-width:700px){.rb{grid-template-columns:1fr}}
+.callout.terra{background:var(--terra-soft)}
+</style>
+
+<header class="hero gutter">
+  <div class="wrap hero-in">
+    <span class="eyebrow">Ecoparque Digital Maringá · revisão crítica da versão 1 · 28/11/2026</span>
+    <h1>Autocrítica do Ecoparque</h1>
+    <p class="lead">Peguei a <a href="https://claude.ai/artifact/3GNYP3tzHCZYEsgRFmepro" target="_blank" rel="noopener">proposta da versão 1</a> e tentei derrubá-la como faria um crítico bem informado. A proposta sobrevive, mas a versão 1 prometeu demais em quatro pontos, que estão resumidos aqui embaixo.</p>
+    <div class="verdicts">
+      <div class="verdict"><span class="n">ERRO 1</span><b>Prometi água, energia e silêncio ao mesmo tempo</b><span>No verão de Maringá, o resfriamento a seco não dá conta sozinho. Para segurar a temperatura é preciso gastar água, energia ou fazer mais barulho.</span></div>
+      <div class="verdict"><span class="n">ERRO 2</span><b>O calor só é útil no inverno</b><span>No verão, estufas, tanques e barracão já estão quentes demais. O reaproveitamento real fica perto de 10%, e não nos 10 MW que a página sugere.</span></div>
+      <div class="verdict"><span class="n">ERRO 3</span><b>A fazenda gasta mais água que o data center</b><span>Tilápia e estufas podem consumir de 2 a 8 vezes a água do resfriamento.</span></div>
+      <div class="verdict"><span class="n">ERRO 4 · REVISADO</span><b>Errei o local: casas a ~2,6 km, nascentes a ~300 m</b><span>Pelo mapa aberto, a área provável fica a ~1 km do eixo da pista e as casas mais próximas, em Paiçandu, a ~2,6 km. O ruído deixa de ser o problema principal para os moradores. O novo ponto sensível são as nascentes dos córregos Tatupeba e Tagoçaba, logo ao sul.</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="gutter">
+  <div class="wrap">
+    <ul class="toc" aria-label="Sumário">
+      <li><a href="#promessas">O que prometi demais</a></li>
+      <li><a href="#local">O local real</a></li>
+      <li><a href="#triangulo">Água, energia ou silêncio</a></li>
+      <li><a href="#ruido">Ruído</a></li>
+      <li><a href="#energia">Energia</a></li>
+      <li><a href="#agua">Água</a></li>
+      <li><a href="#calor">Calor</a></li>
+      <li><a href="#trabalhador">O trabalhador</a></li>
+      <li><a href="#cenarios">Cenários extremos</a></li>
+      <li><a href="#v2">O que muda na versão 2</a></li>
+      <li><a href="#fracos">Pontos fracos da prefeitura</a></li>
+      <li><a href="#criticas">Crítica por crítica</a></li>
+      <li><a href="#mundo">EUA, Europa e China</a></li>
+      <li><a href="#refs">Referências</a></li>
+    </ul>
+
+    <section class="doc" id="promessas">
+      <span class="eyebrow">1 · Promessas da versão 1</span>
+      <h2>O que eu disse e onde está o furo</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>A versão 1 disse</th><th>O furo</th><th>Gravidade</th></tr></thead>
+        <tbody>
+          <tr><td>PUE de 1,2 com resfriamento a seco e ~0 de água</td><td>Com 35 °C lá fora, o resfriador seco não consegue baixar o líquido abaixo de uns 40 a 45 °C. Para servidores refrigerados a ar, falta frio: ou entra chiller (mais energia e mais ruído) ou entra spray de água nas horas quentes.</td><td><span class="pill alta">alta</span></td></tr>
+          <tr><td>"10 MW de calor aquecem estufas, tilápia e bicho-da-seda"</td><td>O calor sai igual o ano inteiro, mas só faz falta nos meses frios. A safra da seda no Paraná vai da primavera ao outono, porque a amoreira quase para de brotar no inverno. Na prática, o aproveitamento fica em torno de 10% do calor anual.</td><td><span class="pill alta">alta</span></td></tr>
+          <tr><td>"~14 m³ de água por dia"</td><td>É só a água do resfriamento. A fazenda ao lado gasta mais, e a água evaporada nas represas das hidrelétricas não entrou na conta.</td><td><span class="pill alta">alta</span></td></tr>
+          <tr><td>"33 dB(A) a 500 m"</td><td>O modelo é de campo aberto, sem vento e sem inversão térmica. Numa noite de inversão o ruído chega mais longe. O dB(A) também subestima o zumbido grave, que é o que mais incomoda.</td><td><span class="pill alta">alta</span></td></tr>
+          <tr><td>Cinturão verde com −3 dB e efeito visual desde o início</td><td>Árvores levam de 10 a 15 anos para formar barreira. Ipês perdem as folhas no inverno, justamente quando florescem.</td><td><span class="pill media">média</span></td></tr>
+          <tr><td>Lagoa aberta, tanques e frutíferas no terreno</td><td>Se o terreno ficar perto do aeroporto, tudo isso atrai garças, urubus e outras aves. É risco para a aviação e esbarra na Lei 12.725/2012.</td><td><span class="pill alta">alta</span></td></tr>
+          <tr><td>"100% renovável" por contrato certificado</td><td>Certificado não muda de onde a energia vem fisicamente. Numa seca como a de 2021, a carga extra é atendida por térmicas.</td><td><span class="pill media">média</span></td></tr>
+          <tr><td>"7% da energia da cidade"</td><td>A conta usa a média. De madrugada a cidade consome menos e o data center continua igual, então a fatia sobe. No pico do verão, o data center também está no pior momento de eficiência.</td><td><span class="pill media">média</span></td></tr>
+          <tr><td>Terreno de 10 ha comporta tudo</td><td>O cinturão de 30 m ocupa ~3,5 ha, um terço do terreno. Não sobra espaço para o degrau de 30 MW sem comprar mais terra.</td><td><span class="pill media">média</span></td></tr>
+          <tr><td>Números exatos em destaque</td><td>"96 pessoas" e "33 dB" passam uma precisão que o cálculo não tem. Um crítico pode usar isso para desacreditar o resto. O certo é mostrar faixas.</td><td><span class="pill media">média</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="doc" id="local">
+      <span class="eyebrow">1b · O local real</span>
+      <h2>O que muda quando se olha o terreno no mapa</h2>
+      <p>A versão 1 desenhou um bairro a 500 m sem saber onde fica o terreno. Depois juntei os documentos públicos e medi as distâncias no OpenStreetMap, a partir da posição mais provável: ao sul do terminal, na Gleba Ribeirão Pinguim, entre o aeroporto e a PR-317. A matrícula do imóvel ainda não tem mapa público, então essa posição é uma estimativa.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>O que a versão 1 supôs</th><th>O que os dados mostram</th><th>Efeito na proposta</th></tr></thead>
+        <tbody>
+          <tr><td>Bairro a 500 m</td><td>Casas mapeadas mais próximas a ~2,6 km (bairros de Paiçandu: Bela Vista II, Primavera, Monte Cristo) e uma escola a ~2,7 km. Nenhuma casa mapeada num raio de 1,5 km. Nenhum assentamento rural registrado num raio de 6 km.</td><td>Na casa mais próxima, o ruído do data center fica estimado abaixo de 25 dB(A) com proteção. Quem fica mais exposto são os trabalhadores do próprio terreno.</td></tr>
+          <tr><td>Terreno isolado</td><td>Em volta há o aeroporto (terminal a ~600 m, eixo da pista a ~1 km), o Parque Industrial Sul a ~850 m e um autódromo (Race Park) a ~1,2 km.</td><td>O ambiente já tem ruído de avião, de indústria e de motores. O data center não muda o perfil da área.</td></tr>
+          <tr><td>Água só da chuva e da Sanepar</td><td>A área fica no divisor de águas. Logo ao sul nascem o córrego Tatupeba e o córrego Tagoçaba, a ~300 a 360 m das bordas do terreno estimado, e os dois correm para o Ribeirão Pinguim.</td><td>O risco principal agora é a água: enxurrada, vazamento de glicol e água de combate a incêndio podem chegar às nascentes. As nascentes passam a ser o centro do plano ambiental.</td></tr>
+          <tr><td>Conexão elétrica simples</td><td>A subestação mapeada mais próxima é a de Paiçandu, a ~3,6 km. As linhas de 138 kV ficam a ~5 km e as de 230 kV a ~11 km. Uma empresa que anuncia um campus em Maringá cita conexão Copel em 230 kV.</td><td>Vai precisar de linha nova de vários quilômetros. Quem paga e por onde ela passa precisa constar no edital.</td></tr>
+          <tr><td>Aves por causa do aeroporto</td><td>A Área de Segurança Aeroportuária de 20 km cobre a cidade inteira. Então a regra vale aqui de qualquer jeito, mas o terreno fica de lado para a pista, que corre de leste a oeste, e não na linha de pouso.</td><td>O risco cai, mas continua: nada de água aberta e tanques sempre em galpão fechado.</td></tr>
+          <tr><td>Um terreno só</td><td>Circulam três áreas diferentes: 100 mil m² (chamamento de 2026), 491.271 m² (Lei 12.105/2025, matrícula 100.027) e 41 imóveis desapropriados para a ZPE (Decreto 385/2025). Também circularam anúncios de empresas com 400 mil m² e 400 MW.</td><td>A cidade ainda não sabe qual área é. Publicar o mapa e a matrícula do terreno é a primeira exigência.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="doc" id="triangulo">
+      <span class="eyebrow">2 · O dilema central</span>
+      <h2>Água, energia ou silêncio: o resfriamento cobra sempre um dos três</h2>
+      <p>Esse é o ponto mais forte contra a versão 1. Todo resfriamento cobra seu preço em algum lugar, e em Maringá o verão quente e úmido piora todas as opções.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Tecnologia</th><th>Água</th><th>Energia</th><th>Ruído</th><th>Calor aproveitável</th><th>Veredito</th></tr></thead>
+        <tbody>
+          <tr><td>Torre evaporativa</td><td><span class="pill alta">alta</span></td><td><span class="pill baixa">baixa</span></td><td><span class="pill media">média</span></td><td>Morno, 25 a 35 °C</td><td>Proibir. É o caso de Council Bluffs.</td></tr>
+          <tr><td>Resfriador seco puro, servidores a ar</td><td><span class="pill baixa">baixa</span></td><td><span class="pill media">média a alta no verão</span></td><td><span class="pill alta">alta (muitos ventiladores)</span></td><td>Fraco, 30 a 35 °C</td><td>Não fecha a conta no verão.</td></tr>
+          <tr><td>Seco com spray de água nas horas quentes (adiabático)</td><td><span class="pill media">média, só no pico</span></td><td><span class="pill media">média</span></td><td><span class="pill media">média</span></td><td>Fraco</td><td>Aceitável se o consumo de água for medido e tiver teto.</td></tr>
+          <tr><td>Chiller (compressor)</td><td><span class="pill baixa">baixa</span></td><td><span class="pill alta">alta</span></td><td><span class="pill alta">alta e tonal</span></td><td>Fraco</td><td>Só como reserva.</td></tr>
+          <tr><td>Resfriamento líquido direto no chip + resfriador seco</td><td><span class="pill baixa">baixa</span></td><td><span class="pill baixa">baixa</span></td><td><span class="pill media">média</span></td><td><b>Bom, 45 a 60 °C</b></td><td>A melhor opção. Exige hardware específico, comum em servidores de IA.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><b>Consequência para a proposta:</b> no edital, exigir resfriamento líquido direto no chip para a maior parte da carga, e permitir spray adiabático só com teto anual de água medido e publicado. Também é preciso trocar a promessa de "PUE 1,2 o ano todo" por metas por estação.</div>
+    </section>
+
+    <section class="doc" id="ruido">
+      <span class="eyebrow">3 · Ruído</span>
+      <h2>Onde o modelo de ruído falha</h2>
+      <div class="crit">
+        <div class="ci"><div class="q">O zumbido grave não aparece no dB(A)<span class="pill alta">alta</span></div><div class="a"><p>Com a rede elétrica a 60 Hz, os transformadores zumbem em 120 Hz. Ventiladores grandes também geram graves. A curva A reduz esses graves no cálculo, árvores quase não os seguram e eles atravessam paredes. Esse zumbido constante está no centro das queixas contra data centers nos EUA, mesmo quando o nível em dB(A) fica dentro da lei.</p><p class="fix"><b>Correção:</b> medir também em dB(C) e por banda de frequência, aplicar penalidade para som tonal e usar transformadores de baixo ruído com base antivibração.</p></div></div>
+        <div class="ci"><div class="q">Noite de inversão térmica<span class="pill alta">alta</span></div><div class="a"><p>Em noites frias e sem vento, o ar quente por cima "dobra" o som de volta para o chão. Com vento a favor, o bairro pode ouvir alguns decibéis a mais, às vezes perto de 10. Os 38 dB(A) previstos a 300 m podem passar de 45.</p><p class="fix"><b>Correção:</b> modelagem pela ISO 9613-2 com o pior caso de vento, pátio de resfriamento do lado oposto às casas e meta de 40 dB(A), deixando folga abaixo dos 45.</p></div></div>
+        <div class="ci"><div class="q">Abaixo do limite também incomoda<span class="pill media">média</span></div><div class="a"><p>Na zona rural, o fundo noturno pode ficar perto de 30 dB(A). Um zumbido constante de 38 dB(A) num lugar que era silencioso vira motivo de queixa, mesmo sem violar a norma.</p><p class="fix"><b>Correção:</b> medir o ruído de fundo antes da obra e fixar no contrato um aumento máximo de 5 dB sobre ele, além do limite absoluto.</p></div></div>
+        <div class="ci"><div class="q">O muro acústico atrapalha o resfriamento<span class="pill media">média</span></div><div class="a"><p>Um muro de 7 m em volta dos resfriadores prende o ar quente, que volta a ser aspirado. A eficiência cai, os ventiladores aceleram e o ruído sobe. Uma proteção anula parte da outra.</p><p class="fix"><b>Correção:</b> projeto com estudo de fluxo de ar, ventiladores grandes e lentos de baixo ruído e barreira com aberturas calculadas.</p></div></div>
+        <div class="ci"><div class="q">Geradores num apagão longo<span class="pill alta">alta</span></div><div class="a"><p>Para 12 MW são uns 6 a 8 geradores grandes. Num apagão de muitas horas, eles rodam dia e noite, com ruído muito acima do pátio de resfriamento e fumaça de escape perto de estufas, tanques e trabalhadores. O apagão nacional de 15/08/2023 mostra que isso acontece.</p><p class="fix"><b>Correção:</b> geradores em casa de máquinas com atenuação, chaminés altas e longe das áreas produtivas, testes só em dias úteis das 10h às 16h e limite de horas por ano.</p></div></div>
+        <div class="ci"><div class="q">O cinturão verde demora anos<span class="pill media">média</span></div><div class="a"><p>Nos primeiros 5 anos são mudas. Ipê-roxo e ipê-amarelo florescem sem folhas no inverno, e outras espécies que propus também são caducifólias. A barreira fica cheia de buracos justamente no inverno.</p><p class="fix"><b>Correção:</b> talude de terra construído na obra (protege desde o primeiro dia), maioria de espécies perenifólias escolhidas com o IAM e a UEM e ipês só como ponto de cor.</p></div></div>
+      </div>
+    </section>
+
+    <section class="doc" id="energia">
+      <span class="eyebrow">4 · Energia</span>
+      <h2>Onde a conta de energia é otimista</h2>
+      <div class="crit">
+        <div class="ci"><div class="q">Certificado não é energia nova<span class="pill media">média</span></div><div class="a"><p>Comprar certificado de energia renovável não muda a rede física. Na crise hídrica de 2021, o Brasil acionou térmicas a gás e a óleo para cobrir a demanda. Cada MW a mais na rede, naquele momento, sai de fonte fóssil.</p><p class="fix"><b>Correção:</b> exigir adicionalidade desde os 10 MW, com contrato de longo prazo com uma usina nova (eólica, solar ou pequena central hidrelétrica), e não só certificado.</p></div></div>
+        <div class="ci"><div class="q">O pico do data center coincide com o pico da cidade<span class="pill media">média</span></div><div class="a"><p>Na tarde quente de verão, a cidade liga o ar-condicionado e o data center está no pior momento de eficiência, com mais ventilador e talvez chiller. Os dois picos coincidem. De madrugada, a fatia do data center no consumo da cidade sobe para algo como 10 a 12%.</p><p class="fix"><b>Correção:</b> contrato de resposta à demanda com a Copel: em emergência, o data center reduz carga ou passa para as baterias.</p></div></div>
+        <div class="ci"><div class="q">Cargas de IA oscilam e podem desligar juntas<span class="pill alta">alta</span></div><div class="a"><p>O treinamento de IA faz a carga variar muito em segundos. Em julho de 2024, na Virgínia (EUA), cerca de 1.500 MW de data centers saíram da rede ao mesmo tempo após uma falha, o que preocupou o operador do sistema. Para uma rede regional, uma carga que liga e desliga de uma vez é um risco à estabilidade.</p><p class="fix"><b>Correção:</b> limite de variação de carga por minuto, baterias para amortecer e regras de reconexão gradual combinadas com a Copel e o ONS.</p></div></div>
+        <div class="ci"><div class="q">Usina solar ocupa terra roxa boa<span class="pill media">média</span></div><div class="a"><p>Os 40 ha da usina remota, se ocuparem lavoura de terra roxa, tiram da produção um dos melhores solos do país. "Área degradada" foi uma promessa sem endereço.</p><p class="fix"><b>Correção:</b> usina solar com cultivo por baixo dos painéis, em pastagem degradada comprovada, ou em telhados de galpões da região.</p></div></div>
+        <div class="ci"><div class="q">Baterias são risco de incêndio<span class="pill alta">alta</span></div><div class="a"><p>Uma bateria de lítio em fuga térmica queima por horas e solta gases tóxicos, incluindo fluoreto de hidrogênio. O incêndio de Singapura em 2024, que derrubou serviços da Alibaba, começou em baterias. Na versão 1, as baterias ficavam a menos de 150 m dos tanques e das estufas.</p><p class="fix"><b>Correção:</b> química LFP (mais estável), contêineres com distância mínima conforme a NFPA 855, detecção de gases, rota de fuga contra o vento e água de combate a incêndio contida para não ir aos tanques.</p></div></div>
+        <div class="ci"><div class="q">Biodiesel parado estraga<span class="pill baixa">baixa</span></div><div class="a"><p>Biodiesel puro oxida e cria borra quando fica meses no tanque sem uso. Para gerador de emergência, isso é um problema.</p><p class="fix"><b>Correção:</b> diesel renovável (HVO) quando houver oferta, ou mistura com aditivo e rotina de análise do combustível.</p></div></div>
+      </div>
+    </section>
+
+    <section class="doc" id="agua">
+      <span class="eyebrow">5 · Água</span>
+      <h2>A água que ficou fora da conta</h2>
+      <div class="bars" role="img" aria-label="Consumo diário de água estimado por uso comparado com a chuva média captada">
+        <div><div class="ttl">Água por dia, em m³ (faixas estimadas)</div><div class="sub">A linha tracejada verde é a média de chuva captável no terreno, ~82 m³/dia, que cai quase toda no verão.</div></div>
+        <div class="br"><span>Resfriamento do data center (circuito fechado)</span><div class="track"><div class="rng dc" style="left:calc(12/100*100%);width:calc(4/100*100%)"></div><span class="rng-l" style="left:calc(17/100*100%)">12 a 16</span><div class="rain" style="left:82%"></div></div></div>
+        <div class="br"><span>Mesmo, com spray nos dias quentes (média anual)</span><div class="track"><div class="rng dc" style="left:calc(14/100*100%);width:calc(26/100*100%)"></div><span class="rng-l" style="left:calc(41/100*100%)">14 a 40</span><div class="rain" style="left:82%"></div></div></div>
+        <div class="br"><span>Tilápia em recirculação (reposição de 1% a 10% do volume)</span><div class="track"><div class="rng" style="left:calc(7/100*100%);width:calc(66/100*100%)"></div><span class="rng-l" style="left:calc(74/100*100%)">7 a 73</span><div class="rain" style="left:82%"></div></div></div>
+        <div class="br"><span>Estufas de 0,8 ha no verão (2 a 6 L/m² por dia)</span><div class="track"><div class="rng" style="left:calc(16/100*100%);width:calc(32/100*100%)"></div><span class="rng-l" style="left:calc(49/100*100%)">16 a 48</span><div class="rain" style="left:82%"></div></div></div>
+        <div class="axis"><span></span><div class="ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></div></div>
+      </div>
+      <div class="crit">
+        <div class="ci"><div class="q">A fazenda gasta mais que o data center<span class="pill alta">alta</span></div><div class="a"><p>Somando tilápia e estufas, o ecossistema pode consumir de 2 a 8 vezes a água do resfriamento. Na versão 1, a "chuva cobre 5 vezes" valia só para o data center.</p><p class="fix"><b>Correção:</b> aquaponia (a água dos peixes, rica em nutrientes, irriga as estufas), irrigação por gotejamento, recirculação de alta eficiência e uma conta de água do terreno inteiro publicada.</p></div></div>
+        <div class="ci"><div class="q">A chuva vem no verão; a seca, no inverno<span class="pill media">média</span></div><div class="a"><p>O inverno em Maringá é seco e a demanda é constante. Numa estiagem longa, como a de 2020 e 2021 no Paraná, com rodízio da Sanepar na Grande Curitiba, as cisternas secam e o data center passa a disputar água da rede justamente quando a cidade raciona.</p><p class="fix"><b>Correção:</b> cláusula de prioridade: em racionamento oficial, o data center não pode usar água da rede. Ele reduz a carga ou passa para modo sem água, mesmo gastando mais energia.</p></div></div>
+        <div class="ci"><div class="q">Água parada é criadouro de dengue<span class="pill alta">alta</span></div><div class="a"><p>Lagoa, cisternas, calhas, bandejas de estufa e água morna o ano inteiro formam um ambiente ideal para o Aedes aegypti, numa região que viveu epidemias recentes de dengue.</p><p class="fix"><b>Correção:</b> cisternas fechadas com tela, peixes que comem larvas na lagoa, inspeção semanal com a vigilância municipal e relatório público.</p></div></div>
+        <div class="ci"><div class="q">A água escondida da hidrelétrica<span class="pill media">média</span></div><div class="a"><p>Represas de hidrelétricas evaporam muita água, e parte disso é atribuída à eletricidade. Os estudos chegam a valores muito diferentes, mas em todos eles essa água é muito maior que os 0,05 L/kWh do local. Um crítico pode dizer, com razão, que os 0,05 contam só a água usada dentro do terreno.</p><p class="fix"><b>Correção:</b> admitir isso no debate e priorizar energia eólica e solar nova no contrato de energia.</p></div></div>
+        <div class="ci"><div class="q">Lagoa de retenção e reserva de incêndio não combinam<span class="pill baixa">baixa</span></div><div class="a"><p>Para segurar enxurrada, a lagoa precisa estar vazia antes da chuva. Para combater incêndio, precisa estar cheia. A versão 1 usou a mesma lagoa para as duas funções.</p><p class="fix"><b>Correção:</b> reservatório de incêndio separado e fechado, e lagoa de retenção só para chuva.</p></div></div>
+        <div class="ci"><div class="q">Vazamento de glicol no solo<span class="pill media">média</span></div><div class="a"><p>O circuito fechado usa água com glicol e inibidores. Um vazamento contamina o solo, a lagoa ou, pior, os tanques de peixe.</p><p class="fix"><b>Correção:</b> bacias de contenção, trocadores de calor de parede dupla entre o data center e a fazenda e sensores de vazamento.</p></div></div>
+      </div>
+    </section>
+
+    <section class="doc" id="calor">
+      <span class="eyebrow">6 · Calor</span>
+      <h2>O calor sai o ano todo, mas só faz falta no inverno</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Uso</th><th>Inverno (jun a ago)</th><th>Verão (dez a mar)</th><th>Veredito</th></tr></thead>
+        <tbody>
+          <tr><td>Tilápia</td><td>Precisa muito. Abaixo de ~20 °C quase para de crescer.</td><td>A água já fica perto de 30 °C. Pode precisar resfriar.</td><td><span class="pill baixa">uso forte</span></td></tr>
+          <tr><td>Estufas</td><td>Útil nas madrugadas frias.</td><td>Superaquecem. Precisam de sombra e ventilação, e o resfriamento evaporativo gasta água.</td><td><span class="pill media">uso parcial</span></td></tr>
+          <tr><td>Bicho-da-seda</td><td>Quase sem safra: a amoreira quase para de brotar.</td><td>O barracão passa de 30 °C, o que prejudica as lagartas.</td><td><span class="pill alta">uso fraco</span></td></tr>
+          <tr><td>Viveiro de mudas</td><td>Útil em canteiros de germinação.</td><td>Desnecessário.</td><td><span class="pill media">uso pequeno</span></td></tr>
+        </tbody>
+      </table></div>
+      <div class="crit">
+        <div class="ci"><div class="q">O reaproveitamento real fica perto de 10%<span class="pill alta">alta</span></div><div class="a"><p>Ordem de grandeza: uns 2 MW por 4 meses de frio e uns 0,5 MW no resto do ano dão cerca de 9 GWh. Isso é ~10% dos ~88 GWh de calor anual. O resto sai pelos resfriadores.</p><p class="fix"><b>Correção:</b> dizer "cerca de 10% no início, com meta de crescer". Para ampliar, usar secagem de grãos e de café no outono e no inverno e bombas de calor para elevar a temperatura, com contrato de calor com cooperativas.</p></div></div>
+        <div class="ci"><div class="q">O bicho-da-seda foi uma escolha fraca<span class="pill media">média</span></div><div class="a"><p>A ideia tem força simbólica (Vale da Seda), mas o calor sobra quando a lagarta não tem comida e falta frio quando ela tem.</p><p class="fix"><b>Correção:</b> manter só se a UEM e os sericicultores validarem o uso para estender a safra nas pontas (setembro e abril a maio). Senão, trocar por secagem de grãos.</p></div></div>
+        <div class="ci"><div class="q">Água morna é ambiente para Legionella<span class="pill alta">alta</span></div><div class="a"><p>A bactéria da legionelose se multiplica em água entre 20 e 45 °C, justamente a faixa da rede de calor. Nebulização em estufas ou spray adiabático espalham gotículas que podem ser inaladas.</p><p class="fix"><b>Correção:</b> o circuito do data center nunca se mistura com a água da fazenda (só trocador de calor), plano de controle de Legionella com análise periódica, nada de nebulização com água morna e spray adiabático só com tratamento.</p></div></div>
+        <div class="ci"><div class="q">Se o data center fecha, a fazenda morre no inverno<span class="pill alta">alta</span></div><div class="a"><p>O anúncio de R$ 6 bilhões de 2025 não se concretizou. Se o operador sair, quebrar ou parar para manutenção num julho frio, os peixes ficam sem calor. O produtor depende de um terceiro sobre o qual não tem controle.</p><p class="fix"><b>Correção:</b> contrato de fornecimento de calor com prazo e multa, e caldeira de reserva a biomassa (casca, cavaco) paga pelo operador.</p></div></div>
+        <div class="ci"><div class="q">O ar quente dos resfriadores atinge a fazenda<span class="pill media">média</span></div><div class="a"><p>No verão, os resfriadores sopram ar a 40 °C ou mais. Se o vento levar esse ar para estufas ou galpões, piora o calor justamente na pior hora.</p><p class="fix"><b>Correção:</b> posicionar o pátio de resfriamento conforme o vento dominante, com as áreas produtivas do lado oposto.</p></div></div>
+      </div>
+    </section>
+
+    <section class="doc" id="trabalhador">
+      <span class="eyebrow">7 · O trabalhador</span>
+      <h2>Um dia do tratador de tilápia, em janeiro e numa noite de julho</h2>
+      <p>Seguindo a pergunta: quem trabalha ali convive com calor, umidade, ruído, eletricidade, água e produtos químicos ao mesmo tempo. A versão 1 não tratou de nada disso.</p>
+      <div class="timeline">
+        <div class="tl"><span class="h">06:00 · janeiro</span><b>Chegada e alimentação dos peixes</b><p>Galpão a 28 °C com umidade perto de 90%, por causa da água morna dos tanques. O zumbido do pátio de resfriamento, a ~100 m, chega a uns 47 a 55 dB(A). Dentro do galpão, sopradores e bombas da própria recirculação fazem mais barulho que o data center.</p><p class="risk">Riscos: piso molhado e escorregadio, bombas elétricas perto da água.</p></div>
+        <div class="tl"><span class="h">11:00 · janeiro</span><b>Limpeza de filtros e manejo</b><p>Lá fora faz 34 °C. Dentro, calor somado à umidade, com esforço físico. O índice de calor (IBUTG) pode passar dos limites do Anexo 3 da NR-15 para trabalho pesado, o que obriga pausas. Se o vento trouxer o ar quente dos resfriadores, piora.</p><p class="risk">Riscos: estresse térmico, amônia e ozônio do tratamento da água, contato com peixe doente (algumas bactérias da tilápia, como o Streptococcus, afetam pessoas).</p></div>
+        <div class="tl"><span class="h">14:00 · janeiro</span><b>Manutenção na linha de calor</b><p>Tubos a 45 a 60 °C, se o resfriamento for líquido. Sem isolamento, queimam a pele.</p><p class="risk">Riscos: queimadura, vazamento de glicol, trabalho em espaço confinado nas caixas de válvulas.</p></div>
+        <div class="tl"><span class="h">15:00 · janeiro</span><b>Ajuda no pátio de resfriamento</b><p>Dentro do muro acústico o ruído pode passar de 80 dB(A). A partir desse nível já é preciso controle (nível de ação), e 85 dB(A) é o limite da NR-15 para 8 horas.</p><p class="risk">Riscos: perda auditiva, partes girando, eletricidade (NR-10).</p></div>
+        <div class="tl night"><span class="h">02:00 · julho</span><b>Apagão regional numa noite fria</b><p>A rede cai. Os geradores do data center partem, com muito barulho e fumaça. Se as bombas e os aeradores da tilápia não estiverem ligados a um gerador, o oxigênio cai e os peixes morrem em pouco tempo. O plantonista corre entre tanques no escuro, perto da casa de geradores.</p><p class="risk">Riscos: gases de escape (CO, NOx), ruído muito alto, perda total do lote, trabalho noturno isolado.</p></div>
+        <div class="tl night"><span class="h">03:30 · julho</span><b>Alarme na área das baterias</b><p>Um contêiner de baterias aquece. Se houver fuga térmica, a fumaça tóxica pode seguir o vento até o galpão.</p><p class="risk">Riscos: intoxicação; água de combate contaminada escorrendo para tanques e lagoa.</p></div>
+      </div>
+      <div class="callout v"><b>O que a versão 2 exige para o trabalhador:</b> Programa de Gerenciamento de Riscos (NR-1) único para data center e fazenda; NR-31 para o trabalho rural e na aquicultura; NR-15 e NR-9 para calor e ruído, com medição; NR-10 para eletricidade; NR-17 para a ergonomia. Na prática: galpões ventilados, turnos de verão começando cedo, protetor auricular dentro do muro, tubos isolados, aeradores da tilápia ligados ao gerador de emergência, nunca plantonista sozinho à noite, detector de gás e plano de evacuação contra o vento, simulado com os bombeiros.</div>
+    </section>
+
+    <section class="doc" id="cenarios">
+      <span class="eyebrow">8 · Cenários extremos</span>
+      <h2>Testes de estresse: o que acontece quando tudo dá errado</h2>
+      <div class="filters" role="group" aria-label="Filtrar cenários">
+        <button class="fbtn" type="button" data-f="todos" aria-pressed="true">Todos</button>
+        <button class="fbtn" type="button" data-f="ruido" aria-pressed="false">Ruído</button>
+        <button class="fbtn" type="button" data-f="energia" aria-pressed="false">Energia</button>
+        <button class="fbtn" type="button" data-f="agua" aria-pressed="false">Água</button>
+        <button class="fbtn" type="button" data-f="pessoas" aria-pressed="false">Pessoas</button>
+        <button class="fbtn" type="button" data-f="local" aria-pressed="false">Local</button>
+      </div>
+      <div class="cards" id="cards">
+        <article class="card" data-t="ruido energia"><div class="top"><span class="meta">A · ruído · energia</span><span class="pill alta">alta</span></div><h3>Noite quente de verão com inversão térmica</h3><dl><dt>O que acontece</dt><dd>São 2h, faz 28 °C, os ventiladores estão a 100% e há inversão térmica. Se as casas estivessem a 300 m, ouviriam de 43 a 48 dB(A). No local real, a ~2,6 km, mesmo o pior caso fica em torno de 30 dB(A). Sobra o zumbido grave, que viaja mais longe.</dd><dt>Quem sofre</dt><dd>Plantonistas do próprio terreno e, só no caso de zumbido grave, moradores de Paiçandu.</dd><dt>A versão 2 exige</dt><dd class="fixd">Meta de 40 dB(A) no pior caso modelado, monitores de ruído públicos e redução automática de carga se o limite for passado.</dd></dl></article>
+        <article class="card" data-t="agua energia"><div class="top"><span class="meta">B · água · energia</span><span class="pill alta">alta</span></div><h3>Seca longa com onda de calor</h3><dl><dt>O que acontece</dt><dd>As cisternas secam em julho, o spray adiabático pede água e a Sanepar entra em rodízio. Ao mesmo tempo, as hidrelétricas baixam e as térmicas entram.</dd><dt>Quem sofre</dt><dd>A cidade, se o data center disputar água; o clima, pela energia fóssil.</dd><dt>A versão 2 exige</dt><dd class="fixd">Proibição de usar água da rede em racionamento oficial, modo sem água obrigatório e relatório público de cada evento.</dd></dl></article>
+        <article class="card" data-t="energia pessoas ruido"><div class="top"><span class="meta">C · energia · pessoas</span><span class="pill alta">alta</span></div><h3>Apagão de 8 horas</h3><dl><dt>O que acontece</dt><dd>Geradores rodando a noite toda, fumaça e barulho. Se os peixes dependem da rede, morrem. Fica a pergunta de quem tem prioridade no gerador: servidores ou aeradores.</dd><dt>Quem sofre</dt><dd>Plantonistas, vizinhos e o produtor de tilápia.</dd><dt>A versão 2 exige</dt><dd class="fixd">Gerador próprio da fazenda ou circuito prioritário garantido em contrato, limite de horas de gerador e plano de comunicação com o bairro.</dd></dl></article>
+        <article class="card" data-t="pessoas energia"><div class="top"><span class="meta">D · pessoas · economia</span><span class="pill alta">alta</span></div><h3>O operador sai ou quebra</h3><dl><dt>O que acontece</dt><dd>Repete-se o anúncio de 2025 que não saiu, ou a empresa fecha depois de pronta. A fazenda perde o calor, a prefeitura perde o aporte e o terreno fica parado.</dd><dt>Quem sofre</dt><dd>Produtores, trabalhadores e o caixa público.</dd><dt>A versão 2 exige</dt><dd class="fixd">Seguro-garantia, caldeira de reserva paga pelo operador, reversão do terreno e da infraestrutura para o município.</dd></dl></article>
+        <article class="card" data-t="energia agua ruido local"><div class="top"><span class="meta">E · tudo</span><span class="pill alta">alta</span></div><h3>Pressão para crescer até 100 MW</h3><dl><dt>O que acontece</dt><dd>Dez vezes mais calor, que não tem uso local; cerca de 10 dB a mais de ruído na fonte; o terreno não comporta. O investidor argumenta que só é viável assim.</dd><dt>Quem sofre</dt><dd>Toda a cidade, porque aí sim os números da UEM viram realidade.</dd><dt>A versão 2 exige</dt><dd class="fixd">Teto de 30 MW neste terreno, com qualquer expansão passando por novo licenciamento, nova audiência e geração renovável nova equivalente.</dd></dl></article>
+        <article class="card" data-t="energia"><div class="top"><span class="meta">F · energia</span><span class="pill media">média</span></div><h3>Data center de IA com carga oscilando</h3><dl><dt>O que acontece</dt><dd>O treinamento de IA faz a carga subir e cair muito em segundos. Numa falha, toda a carga se desliga ao mesmo tempo, como na Virgínia em 2024.</dd><dt>Quem sofre</dt><dd>A estabilidade da rede regional.</dd><dt>A versão 2 exige</dt><dd class="fixd">Limite de variação por minuto, baterias para amortecer e protocolo de desligamento e religamento acertado com a Copel.</dd></dl></article>
+        <article class="card" data-t="pessoas agua"><div class="top"><span class="meta">G · pessoas · água</span><span class="pill alta">alta</span></div><h3>Surto de dengue</h3><dl><dt>O que acontece</dt><dd>Água parada em lagoa, calhas e estufas vira criadouro. Um foco no terreno vira manchete: "data center espalha dengue".</dd><dt>Quem sofre</dt><dd>Bairros vizinhos e a credibilidade do projeto.</dd><dt>A versão 2 exige</dt><dd class="fixd">Cisternas fechadas, peixes larvófagos na lagoa, inspeção semanal com a vigilância e relatório público.</dd></dl></article>
+        <article class="card" data-t="pessoas agua"><div class="top"><span class="meta">H · pessoas</span><span class="pill alta">alta</span></div><h3>Caso de legionelose</h3><dl><dt>O que acontece</dt><dd>A bactéria cresce na água morna e se espalha por nebulização ou spray. Um trabalhador adoece de pneumonia.</dd><dt>Quem sofre</dt><dd>Trabalhadores e visitantes, como escolas em visita técnica.</dd><dt>A versão 2 exige</dt><dd class="fixd">Circuitos separados por trocador, plano de controle de Legionella, análises periódicas publicadas e nada de nebulização com água morna.</dd></dl></article>
+        <article class="card" data-t="local"><div class="top"><span class="meta">I · local</span><span class="pill alta">alta</span></div><h3>Aves e aeroporto</h3><dl><dt>O que acontece</dt><dd>O terreno estimado fica a ~1 km do eixo da pista, de lado para ela. Mesmo assim, lagoa aberta, tanques e frutíferas atraem aves que cruzam a área do aeroporto. A Lei 12.725/2012 restringe atividades que atraem fauna num raio de 20 km dos aeródromos. Painéis solares podem ofuscar pilotos, e torres e chaminés esbarram nos limites de altura.</dd><dt>Quem sofre</dt><dd>A segurança de voo e o próprio projeto, que pode ser barrado.</dd><dt>A versão 2 exige</dt><dd class="fixd">Consulta prévia ao operador do aeroporto e ao DECEA, tilápia só em galpão fechado, cisternas fechadas no lugar da lagoa aberta, nada de frutíferas que atraem aves e estudo de ofuscamento.</dd></dl></article>
+        <article class="card" data-t="pessoas energia local"><div class="top"><span class="meta">J · pessoas · local</span><span class="pill media">média</span></div><h3>Incêndio nas baterias</h3><dl><dt>O que acontece</dt><dd>Fuga térmica com fumaça tóxica levada pelo vento e água de combate contaminada escorrendo.</dd><dt>Quem sofre</dt><dd>Trabalhadores da fazenda, bombeiros, peixes e o solo.</dd><dt>A versão 2 exige</dt><dd class="fixd">Química LFP, distâncias da NFPA 855, contenção da água de combate, detecção de gás e plano de evacuação com simulados.</dd></dl></article>
+        <article class="card" data-t="agua pessoas"><div class="top"><span class="meta">K · água · alimento</span><span class="pill media">média</span></div><h3>Vazamento de glicol no trocador de calor</h3><dl><dt>O que acontece</dt><dd>O líquido do data center vaza para a água dos peixes. O lote morre ou, pior, vai contaminado para a mesa.</dd><dt>Quem sofre</dt><dd>Produtor e consumidor.</dd><dt>A versão 2 exige</dt><dd class="fixd">Trocador de parede dupla, glicol de grau alimentício, sensores de vazamento e análise do peixe antes da venda.</dd></dl></article>
+        <article class="card" data-t="local pessoas"><div class="top"><span class="meta">L · comunicação</span><span class="pill media">média</span></div><h3>Acusação de "maquiagem verde"</h3><dl><dt>O que acontece</dt><dd>Dois anos depois, as estufas estão vazias porque ninguém operou a fazenda. Os críticos dizem que tudo era enfeite para aprovar o projeto.</dd><dt>Quem sofre</dt><dd>A confiança da cidade em qualquer projeto futuro.</dd><dt>A versão 2 exige</dt><dd class="fixd">Parceiro agrícola com contrato assinado antes da licença, metas anuais de produção e multa se não forem cumpridas.</dd></dl></article>
+      </div>
+    </section>
+
+    <section class="doc" id="v2">
+      <span class="eyebrow">9 · O que muda na versão 2</span>
+      <h2>Condições novas e corrigidas</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Tema</th><th>Versão 1</th><th>Versão 2</th></tr></thead>
+        <tbody>
+          <tr><td>Resfriamento</td><td>Circuito fechado, 0,05 L/kWh</td><td>Líquido direto no chip para a maior parte da carga, spray só com teto anual medido e metas de PUE e de água por estação</td></tr>
+          <tr><td>Ruído</td><td>45 dB(A) na casa mais próxima</td><td>Meta de 40 dB(A) no pior caso, no máximo 5 dB acima do fundo medido antes, medição em dB(C), penalidade tonal, monitores públicos e talude desde a obra</td></tr>
+          <tr><td>Energia</td><td>Contrato renovável certificado; geração nova só acima de 30 MW</td><td>Energia nova contratada desde os 10 MW, resposta à demanda, limite de oscilação de carga e teto de 30 MW neste terreno</td></tr>
+          <tr><td>Água</td><td>Conta só do data center</td><td>Conta do terreno inteiro, aquaponia, sem água da rede em racionamento e controle de dengue e de Legionella</td></tr>
+          <tr><td>Calor</td><td>"10 MW reaproveitados"</td><td>"Cerca de 10% no início", com contrato de calor, caldeira de reserva e secagem de grãos para ampliar</td></tr>
+          <tr><td>Cultivos</td><td>Tilápia, estufas, seda, viveiro</td><td>Tilápia em galpão fechado e estufas como base; seda só com validação da UEM; nada que atraia aves se o terreno ficar perto do aeroporto</td></tr>
+          <tr><td>Trabalhadores</td><td>Não tratado</td><td>Programa de riscos único (NR-1, NR-31, NR-15, NR-9, NR-10, NR-17), turnos de verão e plano de emergência simulado</td></tr>
+          <tr><td>Baterias e geradores</td><td>10 MWh e biodiesel</td><td>LFP com distâncias da NFPA 855, HVO ou diesel com aditivo, limite de horas e casa de máquinas atenuada</td></tr>
+          <tr><td>Terreno</td><td>10 ha para tudo</td><td>Reserva de área para o degrau de 30 MW ou teto em 10 MW neste local</td></tr>
+          <tr><td>Comunicação</td><td>Números exatos</td><td>Faixas de valores, premissas visíveis e revisão independente pela UEM</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout v"><b>Como usar isto no debate:</b> se alguém levantar um destes pontos, reconheça e mostre a condição correspondente. Admitir os limites e dizer como serão controlados convence mais do que negar que existem.</div>
+    </section>
+
+    <section class="doc" id="fracos">
+      <span class="eyebrow">11 · Pontos fracos do projeto da prefeitura</span>
+      <h2>Onde o projeto da prefeitura está vulnerável</h2>
+      <p>Esses pontos explicam boa parte da desconfiança. Vários deles dão razão aos críticos, e a resposta é corrigir a proposta.</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Ponto fraco</th><th>Por que pesa</th><th>Fonte</th></tr></thead>
+        <tbody>
+          <tr><td>Resfriamento não definido</td><td>A única referência oficial é a torre evaporativa, que a própria prefeitura chamou de tecnologia que mais consome água.</td><td class="num"><a href="#r1">[1]</a></td></tr>
+          <tr><td>Fonte de energia não definida</td><td>Sem contrato de energia renovável, o data center disputa a mesma rede da cidade. A lei federal ainda aceita "baixa emissão", o que inclui gás natural.</td><td class="num"><a href="#r1">[1]</a> <a href="#r10">[10]</a></td></tr>
+          <tr><td>Terreno não divulgado</td><td>Versões diferentes circulam: 400 mil m² perto do aeroporto em 2025, 100 mil m² agora. Sem local, ninguém mede distâncias, ruído ou impacto no bairro.</td><td class="num"><a href="#r1">[1]</a> <a href="#r6">[6]</a></td></tr>
+          <tr><td>Estudo ambiental só depois</td><td>A cidade escolhe o parceiro antes de conhecer o impacto. O normal seria fixar os limites antes e cobrar o estudo de quem quer entrar.</td><td class="num"><a href="#r1">[1]</a></td></tr>
+          <tr><td>Sem número oficial de água e energia</td><td>Na falta de números oficiais, os únicos disponíveis viram os do estudo da UEM, baseados em data centers americanos.</td><td class="num"><a href="#r1">[1]</a></td></tr>
+          <tr><td>Reunião fechada</td><td>Transferir o encontro no mesmo dia e barrar o público transformou dúvida técnica em crise de confiança.</td><td class="num"><a href="#r2">[2]</a> <a href="#r5">[5]</a></td></tr>
+          <tr><td>R$ 10 milhões públicos sem estudo aberto</td><td>Falta mostrar retorno esperado, governança, poder de veto por escrito e cláusula de saída.</td><td class="num"><a href="#r1">[1]</a> <a href="#r4">[4]</a></td></tr>
+          <tr><td>Crescimento sem degraus</td><td>"Até 100 MW conforme a demanda" deixa aberta a conta de 60% da energia da cidade, e circula ainda a projeção de 400 MW.</td><td class="num"><a href="#r1">[1]</a> <a href="#r4">[4]</a></td></tr>
+          <tr><td>Rede elétrica sem estudo público</td><td>Não se sabe se haverá novas linhas, quem paga e como fica a estabilidade da rede.</td><td class="num"><a href="#r5">[5]</a></td></tr>
+          <tr><td>Empregos vagos</td><td>Data center emprega pouco na operação. Prometer empregos sem número enfraquece o argumento.</td><td class="num"><a href="#r5">[5]</a></td></tr>
+          <tr><td>Histórico de anúncio que não saiu</td><td>O anúncio de R$ 6 bilhões de 2025 não se concretizou, e a empresa priorizou outra cidade.</td><td class="num"><a href="#r1">[1]</a> <a href="#r8">[8]</a></td></tr>
+          <tr><td>Nada sobre calor, ruído e área verde</td><td>Calor, impermeabilização, ruído e emissões foram levantados pela imprensa local e ainda não têm resposta oficial.</td><td class="num"><a href="#r5">[5]</a></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+<section class="doc" id="criticas">
+      <span class="eyebrow">12 · Crítica por crítica</span>
+      <h2>O que dizem, o que procede e a resposta</h2>
+      <p>Contra uma crítica que procede, desmentir não funciona. A resposta forte é mostrar a condição que resolve o problema.</p>
+      <div class="rebate">
+        <div class="rb"><div class="q">"Vai consumir 60% da energia de Maringá"<small>Estudo da UEM, com base no consumo médio de 168 MW<sup class="ref"><a href="#r1">1</a></sup> · <span class="tag parcial">procede em parte</span></small></div><div class="a"><p>A conta está certa para 100 MW, que seria o projeto daqui a dez anos. A fase 1 tem 10 MW de TI. Com eficiência de 1,2, são 12 MW, cerca de 7% da média da cidade.</p><p class="cond"><b>Condição:</b> degraus de 10 e 30 MW. Acima disso, só com geração renovável nova dedicada, para que o data center não dispute a energia que a cidade já usa.</p></div></div>
+        <div class="rb"><div class="q">"Vai gastar a água de 4 a 14 mil pessoas"<small>Estudo da UEM, com referência no Google de Council Bluffs, EUA<sup class="ref"><a href="#r1">1</a></sup> · <span class="tag parcial">procede em parte</span></small></div><div class="a"><p>Esse número vale para resfriamento evaporativo. Em circuito fechado a água circula sem evaporar e só se repõe pouca coisa: cerca de 14 m³ por dia na fase 1, o consumo de umas 96 pessoas.</p><p class="cond"><b>Condição:</b> torres evaporativas proibidas, teto de 0,05 L/kWh e água de chuva como fonte principal.</p></div></div>
+        <div class="rb"><div class="q">"Vai esquentar a região"<small>Jornal Paraná<sup class="ref"><a href="#r5">5</a></sup> · <span class="tag parcial">procede em parte</span></small></div><div class="a"><p>Sai calor, sim: praticamente toda a energia vira calor morno, entre 30 e 45 °C. É calor que a agricultura paga para ter. Na Holanda, 200 kW aquecem até 2 hectares de estufa<sup class="ref"><a href="#r20">20</a></sup>. No Japão, esse calor cria enguias<sup class="ref"><a href="#r21">21</a></sup>. Na Noruega, trutas<sup class="ref"><a href="#r22">22</a></sup>.</p><p class="cond"><b>Condição:</b> rede de calor para estufas, tilápia, bicho-da-seda e viveiro, com meta anual de reaproveitamento. O cinturão verde reduz a ilha de calor no entorno.</p></div></div>
+        <div class="rb"><div class="q">"Vai fazer barulho dia e noite"<small>Jornal Paraná<sup class="ref"><a href="#r5">5</a></sup> · <span class="tag parcial">procede sem mitigação</span></small></div><div class="a"><p>Sem proteção, os ventiladores só caem a 45 dB(A) a cerca de 1 km. Com muro acústico, enclausuramento e cinturão verde, chegam a 45 dB(A) a cerca de 130 m. Numa casa a 500 m, a estimativa é de 33 dB(A), o nível de um quarto silencioso.</p><p class="cond"><b>Condição:</b> limite noturno de 45 dB(A) medido na casa mais próxima, casas a pelo menos 300 m e testes de gerador só de dia.</p></div></div>
+        <div class="rb"><div class="q">"Vai impermeabilizar o solo"<small>Jornal Paraná<sup class="ref"><a href="#r5">5</a></sup> · <span class="tag parcial">procede sem projeto</span></small></div><div class="a"><p>Telhados e pátios somam cerca de 2,5 ha. Com chuva média de 1.500 mm, isso dá uns 30 mil m³ por ano captáveis, cerca de cinco vezes a água do resfriamento.</p><p class="cond"><b>Condição:</b> 30% de área permeável, cisternas, lagoa de retenção e pisos drenantes.</p></div></div>
+        <div class="rb"><div class="q">"Vai poluir com emissões indiretas"<small>Jornal Paraná<sup class="ref"><a href="#r5">5</a></sup> · <span class="tag nao">evitável</span></small></div><div class="a"><p>As emissões dependem da matriz. A eletricidade do Brasil é cerca de 88% renovável<sup class="ref"><a href="#r23">23</a></sup>, bem mais limpa que a dos EUA ou a da China, onde o carvão ainda gera cerca de metade<sup class="ref"><a href="#r16">16</a></sup>.</p><p class="cond"><b>Condição:</b> contrato 100% renovável certificado e geradores de emergência a biodiesel, testados só de dia.</p></div></div>
+        <div class="rb"><div class="q">"Gera poucos empregos"<small>Jornal Paraná<sup class="ref"><a href="#r5">5</a></sup> · <span class="tag proc">procede</span></small></div><div class="a"><p>É verdade: na operação, um data center emprega poucas pessoas. Por isso a proposta não se apoia só nele. O ecossistema de estufas, piscicultura, sericicultura e viveiro gera trabalho rural e técnico, e a formação em TI fica com UEM e institutos.</p><p class="cond"><b>Condição:</b> meta de contratação local, programa de capacitação e números publicados por ano.</p></div></div>
+        <div class="rb"><div class="q">"Não há transparência"<small>Advogados, pesquisadores e entidades<sup class="ref"><a href="#r1">1</a></sup><sup class="ref"><a href="#r2">2</a></sup> · <span class="tag proc">procede</span></small></div><div class="a"><p>Procede. Este é o ponto que mais pesa contra o projeto hoje. Sem transparência, até um bom projeto perde a confiança da cidade.</p><p class="cond"><b>Condição:</b> audiência pública aberta antes da assinatura, todos os estudos na internet e painel público mensal.</p></div></div>
+        <div class="rb"><div class="q">"Dinheiro público para empresa privada"<small>Crítica aos R$ 10 milhões<sup class="ref"><a href="#r1">1</a></sup><sup class="ref"><a href="#r4">4</a></sup> · <span class="tag proc">procede pedir explicação</span></small></div><div class="a"><p>A participação pública pode fazer sentido se der à cidade poder de veto e parte do resultado. Isso precisa estar escrito e publicado.</p><p class="cond"><b>Condição:</b> estudo de viabilidade aberto, acordo de sócios com veto ambiental e cláusula de devolução.</p></div></div>
+        <div class="rb"><div class="q">"Já prometeram R$ 6 bilhões e não veio"<small>Anúncio de 2025<sup class="ref"><a href="#r6">6</a></sup><sup class="ref"><a href="#r8">8</a></sup> · <span class="tag proc">procede como alerta</span></small></div><div class="a"><p>O alerta é justo. A resposta é exigir garantias antes de entregar terreno ou dinheiro.</p><p class="cond"><b>Condição:</b> seguro-garantia, cronograma com multa e reversão do terreno se a obra não começar no prazo.</p></div></div>
+        <div class="rb"><div class="q">"Nos EUA e na Europa deu errado"<small>Argumento recorrente no debate · <span class="tag parcial">procede em parte</span></small></div><div class="a"><p>Os casos citados existem. São, em geral, instalações de centenas de MW, em redes com muito combustível fóssil e em regiões com falta de água. Na Irlanda, os data centers já consomem 21% da eletricidade do país<sup class="ref"><a href="#r26">26</a></sup>. A fase 1 de Maringá tem 10 MW, numa rede quase toda renovável.</p><p class="cond"><b>Condição:</b> usar esses casos como lista do que proibir no contrato.</p></div></div>
+      </div>
+    </section>
+<section class="doc" id="mundo">
+      <span class="eyebrow">13 · EUA, Europa e China</span>
+      <h2>Por que os exemplos vêm dos EUA e da Europa</h2>
+      <p>Lá estão os dados públicos. Google e Microsoft publicam consumo de água e energia por unidade, e o estudo da UEM usou exatamente essas tabelas<sup class="ref"><a href="#r1">1</a></sup>. A imprensa também cobriu os casos de Irlanda, Virgínia e Holanda. A China publica pouco por instalação, por isso quase não aparece no debate.</p>
+      <p>Usar a China como exemplo de que "nunca dá problema" seria um erro, porque os dados não sustentam essa ideia:</p>
+      <div class="tbl"><table>
+        <thead><tr><th>Ideia comum</th><th>O que os dados mostram</th><th>Fonte</th></tr></thead>
+        <tbody>
+          <tr><td>Data centers chineses usam energia renovável</td><td>Só em parte. O carvão gerava ~55% da eletricidade chinesa em 2024 e ~50% no primeiro semestre de 2025. A meta de 80% renovável vale para projetos novos nos 8 polos nacionais.</td><td><a href="#r16">[16]</a> <a href="#r17">[17]</a></td></tr>
+          <tr><td>Lá a água não é problema</td><td>Os polos do oeste ficam em regiões áridas. Pequim, Ningxia e Gansu precisaram impor eficiência mínima de água.</td><td><a href="#r14">[14]</a> <a href="#r18">[18]</a></td></tr>
+          <tr><td>Nunca falham</td><td>Em dezembro de 2022, a Alibaba Cloud em Hong Kong ficou mais de 24 horas fora do ar por falha no resfriamento.</td><td><a href="#r19">[19]</a></td></tr>
+          <tr><td>O planejamento chinês é perfeito</td><td>Em 2021, os data centers de Zhongwei, em Ningxia, estavam dois terços ociosos.</td><td><a href="#r15">[15]</a></td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout terra"><b>O que vale copiar da China:</b> escolher o local pela energia e pelo clima, e não pelo terreno disponível (programa "Dados no Leste, Computação no Oeste"); metas obrigatórias de eficiência e teto de água por instalação; resfriamento natural com cavernas, lagos e até o mar. <b>O que vale copiar do norte da Europa e do Japão:</b> o aproveitamento do calor em estufas, peixes e aquecimento de bairros<sup class="ref"><a href="#r20">20</a></sup><sup class="ref"><a href="#r21">21</a></sup><sup class="ref"><a href="#r22">22</a></sup>.</div>
+    </section>
+<section class="doc" id="fontes">
+      <span class="eyebrow">14 · Fontes do debate</span>
+      <h2>Fontes das seções 11 a 13</h2>
+      <ol class="reflist">
+        <li id="r1"><a href="https://maringapost.com.br/2026/11/26/entidades-e-grupos-se-mobilizam-contra-instalacao-de-data-center-em-maringa/" target="_blank" rel="noopener">Entidades e grupos se mobilizam contra instalação de data center em Maringá</a> <span class="src">· Maringá Post, 26/11/2026. Inclui o estudo do LHuD/UEM e as respostas da prefeitura.</span></li>
+        <li id="r2"><a href="https://maringapost.com.br/2026/11/28/data-center-em-maringa-confira-detalhes-da-reuniao-motivacoes-do-protesto-e-posicionamento-da-prefeitura/" target="_blank" rel="noopener">Data Center em Maringá: detalhes da reunião, motivações do protesto e posicionamento da Prefeitura</a> <span class="src">· Maringá Post, 28/11/2026</span></li>
+        <li id="r3"><a href="https://maringapost.com.br/2026/11/27/eu-tentei-conversar-mas-eles-nao-paravam-de-gritar-diz-silvio-barros-apos-confusao-em-reuniao-sobre-data-center/" target="_blank" rel="noopener">Silvio Barros após confusão em reunião sobre Data Center</a> <span class="src">· Maringá Post, 27/11/2026</span></li>
+        <li id="r4"><a href="https://www.diariodocentrodomundo.com.br/data-center-que-pode-consumir-60-da-energia-de-maringa-gera-protestos-no-parana/" target="_blank" rel="noopener">Data center que pode consumir 60% da energia de Maringá gera protestos</a> <span class="src">· Diário do Centro do Mundo, 27/11/2026</span></li>
+        <li id="r5"><a href="https://www.parana.jor.br/2026/11/28/projeto-de-data-center-divide-opinioes-sobre-empregos-e-impactos-ambientais/" target="_blank" rel="noopener">Projeto de data center divide opiniões sobre empregos e impactos ambientais</a> <span class="src">· Jornal Paraná, 28/11/2026</span></li>
+        <li id="r6"><a href="https://convergenciadigital.com.br/governo/maringa-no-pr-tera-data-center-para-ia-com-investimento-previsto-de-r-6-bilhoes" target="_blank" rel="noopener">Maringá terá data center para IA com investimento previsto de R$ 6 bilhões</a> <span class="src">· Convergência Digital, 2025</span></li>
+        <li id="r7"><a href="https://exame.com/inteligencia-artificial/cidade-no-parana-tera-primeiro-data-center-dedicado-a-inteligencia-artificial-da-america-latina/" target="_blank" rel="noopener">Cidade no Paraná terá primeiro data center dedicado à IA da América Latina</a> <span class="src">· Exame, 2025</span></li>
+        <li id="r8"><a href="https://teletime.com.br/19/01/2026/rt-one-conta-com-redata-e-mira-operadoras-em-data-centers-de-ia/" target="_blank" rel="noopener">Empresa do anúncio de 2025 aposta no Redata e muda o foco</a> <span class="src">· Teletime, 19/01/2026</span></li>
+        <li id="r9"><a href="https://teletime.com.br/15/09/2026/governo-sanciona-redata-data-centers/" target="_blank" rel="noopener">Governo sanciona Redata</a> <span class="src">· Teletime, 15/09/2026</span></li>
+        <li id="r10"><a href="https://tribunadosertao.com.br/geral/2026/09/15/979323-lula-sanciona-projeto-de-lei-do-redata-regime-de-desoneracao-do-setor-de-data-centers" target="_blank" rel="noopener">Lula sanciona projeto de lei do Redata</a> <span class="src">· Tribuna do Sertão, 15/09/2026. Energia renovável ou de baixa emissão, inclusive gás natural.</span></li>
+        <li id="r11"><a href="https://www.computerweekly.com/br/reportagen/ReData-e-data-centers-no-Brasil-CIOs-avaliam-incentivos-e-impactos-na-estrategia-ESG" target="_blank" rel="noopener">ReData e data centers no Brasil</a> <span class="src">· Computer Weekly Brasil. Índice de eficiência hídrica de 0,05 L/kWh na MP.</span></li>
+        <li id="r12"><a href="https://idec.org.br/node/31233" target="_blank" rel="noopener">Análise do Redata</a> <span class="src">· Idec</span></li>
+        <li id="r13"><a href="https://investnews.com.br/?p=717815" target="_blank" rel="noopener">Dependência de data centers no exterior e déficit de serviços digitais</a> <span class="src">· InvestNews</span></li>
+        <li id="r14"><a href="https://www.carbonbrief.org/explainer-how-china-is-managing-the-rising-energy-demand-from-data-centres/" target="_blank" rel="noopener">How China is managing the rising energy demand from data centres</a> <span class="src">· Carbon Brief</span></li>
+        <li id="r15"><a href="https://merics.org/en/short-analysis/oceans-data-lift-all-boats-chinas-data-centers-move-west" target="_blank" rel="noopener">China's data centers move west</a> <span class="src">· MERICS</span></li>
+        <li id="r16"><a href="https://dialogue.earth/en/energy/analysis-how-chinas-renewables-can-meet-electricity-demand/" target="_blank" rel="noopener">How China's renewables can meet electricity demand</a> <span class="src">· Dialogue Earth</span></li>
+        <li id="r17"><a href="https://www.rystadenergy.com/news/chinas-data-center-capacity-doubling-of-power" target="_blank" rel="noopener">China's data center capacity set to top 60 GW by 2030</a> <span class="src">· Rystad Energy</span></li>
+        <li id="r18"><a href="https://jeffxiong.substack.com/p/cooling-the-machine" target="_blank" rel="noopener">Cooling the Machine</a> <span class="src">· análise secundária (Substack), usar com cautela</span></li>
+        <li id="r19"><a href="https://www.alibabacloud.com/en/notice/066572" target="_blank" rel="noopener">Service Outage in Zone C of the China (Hong Kong) Region</a> <span class="src">· Alibaba Cloud, dez/2022</span></li>
+        <li id="r20"><a href="https://www.datacenterdynamics.com/en/news/itrenew-and-blockheating-combine-edge-data-centers-greenhouses" target="_blank" rel="noopener">ITRenew and Blockheating combine edge data centers and greenhouses</a> <span class="src">· DatacenterDynamics</span></li>
+        <li id="r21"><a href="https://www.theregister.com/2024/09/04/atnorth_datacenter_heat_reuse/" target="_blank" rel="noopener">Datacenter heat reuse (White Data Center, Hokkaido)</a> <span class="src">· The Register, 2024</span></li>
+        <li id="r22"><a href="https://weforum.org/agenda/2024/02/harnessing-waste-energy-data-centres" target="_blank" rel="noopener">4 innovative ways to harness waste data centre energy</a> <span class="src">· Fórum Econômico Mundial, 2024</span></li>
+        <li id="r23"><a href="https://www.epe.gov.br/pt/abcdenergia/matriz-energetica-e-eletrica" target="_blank" rel="noopener">Matriz energética e elétrica</a> <span class="src">· Empresa de Pesquisa Energética (EPE)</span></li>
+        <li id="r24"><a href="https://www.band.com.br/agro/quase-40-da-tilapia-produzida-no-brasil-sai-do-parana" target="_blank" rel="noopener">Quase 40% da tilápia produzida no Brasil sai do Paraná</a> <span class="src">· Band Agro</span></li>
+        <li id="r25"><a href="https://www.band.com.br/agro/parana-concentra-85-da-producao-de-seda-do-brasil-e-amplia-tecnologia-no-campo" target="_blank" rel="noopener">Paraná concentra 85% da produção de seda do Brasil</a> <span class="src">· Band Agro, 2026 · ver também <a href="https://agenciadenoticias.ibge.gov.br/pt/agencia-noticias/20901-a-arte-da-sericicultura-ganha-espaco-no-pais.html" target="_blank" rel="noopener">IBGE</a></span></li>
+        <li id="r26"><a href="https://www.cso.ie/en/releasesandpublications/ep/p-dcmec/datacentresmeteredelectricityconsumption2023/" target="_blank" rel="noopener">Data Centres Metered Electricity Consumption 2023</a> <span class="src">· Central Statistics Office, Irlanda</span></li>
+        <li id="r27"><span>ABNT NBR 10151:2019, Acústica: medição e avaliação de níveis de pressão sonora em áreas habitadas</span> <span class="src">· norma técnica, sem link público</span></li>
+        <li id="r28"><a href="https://www.bandab.com.br/noticias-parana/protesto-data-center-maringa-confusao/" target="_blank" rel="noopener">Protesto contra data center interrompe reunião e termina em confusão em Maringá</a> <span class="src">· Banda B, 27/11/2026</span></li>
+      </ol>
+    </section>
+    <section class="doc" id="refs">
+      <span class="eyebrow">15 · Referências</span>
+      <h2>Normas, leis e fatos citados</h2>
+      <ol class="reflist">
+        <li><a href="https://claude.ai/artifact/3GNYP3tzHCZYEsgRFmepro" target="_blank" rel="noopener">Ecoparque Digital Maringá, versão 1</a> <span class="src">· proposta original, com as 28 fontes sobre o projeto de Maringá</span></li>
+        <li>Lei nº 12.725/2012, que dispõe sobre o controle da fauna nas imediações de aeródromos (Área de Segurança Aeroportuária de 20 km) <span class="src">· <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12725.htm" target="_blank" rel="noopener">texto no Planalto</a></span></li>
+        <li>ABNT NBR 10151:2019, avaliação de ruído em áreas habitadas <span class="src">· norma técnica, sem link público</span></li>
+        <li>ISO 9613-2, atenuação do som na propagação ao ar livre <span class="src">· norma técnica, sem link público</span></li>
+        <li>Normas Regulamentadoras NR-1, NR-9, NR-10, NR-15 (anexos 1 e 3), NR-17 e NR-31 <span class="src">· Ministério do Trabalho e Emprego</span></li>
+        <li>NFPA 855, norma de instalação de sistemas de armazenamento de energia <span class="src">· National Fire Protection Association</span></li>
+        <li>Apagão nacional de 15/08/2023 e crise hídrica de 2021, com acionamento de térmicas <span class="src">· ONS e ANEEL</span></li>
+        <li>Desligamento simultâneo de ~1.500 MW de data centers na Virgínia em julho de 2024 <span class="src">· revisão de incidente da NERC</span></li>
+        <li><a href="https://www.theregister.com/2024/09/10/digtal_realty_singapore_datacenter_fire/" target="_blank" rel="noopener">Incêndio em baterias de lítio no data center SIN11, Singapura</a> <span class="src">· The Register, 2024</span></li>
+        <li><a href="https://www.band.com.br/agro/parana-concentra-85-da-producao-de-seda-do-brasil-e-amplia-tecnologia-no-campo" target="_blank" rel="noopener">Sericicultura no Paraná</a> <span class="src">· Band Agro, 2026</span></li>
+      </ol>
+      <p class="src" style="font-size:.86rem;color:var(--muted)">As faixas de consumo de água da fazenda, o reaproveitamento de ~10% do calor e os níveis de ruído em inversão térmica são estimativas de ordem de grandeza, feitas para orientar o debate. Os números finais dependem do projeto executivo e dos estudos do investidor.</p>
+    </section>
+  </div>
+</main>
+<footer class="gutter"><div class="wrap">Autocrítica do Ecoparque Digital Maringá · revisão da versão 1 · 28/11/2026</div></footer>
+<script>
+(function(){const bs=document.querySelectorAll('.fbtn'),cs=document.querySelectorAll('#cards .card');
+bs.forEach(b=>b.addEventListener('click',()=>{const f=b.dataset.f;bs.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));cs.forEach(c=>{c.hidden=!(f==='todos'||c.dataset.t.split(' ').includes(f))})}))})();
+</script>
+
+
+</body></html>
