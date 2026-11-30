@@ -13,7 +13,7 @@ const CARTOES = {
   documento: { img: 'silencio', olho: 'Documento da live', t: 'Cada crítica, com a resposta', s: 'Os números, o exemplo de fora e o que Maringá aplica, com as fontes.' },
   estudo: { img: 'calor', olho: 'Estudo econômico', t: 'Quanto fica em Maringá', s: 'De R$ 9 a 38 milhões por ano, conforme as cláusulas do contrato.' },
   painel: { img: 'agua', olho: 'Painel público · protótipo', t: 'Tudo medido, ao vivo', s: 'Ruído, água, energia e calor, cada número ao lado do limite do contrato.' },
-  live: { img: 'final', olho: 'Apresentação', t: 'A proposta em 17 slides', s: 'Tela cheia, setas do teclado e notas de quem apresenta numa janela separada.' },
+  live: { img: 'final', olho: 'Apresentação', t: 'A proposta em 18 slides', s: 'Tela cheia, setas do teclado e notas de quem apresenta numa janela separada.' },
   marca: { img: 'terreno', olho: 'Marca e materiais', t: 'Baixe e compartilhe', s: 'Posts, story com QR code, capa da live e o símbolo, com os números do site.' },
   autocritica: { img: 'nascentes', olho: 'Autocrítica', t: 'A proposta vista por um crítico', s: 'O que mudou da versão 1 e por quê.' },
 };

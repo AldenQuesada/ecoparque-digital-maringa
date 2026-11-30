@@ -29,7 +29,7 @@ const SITE = {
   documento: { arq: 'documento.html', titulo: 'Documento da live · Ecoparque Digital Maringá', desc: 'Cada crítica aos data centers com a resposta, os números, o exemplo de fora e o que Maringá aplica.' },
   estudo: { arq: 'estudo.html', titulo: 'Estudo econômico · Ecoparque Digital Maringá', desc: 'Quanto Maringá ganha com o data center, em reais: receita por ano, compras locais na obra e empregos.' },
   painel: { arq: 'painel.html', titulo: 'Painel público · Ecoparque Digital Maringá', desc: 'Protótipo com dados simulados do painel que mostra ruído, água, energia e calor ao vivo, cada número ao lado do limite do contrato.' },
-  live: { arq: 'live.html', titulo: 'Apresentação · Ecoparque Digital Maringá', desc: 'A proposta em 17 slides para apresentar ao vivo: tela cheia, setas do teclado e notas numa janela separada.' },
+  live: { arq: 'live.html', titulo: 'Apresentação · Ecoparque Digital Maringá', desc: 'A proposta em 18 slides para apresentar ao vivo: tela cheia, setas do teclado e notas numa janela separada.' },
   marca: { arq: 'marca.html', titulo: 'Marca e materiais · Ecoparque Digital Maringá', desc: 'O símbolo, as cores, as letras e as imagens prontas para divulgar a proposta nas redes e no WhatsApp.' },
   autocritica: { arq: 'autocritica.html', titulo: 'Autocrítica · Ecoparque Digital Maringá', desc: 'A proposta revisada como faria um crítico bem informado: o que mudou da versão 1 e por quê.' },
 };

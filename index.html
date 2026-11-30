@@ -162,6 +162,15 @@ p{margin:0;text-wrap:pretty}
 .mito .e small{color:var(--verde)}
 .mito .e b{font-family:var(--font-display);font-weight:880;font-stretch:106%;font-size:clamp(1.7rem,3vw,2.2rem);line-height:1.02;color:var(--verde)}
 .mito .e p{font-size:.92rem;line-height:1.5}
+.mito.largo{grid-column:1/-1}
+.mito.largo .e p{max-width:72ch}
+.mito .dist{list-style:none;margin:.4rem 0 0;padding:0;border:0;display:grid;gap:.35rem;max-width:560px}
+.mito .dist li{display:grid;grid-template-columns:11rem 1fr;gap:.6rem;align-items:center;font-size:.86rem}
+.mito .dist i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--bar-ruim)}
+.mito .dist li.dc i{background:var(--bar-bom)}
+.mito .dist .rot{font-weight:700;font-size:.86rem}
+.mito .dist span{font-family:var(--font-mono);font-size:.78rem;color:var(--muted)}
+@media (max-width:560px){.mito .dist li{grid-template-columns:1fr}}
 .mito a.ler{font-size:.82rem;font-weight:650;padding:.2rem 1.2rem 1rem}
 
 /* e na sua casa */
@@ -356,6 +365,14 @@ footer.rodape .wrap{display:grid;gap:.4rem}
         <div class="e"><small>O que é</small><b>R$ 17 a 38 mi</b><p>por ano ficam em Maringá com as cláusulas certas, mais R$ 58 a 116 milhões na obra. E a cidade é sócia, pela Maringá Data e Tecnologia, com veto nas decisões estratégicas.</p></div><a class="ler" href="documento.html#dinheiro-só-o-investidor-ganha">A conta e as fontes →</a></article>
       <article class="mito"><div class="diz"><small>O que dizem · Tamanho</small><q>um data center gasta o mesmo que 200 mil casas</q></div>
         <div class="e"><small>O que é</small><b>10 MW</b><p>de servidores na fase 1, 12 a 14 MW no total. O número das 200 mil casas circula sem fonte localizada e se refere a um data center de 232 MW.</p></div><a class="ler" href="documento.html#o-que-circula-nas-redes-item-por-item">A conta e as fontes →</a></article>
+      <article class="mito largo"><div class="diz"><small>O que dizem · Distância</small><q>na minha cidade não</q></div>
+        <div class="e"><small>O que é</small><b>~10 km</b><p>do centro de Maringá até o data center, mais longe do que Sarandi. Quem mora em Maringá está mais perto da cidade vizinha do que dele. Ele fica do outro lado, a oeste, ao lado do aeroporto, e as casas mais próximas são de Paiçandu, a ~2,6 km.</p>
+          <ul class="dist" aria-label="Distância em linha reta saindo do centro de Maringá">
+            <li><strong class="rot">Centro de Sarandi</strong><div><i style="width:42%"></i><span>~6,7 km, a leste</span></div></li>
+            <li class="dc"><strong class="rot">Data center</strong><div><i style="width:64%"></i><span>~10 km, a oeste</span></div></li>
+            <li><strong class="rot">Centro de Marialva</strong><div><i style="width:100%"></i><span>~15,8 km, a leste</span></div></li>
+          </ul>
+          <p style="font-size:.8rem;color:var(--muted)">Em linha reta, do centro de cada cidade (OpenStreetMap) até a posição estimada do terreno.</p></div><a class="ler" href="documento.html#distância-na-minha-cidade-não">A conta e as fontes →</a></article>
     </div>
   </div>
 </section>
@@ -562,7 +579,7 @@ footer.rodape .wrap{display:grid;gap:.4rem}
       <a class="ir" href="estudo.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 20h18M6 16V10M11 16V6M16 16v-4M21 16V8"/></svg></span><h3>Estudo econômico</h3><p>Quanto Maringá ganha com o data center, em reais, com casos dos EUA.</p><span class="seta">Ler →</span></a>
       <a class="ir" href="painel.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Painel público</h3><p>Protótipo com dados simulados: ruído, água, energia e calor, cada um ao lado do limite do contrato.</p><span class="seta">Ver →</span></a>
       <a class="ir" href="autocritica.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span><h3>Autocrítica</h3><p>A proposta revisada como faria um crítico bem informado.</p><span class="seta">Ler →</span></a>
-      <a class="ir" href="live.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Apresentação</h3><p>A proposta em 17 slides para a live, com notas de quem apresenta numa janela separada.</p><span class="seta">Apresentar →</span></a>
+      <a class="ir" href="live.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="13" rx="1.5"/><path d="M8 21h8M12 17v4"/></svg></span><h3>Apresentação</h3><p>A proposta em 18 slides para a live, com notas de quem apresenta numa janela separada.</p><span class="seta">Apresentar →</span></a>
       <a class="ir" href="marca.html"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg></span><h3>Marca e materiais</h3><p>Posts, story com QR code, capa da live e o símbolo, prontos para baixar e compartilhar.</p><span class="seta">Baixar →</span></a>
     </div>
   </div>

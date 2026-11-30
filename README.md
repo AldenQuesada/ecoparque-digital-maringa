@@ -12,7 +12,7 @@ Site: https://aldenquesada.github.io/ecoparque-digital-maringa/
 | [Estudo econômico](https://aldenquesada.github.io/ecoparque-digital-maringa/estudo.html) | Quanto Maringá ganha com o data center, em reais |
 | [Painel público](https://aldenquesada.github.io/ecoparque-digital-maringa/painel.html) | Protótipo com dados simulados do painel ao vivo |
 | [Autocrítica](https://aldenquesada.github.io/ecoparque-digital-maringa/autocritica.html) | A proposta revisada como faria um crítico bem informado |
-| [Apresentação](https://aldenquesada.github.io/ecoparque-digital-maringa/live.html) | 17 slides para a live; `live.html#notas` abre as notas de quem apresenta, que andam junto com os slides |
+| [Apresentação](https://aldenquesada.github.io/ecoparque-digital-maringa/live.html) | 18 slides para a live; `live.html#notas` abre as notas de quem apresenta, que andam junto com os slides |
 | [Marca e materiais](https://aldenquesada.github.io/ecoparque-digital-maringa/marca.html) | Símbolo, cores, letras e imagens prontas para baixar |
 
 ## Como atualizar

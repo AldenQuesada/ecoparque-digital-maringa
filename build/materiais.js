@@ -40,6 +40,7 @@ const DIZEM = [
   { id: 'calor', tema: 'Calor', diz: 'vai esquentar a cidade', e: '~0,01%', p: 'do sol que cai sobre o município: é o calor que o data center joga no ar. As casas estão a 2,6 km, e parte do calor vira peixe, hortaliça e café.', im: 'historia/calor.webp' },
   { id: 'barulho', tema: 'Barulho', diz: 'ninguém vai dormir', e: '~19 dB(A)', p: 'nas casas de Paiçandu, a 2,6 km: mais baixo que um sussurro. O contrato limita a 40 dB(A), medido ao vivo, inclusive o zumbido grave.', im: 'historia/silencio.webp' },
   { id: 'dinheiro', tema: 'Dinheiro', diz: 'só o investidor ganha', e: 'R$ 17 a 38 mi', p: 'por ano ficam em Maringá com as cláusulas certas, mais R$ 58 a 116 milhões na obra. E a cidade é sócia, pela Maringá Data e Tecnologia, com veto nas decisões estratégicas.', im: 'historia/terreno.webp' },
+  { id: 'distancia', tema: 'Distância', diz: 'na minha cidade não', e: '~10 km', p: 'do centro de Maringá até o data center, mais longe do que Sarandi (~6,7 km). Fica do outro lado, a oeste, ao lado do aeroporto. As casas mais próximas são de Paiçandu, a ~2,6 km.', im: 'historia/onde-fica.webp' },
   { id: 'tamanho', tema: 'Tamanho', diz: 'um data center gasta o mesmo que 200 mil casas', e: '10 MW', p: 'de servidores na fase 1, 12 a 14 MW no total. O número das 200 mil casas circula sem fonte localizada e se refere a um data center de 232 MW.', im: 'historia/pista.webp' },
 ];
 
