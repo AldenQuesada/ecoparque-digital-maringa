@@ -12,6 +12,7 @@ const CARTOES = {
   mapa: { img: 'terreno', olho: 'Mapa 3D interativo', t: 'Veja o Ecoparque em 3D', s: 'O terreno, as proteções, os planos de ruído, energia e água e os simuladores.' },
   documento: { img: 'silencio', olho: 'Documento da live', t: 'Cada crítica, com a resposta', s: 'Os números, o exemplo de fora e o que Maringá aplica, com as fontes.' },
   estudo: { img: 'calor', olho: 'Estudo econômico', t: 'Quanto fica em Maringá', s: 'De R$ 9 a 38 milhões por ano, conforme as cláusulas do contrato.' },
+  painel: { img: 'agua', olho: 'Painel público · protótipo', t: 'Tudo medido, ao vivo', s: 'Ruído, água, energia e calor, cada número ao lado do limite do contrato.' },
   autocritica: { img: 'nascentes', olho: 'Autocrítica', t: 'A proposta vista por um crítico', s: 'O que mudou da versão 1 e por quê.' },
 };
 const marca = fs.readFileSync(path.join(ROOT, 'favicon.svg'), 'utf8');

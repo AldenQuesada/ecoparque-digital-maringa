@@ -418,6 +418,26 @@ footer{padding-block:2rem 3rem;color:var(--muted);font-size:.85rem;border-top:1p
 .plan-body .srcl .sw{width:10px;height:10px;border-radius:3px}
 .plan-body .srcl .h{opacity:.7;font-size:.72rem}
 .gera-go{font:inherit;font-size:.86rem;font-weight:650;border:1px solid var(--sol-line,#C98A12);background:var(--sol-soft,#F6EBD3);color:var(--fg);border-radius:999px;padding:.4rem .9rem;cursor:pointer;justify-self:start}
+
+/* Linha do tempo: o parque cresce etapa por etapa, dentro do mapa */
+.regua{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(780px,calc(100% - 24px));z-index:8;background:rgba(14,22,17,.92);color:#F2F6F1;border-radius:14px;padding:.75rem 1rem .85rem;display:grid;gap:.4rem;box-shadow:0 10px 30px rgba(0,0,0,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.regua[hidden]{display:none}
+.rg-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+.rg-top .q{font-family:var(--font-mono);font-size:.72rem;letter-spacing:.07em;text-transform:uppercase;color:#F2C14E}
+.rg-x{background:none;border:0;color:#F2F6F1;font-size:1.3rem;line-height:1;cursor:pointer;padding:0 .2rem;opacity:.8}
+.rg-t{font-family:var(--font-display);font-size:1.15rem;font-weight:800;line-height:1.15}
+.rg-txt{font-size:.86rem;line-height:1.45;color:#D5DED6;margin:0;min-height:2.5em}
+.rg-nums{display:flex;flex-wrap:wrap;gap:.35rem}
+.rg-nums span{font-family:var(--font-mono);font-size:.72rem;background:rgba(242,246,241,.1);border-radius:6px;padding:.15rem .45rem}
+.rg-nums span.sim{background:rgba(159,216,174,.22);color:#CFF0D8}
+.rg-ctl{display:flex;align-items:center;gap:.55rem;margin-top:.15rem}
+.rg-play{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:0;background:#F2C14E;color:#1A1405;font-size:.95rem;cursor:pointer}
+.rg-pass{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}
+.rg-pass button{font:600 .7rem/1.2 var(--font-body);color:#B9C6BC;background:rgba(242,246,241,.08);border:0;border-radius:6px;padding:.45rem .15rem;cursor:pointer;min-width:0}
+.rg-pass button.feito{background:rgba(159,216,174,.22);color:#F2F6F1}
+.rg-pass button[aria-pressed="true"]{background:#F2C14E;color:#1A1405}
+#scene-wrap.tempo .navpad,#scene-wrap.tempo .caption{display:none}
+@media (max-width:760px){.rg-pass button{font-size:.62rem;padding:.4rem .05rem}.rg-txt{font-size:.8rem}}
 </style>
 
 <header class="hero gutter">
@@ -778,6 +798,7 @@ footer{padding-block:2rem 3rem;color:var(--muted);font-size:.85rem;border-top:1p
           <button class="chip" id="btn-night" type="button" aria-pressed="false">Noite</button>
           <button class="chip" id="btn-home" type="button">Entorno</button>
           <button class="chip" id="btn-site" type="button">Terreno</button>
+          <button class="chip cta" id="btn-tempo" type="button" aria-pressed="false">◷ Linha do tempo</button>
           <span class="tb-sep"></span>
           <button class="chip" data-layer="entorno" aria-pressed="true" type="button"><span class="sw" style="background:#C9D3DA"></span>Entorno</button>
           <button class="chip" data-layer="distancias" aria-pressed="true" type="button"><span class="sw" style="background:#FFFFFF"></span>Distâncias</button>
@@ -789,6 +810,14 @@ footer{padding-block:2rem 3rem;color:var(--muted);font-size:.85rem;border-top:1p
           <button class="chip" data-layer="ruido" aria-pressed="true" type="button"><span class="sw" style="background:#F0A36B"></span>Ruído</button>
         </div>
         <div class="caption" id="caption" hidden><div><span id="cap-t"></span><small id="cap-s"></small></div></div>
+        <div class="regua" id="regua" hidden role="group" aria-label="Linha do tempo do parque">
+          <div class="rg-top"><span class="q" id="rg-q"></span><button type="button" class="rg-x" id="rg-x" aria-label="Fechar a linha do tempo">×</button></div>
+          <b class="rg-t" id="rg-t"></b>
+          <p class="rg-txt" id="rg-txt"></p>
+          <div class="rg-nums" id="rg-nums"></div>
+          <div class="rg-ctl"><button type="button" class="rg-play" id="rg-play" aria-label="Ver o parque crescer">▶</button>
+            <div class="rg-pass" id="rg-pass"></div></div>
+        </div>
         <div class="navpad" id="navpad" role="group" aria-label="Mover o mapa">
           <button type="button" data-nav="rot" data-a="1" aria-label="Girar para a esquerda" title="Girar">⟲</button>
           <button type="button" data-nav="pan" data-a="0,1" aria-label="Mover para a frente" title="Mover">▲</button>
@@ -879,8 +908,9 @@ footer{padding-block:2rem 3rem;color:var(--muted);font-size:.85rem;border-top:1p
       <div class="pv-block">
         <span class="eyebrow">Plano de crescimento</span>
         <h2>Etapa por etapa, o verde vem primeiro</h2>
+        <button class="gera-go" type="button" id="tempo-go">▶ Ver o parque crescer no mapa 3D</button>
         <ol class="timeline">
-          <li><span class="when">Meses 0 a 6</span><div><h3>Contrato e confiança</h3><ul><li>Publicar o mapa, a matrícula e o laudo do terreno, e responder ao Requerimento 493/2026<sup class="ref"><a href="https://maringapost.com.br/2026/09/24/data-center-sem-resposta-a-requerimento-prefeitura-propoe-estatal-com-r-10-milhoes-para-projeto/" target="_blank" rel="noopener">7</a></sup>.</li><li>Audiência pública, estudo acústico e estudo de água antes da licença.</li><li>Contrato de energia de usina nova e chamada pública de vizinhos parceiros.</li><li>O viveiro começa a produzir mudas: árvore leva 10 a 15 anos, por isso se planta primeiro.</li></ul></div></li>
+          <li><span class="when">Meses 0 a 6</span><div><h3>Contrato e confiança</h3><ul><li>Publicar o mapa, a matrícula e o laudo do terreno, e responder ao Requerimento 493/2026<sup class="ref"><a href="https://maringapost.com.br/2026/09/24/data-center-sem-resposta-a-requerimento-prefeitura-propoe-estatal-com-r-10-milhoes-para-projeto/" target="_blank" rel="noopener">7</a></sup>.</li><li>Acordo de acionistas publicado, com o veto da Maringá Data e Tecnologia por escrito.</li><li>Audiência pública, estudo acústico e estudo de água antes da licença.</li><li>Contrato de energia de usina nova e chamada pública de vizinhos parceiros.</li><li>O viveiro começa a produzir mudas: árvore leva 10 a 15 anos, por isso se planta primeiro.</li></ul></div></li>
           <li><span class="when">Meses 6 a 12</span><div><h3>Obra, com o verde na frente</h3><ul><li>Terraplenagem, com o morro de terra feito com a terra da própria obra.</li><li>Plantio do cinturão verde e recomposição das nascentes.</li><li>Cisternas, estação de reúso, jardim filtrante, linha e subestação.</li></ul></div></li>
           <li><span class="when">Meses 12 a 18</span><div><h3>Liga a fase 1, de 10 MW</h3><ul><li>Data center com resfriamento líquido, no prazo de 18 meses do chamamento<sup class="ref"><a href="https://maringapost.com.br/2026/11/25/prefeitura-apresenta-proposta-para-criacao-de-data-center-de-r-14-bilhao-em-maringa-nesta-sexta-feira-27/" target="_blank" rel="noopener">1</a></sup>.</li><li>Painel público ao vivo desde o primeiro dia.</li><li>Rede de calor até o primeiro vizinho: galpão-piloto de tilápia e a primeira estufa.</li><li>Anel solar e baterias.</li></ul></div></li>
           <li><span class="when">Ano 2</span><div><h3>O calor vira negócio</h3><ul><li>Secador de grãos e café com cooperativa.</li><li>Mais estufas, com hortaliças para a merenda escolar.</li><li>Biodigestor fechando o ciclo dos restos.</li><li>Meta de 20% do calor reaproveitado.</li></ul></div></li>
@@ -1459,7 +1489,7 @@ Atenciosamente,
         <div class="g"><span class="meta"><i style="background:var(--verde)"></i>Transparência e dinheiro público</span><h3>A cidade acompanha tudo</h3><ul>
           <li><b>Audiência pública aberta</b> antes da assinatura, com edital, estudos e mapa na internet.</li>
           <li><b>Painel público mensal</b> de energia, água, ruído e calor reaproveitado.</li>
-          <li><b>Acordo de sócios</b> com veto ambiental da Maringá Data e Tecnologia por escrito.</li>
+          <li><b>A cidade é sócia, com veto:</b> a Maringá Data e Tecnologia entra como sócia minoritária, com até R$ 20 milhões em quatro anos, e a prefeitura prevê direito de veto nas decisões estratégicas<sup class="ref"><a href="https://gmconline.com.br/noticias/politica/maringa-data-e-tecnologia-empresa-publica-de-r-20-milhoes-sera-constituida-nesta-segunda-feira-9/" target="_blank" rel="noopener">57</a></sup><sup class="ref"><a href="https://gmconline.com.br/noticias/cidade/data-center-em-maringa-veja-o-que-a-cidade-exigira-dos-investidores/" target="_blank" rel="noopener">58</a></sup>. O acordo de acionistas põe por escrito que o veto vale para ruído, água, energia e cada degrau de crescimento.</li>
           <li><b>Seguro-garantia e reversão</b> do terreno e da infraestrutura para o município se a obra não sair no prazo.</li>
           <li><b>Parceiro agrícola contratado</b> antes da licença, com metas de produção.</li>
           <li><b>Contratação local e formação</b> com UEM e institutos, com números publicados.</li>
@@ -1598,6 +1628,8 @@ Atenciosamente,
         <li id="r54"><a href="https://www.parana.pr.gov.br/Audio/Copel-renova-por-30-anos-concessoes-das-tres-maiores-usinas-da-companhia" target="_blank" rel="noopener">Copel renova por 30 anos as concessões de Foz do Areia, Segredo e Salto Caxias</a> <span class="src">· Governo do Paraná, nov/2024</span></li>
         <li id="r55"><a href="https://brasilbess.com/news/brasil-corta-2-8-gw-medios-de-eolica-e-solar-no-1-quadrimestre-de-2026-e-reaviva-pressao-por-leilao-de-baterias" target="_blank" rel="noopener">Brasil corta 2,8 GW médios de eólica e solar no 1º quadrimestre de 2026</a> <span class="src">· brasilbess, dados do ONS</span></li>
         <li id="r56"><a href="https://claude.ai/artifact/WoNUWkLmEw7HeHDN1fQE7W" target="_blank" rel="noopener">A parte elétrica: todas as opções sobre a mesa (capítulo do documento da live)</a> <span class="src">· Ecoparque Digital Maringá, 29/11/2026</span></li>
+        <li id="r57"><a href="https://gmconline.com.br/noticias/politica/maringa-data-e-tecnologia-empresa-publica-de-r-20-milhoes-sera-constituida-nesta-segunda-feira-9/" target="_blank" rel="noopener">Maringá Data e Tecnologia: empresa pública de R$ 20 milhões</a> <span class="src">· GMC Online</span></li>
+        <li id="r58"><a href="https://gmconline.com.br/noticias/cidade/data-center-em-maringa-veja-o-que-a-cidade-exigira-dos-investidores/" target="_blank" rel="noopener">Data center em Maringá: o que a cidade exigirá dos investidores</a> <span class="src">· GMC Online</span></li>
       </ol>
     </section>
   </div>
@@ -2271,8 +2303,75 @@ function frame(now){requestAnimationFrame(frame);if(!visible)return;const t=(now
  const w=wrap.clientWidth,h=wrap.clientHeight;const camDist=camera.position.distanceTo(controls.target);
  for(const id in pins){const p=pins[id];const on=p.L==='base'||vis[p.L];
   // etiquetas do terreno somem quando a câmera está longe; as do entorno somem quando está perto
-  const near=camDist<1400;if(!on||(!p.ctx&&!near&&id!=='datahall')||(!p.ctx&&camDist>650&&!MAIN.has(id)&&!p.el.classList.contains('active'))||(p.ctx&&near&&!/^d\d|norte/.test(id)&&p.v.length()>1600)){p.el.hidden=true;continue}
+  const near=camDist<1400;if(!on||(window.__tempoOculto&&window.__tempoOculto.has(id))||(!p.ctx&&!near&&id!=='datahall')||(!p.ctx&&camDist>650&&!MAIN.has(id)&&!p.el.classList.contains('active'))||(p.ctx&&near&&!/^d\d|norte/.test(id)&&p.v.length()>1600)){p.el.hidden=true;continue}
   v.copy(p.v).project(camera);if(v.z>1||v.x<-1.1||v.x>1.1||v.y<-1.1||v.y>1.1){p.el.hidden=true;continue}p.el.hidden=false;p.el.style.transform='translate('+((v.x+1)/2*w).toFixed(1)+'px,'+((1-v.y)/2*h).toFixed(1)+'px) translate(-50%,-100%)'}}
+
+// ---------- Linha do tempo: cada peça entra na etapa do plano de crescimento ----------
+{
+ const ETAPAS=[
+  {q:'Hoje',t:'Lavoura ao lado do aeroporto',x:'Nada é construído antes do contrato, da audiência pública e dos estudos de ruído e de água.',n:['0 MW']},
+  {q:'Meses 0 a 6',t:'Contrato e confiança',x:'Publicar o mapa, a matrícula e o laudo do terreno. Acordo de acionistas com o veto da cidade por escrito. Audiência pública e estudos antes da licença. Contrato de usina nova. O viveiro começa a produzir mudas.',n:['0 MW','viveiro']},
+  {q:'Meses 6 a 12',t:'Obra, com o verde na frente',x:'O morro de terra é feito com a terra da própria obra. Plantio do cinturão verde e da mata das nascentes. Cisternas, estação de reúso, linha e subestação.',n:['0 MW','árvores plantadas']},
+  {q:'Meses 12 a 18',t:'Liga a fase 1',x:'Data center com resfriamento líquido. Painel público ao vivo desde o primeiro dia. Galpão-piloto de tilápia, a primeira estufa, anel solar e baterias.',n:['10 MW','~10% do calor reaproveitado']},
+  {q:'Ano 2',t:'O calor vira negócio',x:'Secador de café e sementes com cooperativa, mais estufas com hortaliças para a merenda escolar e biodigestor fechando o ciclo.',n:['10 MW','meta de 20% do calor']},
+  {q:'Anos 3 a 5',t:'Cresce só com números',x:'As árvores já fazem sombra. Cada degrau até 30 MW só com ruído, água e energia auditados e usina nova equivalente.',n:['até 30 MW, degrau a degrau','meta de 30% do calor']}];
+ const ET={viveiro:1,berma:2,arvores:2,nasc1:2,nasc2:2,cisternas:2,bacia:2,substation:2,wetland:2,reuso:2,poco:2,piezo:2,incendio:2,portaria:2,tanques:2,visao:2,
+  datahall:3,coolers:3,gerador:3,bess:3,carport:3,solarAnel:3,agrivolt:3,tilapia:3,medidores:3,controle:3,doca:3,calor:3,
+  secador:4,biodigestor:4,caldeira:4};
+ const CRESCE=new Set(['arvores','nasc1','nasc2','berma']);
+ const FATOR=[.2,.2,.3,.5,.75,1];
+ // canos e fluxos de calor e água que cruzam o terreno: entram com a obra (água) e com a fase 1 (calor)
+ function porFaixa(k,o){if(k!=='calor'&&!(k==='agua'&&!o.isMesh))return 0;if(bx.max.x<-330||bx.min.x>330||bx.max.z<-260||bx.min.z>320)return 0;return k==='calor'?3:2}
+ function etapaDe(id,k,x){if(!id||!(id in ET)&&id!=='estufas')return 0;if(k==='cultivos'&&(id==='visao'||id==='arvores'))return 0;if(id==='estufas')return x>-100?3:4;return ET[id]}
+ const alvos=[];let pronto=false;
+ const v3=new THREE.Vector3(),m4=new THREE.Matrix4(),a4=new THREE.Matrix4(),b4=new THREE.Matrix4(),c4=new THREE.Matrix4(),bx=new THREE.Box3();
+ function classifica(){
+  scene.updateMatrixWorld(true);
+  ['base','arvores','calor','agua','energia','cultivos'].forEach(k=>G[k].traverse(o=>{
+   if(!o.isMesh&&!o.isLine&&!o.isPoints)return;
+   if(!o.isMesh){bx.setFromObject(o);if(bx.isEmpty())return;if(bx.max.x-bx.min.x>900||bx.max.z-bx.min.z>900)return;bx.getCenter(v3);const id=pickAt(v3.x,v3.z);const et=etapaDe(id,k,v3.x)||porFaixa(k,o);if(et>0)alvos.push({o,i:-1,et,linha:1});return}
+   if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);v3.setFromMatrixPosition(m4).applyMatrix4(o.matrixWorld);const id=pickAt(v3.x,v3.z);const et=etapaDe(id,k,v3.x);
+     if(et>0||(CRESCE.has(id)&&k==='arvores'))alvos.push({o,i,et,cr:CRESCE.has(id)&&k==='arvores',m:m4.clone(),lx:m4.elements[12],lz:m4.elements[14]})}}
+   else{bx.setFromObject(o);if(bx.isEmpty())return;const sx=bx.max.x-bx.min.x,sz=bx.max.z-bx.min.z;if(sx>900||sz>900)return;bx.getCenter(v3);const id=pickAt(v3.x,v3.z);const et=etapaDe(id,k,v3.x)||porFaixa(k,o);
+     if(et>0)alvos.push({o,i:-1,et,sy:o.scale.y,py:o.position.y,yb:o.position.y-(v3.y-bx.min.y)})}}));
+  // lavoura que ocupa o terreno hoje: some quando a obra começa
+  lav=new THREE.Group();const cores=[0x56702F,0x7E773C,0x48682F,0x6C8240,0x5E7536];let sd=7;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};
+  for(let x=-330;x<330;x+=110)for(let z=-230;z<310;z+=80){const m=new THREE.Mesh(new THREE.BoxGeometry(102,1,72),M(cores[Math.floor(r()*cores.length)]));m.position.set(x+51,.7,z+36);m.receiveShadow=true;lav.add(m)}
+  lav.visible=false;scene.add(lav);
+  pronto=true}
+ let lav=null;
+ const PIN_ET=id=>id==='visao'||id==='nasc1'||id==='nasc2'?0:id==='estufas'?3:(ET[id]||0);
+ let sf=5,alvo=5,raf=0;
+ function desenha(){const mudou=new Set();
+  for(const a of alvos){let p=Math.min(1,Math.max(0,sf-(a.et-1)));p=p*p*(3-2*p);if(a.et===0)p=1;
+   if(a.i<0){a.o.visible=p>.002;if(a.linha)continue;a.o.scale.y=a.sy*Math.max(p,.002);a.o.position.y=a.yb+(a.py-a.yb)*p;continue}
+   const f=a.cr?(FATOR[Math.floor(sf)]+(FATOR[Math.min(5,Math.floor(sf)+1)]-FATOR[Math.floor(sf)])*(sf-Math.floor(sf))):1;
+   if(p<=.002)m4.makeScale(0,0,0);
+   else{a4.makeTranslation(a.lx,0,a.lz);b4.makeScale(a.cr?f*p:1,a.cr?f*p:p,a.cr?f*p:1);c4.makeTranslation(-a.lx,0,-a.lz);m4.copy(a4).multiply(b4).multiply(c4).multiply(a.m)}
+   a.o.setMatrixAt(a.i,m4);mudou.add(a.o)}
+  mudou.forEach(o=>{o.instanceMatrix.needsUpdate=true});
+  if(lav){const q=Math.min(1,Math.max(0,2-sf));lav.visible=q>.002;lav.scale.y=Math.max(q,.002)}
+  const oc=new Set();if(sf<4.99)for(const id in pins){if(PIN_ET(id)>sf+.5)oc.add(id)}window.__tempoOculto=oc.size?oc:null}
+ let t0=0;function anima(t){const dt=t0?Math.min(.25,(t-t0)/1000):.016;t0=t;const d=alvo-sf;if(Math.abs(d)<.004){sf=alvo;desenha();raf=0;t0=0;return}sf+=Math.sign(d)*Math.min(Math.abs(d),dt*(Math.abs(d)>1.5?2.6:1.1));desenha();raf=requestAnimationFrame(anima)}
+ const R=document.getElementById('regua'),bt=document.getElementById('btn-tempo'),pass=document.getElementById('rg-pass'),play=document.getElementById('rg-play');
+ ETAPAS.forEach((e,i)=>{const b=document.createElement('button');b.type='button';b.textContent=e.q;b.addEventListener('click',()=>{parar();vaiPara(i)});pass.appendChild(b)});
+ let atual=5,timer=null;
+ function vaiPara(i){if(!pronto)classifica();atual=i;alvo=i;if(!raf)raf=requestAnimationFrame(anima);const e=ETAPAS[i];
+  document.getElementById('rg-q').textContent=(i?'Etapa '+i+' de 5 · ':'')+e.q;document.getElementById('rg-t').textContent=e.t;document.getElementById('rg-txt').textContent=e.x;
+  document.getElementById('rg-nums').innerHTML=e.n.map((t,k)=>'<span'+(k?' class="sim"':'')+'>'+t+'</span>').join('');
+  [...pass.children].forEach((b,k)=>{b.setAttribute('aria-pressed',k===i?'true':'false');b.classList.toggle('feito',k<i)})}
+ function parar(){clearTimeout(timer);timer=null;play.textContent='▶';play.setAttribute('aria-label','Ver o parque crescer')}
+ function tocar(){if(timer){parar();return}play.textContent='❚❚';play.setAttribute('aria-label','Pausar');let i=atual>=5?0:atual;vaiPara(i);
+  const passo=()=>{if(i>=5){parar();return}i++;vaiPara(i);timer=setTimeout(passo,3200)};timer=setTimeout(passo,i===0?2200:3200)}
+ play.addEventListener('click',tocar);
+ function abrir(comecar){if(typeof stopTour==='function')stopTour();openPlan(null);controls.autoRotate=false;R.hidden=false;wrap.classList.add('tempo');bt.setAttribute('aria-pressed','true');
+  flyTo([380,470,640],[0,0,40],1800);if(comecar){vaiPara(0);setTimeout(tocar,1900)}else vaiPara(atual)}
+ function fechar(){parar();R.hidden=true;wrap.classList.remove('tempo');bt.setAttribute('aria-pressed','false');if(pronto){alvo=5;atual=5;if(!raf)raf=requestAnimationFrame(anima)}}
+ bt.addEventListener('click',()=>{R.hidden?abrir(true):fechar()});
+ document.getElementById('rg-x').addEventListener('click',fechar);
+ document.getElementById('btn-tour').addEventListener('click',()=>{if(!R.hidden)fechar()});
+ window.ecoTempo={abrir,fechar,vaiPara,voar:(p,t,d)=>{controls.autoRotate=false;flyTo(p,t,d||0)},diag:()=>({alvos:alvos.length,sf,porEtapa:[0,1,2,3,4,5].map(e=>alvos.filter(x=>x.et===e).length),inst:alvos.filter(x=>x.i>=0).length})};
+}
 if(reduce){heatFlow(0);waterFlow(0)}
 requestAnimationFrame(frame);
 })();
@@ -2364,7 +2463,7 @@ function frame(){if(!running)return;requestAnimationFrame(frame);if(!renderer)re
 function setView(k){tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===k)));const cmp=k==='comparar';view.hidden=!cmp;mapGrid.hidden=k!=='mapa';const pv=document.getElementById('plano-view');if(pv)pv.hidden=k!=='plano';const gv=document.getElementById('gera-view');if(gv)gv.hidden=k!=='gera';
  if(cmp){if(!inited)init();if(!running){running=true;requestAnimationFrame(frame)}}else{running=false;window.dispatchEvent(new Event('resize'))}}
 tabs.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
-window.ecoSetView=setView;if(location.hash==='#maringa-gera')setView('gera');window.addEventListener('hashchange',()=>{if(location.hash==='#maringa-gera')setView('gera')});
+window.ecoSetView=setView;{const tg=document.getElementById('tempo-go');if(tg)tg.addEventListener('click',()=>{setView('mapa');document.querySelector('.page-tabs').scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>{if(window.ecoTempo)window.ecoTempo.abrir(true)},400)})}if(location.hash==='#maringa-gera')setView('gera');window.addEventListener('hashchange',()=>{if(location.hash==='#maringa-gera')setView('gera')});
 })();
 </script>
 <script>

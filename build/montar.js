@@ -28,6 +28,7 @@ const SITE = {
   mapa: { arq: 'mapa.html', titulo: 'Mapa 3D · Ecoparque Digital Maringá', desc: 'O terreno, as proteções e os planos de ruído, energia e água em 3D, com simuladores e comparação lado a lado com casos reais.' },
   documento: { arq: 'documento.html', titulo: 'Documento da live · Ecoparque Digital Maringá', desc: 'Cada crítica aos data centers com a resposta, os números, o exemplo de fora e o que Maringá aplica.' },
   estudo: { arq: 'estudo.html', titulo: 'Estudo econômico · Ecoparque Digital Maringá', desc: 'Quanto Maringá ganha com o data center, em reais: receita por ano, compras locais na obra e empregos.' },
+  painel: { arq: 'painel.html', titulo: 'Painel público · Ecoparque Digital Maringá', desc: 'Protótipo com dados simulados do painel que mostra ruído, água, energia e calor ao vivo, cada número ao lado do limite do contrato.' },
   autocritica: { arq: 'autocritica.html', titulo: 'Autocrítica · Ecoparque Digital Maringá', desc: 'A proposta revisada como faria um crítico bem informado: o que mudou da versão 1 e por quê.' },
 };
 function metaDe(id) {
@@ -52,7 +53,7 @@ nav.site .links a:hover{opacity:1;background:rgba(242,246,241,.08)}
 nav.site .links a[aria-current]{opacity:1;background:rgba(242,246,241,.14)}
 @media (max-width:640px){nav.site .in{flex-wrap:wrap;gap:.3rem}nav.site .links{width:100%;margin:0 -.6rem}}</style>`;
 function navPara(atual) {
-  const itens = [['./', 'Início'], ['mapa.html', 'Mapa 3D'], ['documento.html', 'Documento da live'], ['estudo.html', 'Estudo econômico'], ['autocritica.html', 'Autocrítica']];
+  const itens = [['./', 'Início'], ['mapa.html', 'Mapa 3D'], ['documento.html', 'Documento da live'], ['estudo.html', 'Estudo econômico'], ['painel.html', 'Painel'], ['autocritica.html', 'Autocrítica']];
   const links = itens.map(([h, t]) => `<a href="${h}"${h === atual ? ' aria-current="page"' : ''}>${t}</a>`).join('');
   return `${NAV_CSS}<nav class="site" aria-label="Páginas do Ecoparque"><div class="in"><a class="marca" href="./">${MARCA}<span>Ecoparque Digital Maringá</span></a><div class="links">${links}</div></div></nav>`;
 }
@@ -205,7 +206,7 @@ function montarMapa() {
   h = h.replace(/(Proposta cidadã · mapa 3D interativo · )\d{2}\/\d{2}\/\d{4}/, `$1atualizado em ${HOJE}`);
   if (h === antes) console.warn('AVISO: data do topo do mapa não encontrada');
   // abas com endereço próprio (#comparar, #plano, #maringa-gera), para mandar o link certo
-  const rota = `<script>(function(){var V={comparar:'comparar',plano:'plano','maringa-gera':'gera'};function vai(){var v=V[location.hash.slice(1)];if(v&&window.ecoSetView)window.ecoSetView(v)}if(document.readyState==='complete')setTimeout(vai,0);else window.addEventListener('load',vai);window.addEventListener('hashchange',vai);document.querySelectorAll('.page-tabs [data-view]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view,h=v==='mapa'?'':'#'+(v==='gera'?'maringa-gera':v);try{history.replaceState(null,'',location.pathname+h)}catch(e){}})})})();</script>`;
+  const rota = `<script>(function(){var V={comparar:'comparar',plano:'plano','maringa-gera':'gera'};function vai(){var h=location.hash.slice(1);if(h==='crescimento'&&window.ecoSetView&&window.ecoTempo){window.ecoSetView('mapa');setTimeout(function(){document.getElementById('scene-wrap').scrollIntoView({block:'center'});window.ecoTempo.abrir(true)},300);return}var v=V[h];if(v&&window.ecoSetView)window.ecoSetView(v)}if(document.readyState==='complete')setTimeout(vai,0);else window.addEventListener('load',vai);window.addEventListener('hashchange',vai);document.querySelectorAll('.page-tabs [data-view]').forEach(function(b){b.addEventListener('click',function(){var v=b.dataset.view,h=v==='mapa'?'':'#'+(v==='gera'?'maringa-gera':v);try{history.replaceState(null,'',location.pathname+h)}catch(e){}})})})();</script>`;
   h = h.replace(/<\/body>(?![\s\S]*<\/body>)/, `${rota}\n</body>`);
   return h;
 }
@@ -220,6 +221,8 @@ ${metaDe('inicio')}
 ${redir}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:ital,wght@0,400..700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <link rel="preload" as="image" href="img/historia/onde-fica.webp" imagesrcset="img/historia/onde-fica-800.webp 800w, img/historia/onde-fica.webp 1532w" imagesizes="100vw">
 </head><body>
 ${navPara('./')}
@@ -228,12 +231,27 @@ ${corpo}
 `;
 }
 
+function montarPainel() {
+  const corpo = fs.readFileSync(F('painel/corpo.html'), 'utf8').replace('{{DATA}}', HOJE);
+  return `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${SITE.painel.titulo}</title>
+${metaDe('painel')}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:ital,wght@0,400..700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+</head><body>
+${navPara('painel.html')}
+${corpo}
+</body></html>
+`;
+}
 const saidas = {
   'index.html': montarInicio(),
   'mapa.html': montarMapa(),
   'estudo.html': montarPagina('estudo', 'estudo.html'),
   'autocritica.html': montarPagina('autocritica', 'autocritica.html'),
   'documento.html': montarDocumento(),
+  'painel.html': montarPainel(),
 };
 for (const [arq, html] of Object.entries(saidas)) {
   if (/—/.test(html)) console.warn('AVISO: travessão em', arq);
