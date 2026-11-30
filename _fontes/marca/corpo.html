@@ -1,0 +1,147 @@
+<style>
+/* Marca e materiais: o símbolo, as cores, as letras e as imagens prontas para divulgar. Mesmos tons do site. */
+:root{
+  --bg:#F4F5EF;--surface:#FFFFFF;--fg:#16201A;--muted:#58635B;--line:#D9DED3;--verde:#2E6A42;--terra:#8E3B22;
+  --font-display:"Archivo","Arial Narrow",system-ui,sans-serif;--font-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--radius:14px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1411;--surface:#171E1A;--fg:#E5EAE3;--muted:#9BA69E;--line:#2A332D;--verde:#74B98A;--terra:#E0805C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1411;--surface:#171E1A;--fg:#E5EAE3;--muted:#9BA69E;--line:#2A332D;--verde:#74B98A;--terra:#E0805C;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--terra);text-underline-offset:2px}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--font-display);line-height:1.08;text-wrap:balance;margin:0}
+p{margin:0;text-wrap:pretty}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin:0 auto}
+.eyebrow{font-family:var(--font-mono);font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+header.topo{padding-block:clamp(2.4rem,6vw,4rem) 1rem;display:grid;gap:.8rem}
+header.topo h1{font-size:clamp(2rem,5vw,3.2rem);font-weight:880;font-stretch:108%}
+header.topo p{color:var(--muted);max-width:62ch}
+.sec{padding-block:clamp(2rem,5vw,3.4rem);border-top:1px solid var(--line)}
+.sec h2{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:850;margin:.3rem 0 .6rem}
+.sec>.wrap>p{color:var(--muted);max-width:66ch}
+.sim3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.sim3 figure{margin:0;border-radius:var(--radius);border:1px solid var(--line);overflow:hidden;display:grid;place-items:center;aspect-ratio:4/3;padding:1.4rem}
+.sim3 figure.esc{background:#121A15}.sim3 figure.cla{background:#F4F5EF}.sim3 figure.ver{background:#2E6A42}
+.sim3 figure img{width:100%;height:auto}
+.sim3 figure.so img{width:46%}
+.sim3 figcaption{font-size:.84rem;color:var(--muted);margin-top:.5rem}
+.cores{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.9rem;margin-top:1.4rem}
+.cor{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+.cor i{display:block;height:84px}
+.cor div{padding:.7rem .85rem;display:grid;gap:.15rem}
+.cor b{font-size:.95rem}
+.cor button{justify-self:start;font-family:var(--font-mono);font-size:.82rem;background:none;border:1px solid var(--line);color:var(--fg);border-radius:999px;padding:.12rem .55rem;cursor:pointer}
+.cor span{font-size:.82rem;color:var(--muted);line-height:1.4}
+.letras{display:grid;gap:1rem;margin-top:1.4rem}
+.letra{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem;align-items:baseline}
+.letra .amostra{font-size:clamp(1.5rem,4vw,2.4rem);line-height:1.15;grid-column:1/-1}
+.letra small{color:var(--muted);font-size:.86rem}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1.1rem;margin-top:1.4rem}
+.mat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:grid;grid-template-rows:auto 1fr;min-width:0}
+.mat .fig{background:#121A15;position:relative;aspect-ratio:1/1;overflow:hidden}
+.mat .fig img{position:absolute;inset:.8rem;width:calc(100% - 1.6rem);height:calc(100% - 1.6rem);object-fit:contain}
+.mat .bts{display:flex;flex-wrap:wrap;gap:.4rem}
+.mat div.t{padding:.8rem 1rem 1rem;display:grid;gap:.3rem;align-content:start}
+.mat h3{font-size:1.02rem;font-weight:800}
+.mat span{font-size:.84rem;color:var(--muted)}
+.mat a.baixar{justify-self:start;margin-top:.3rem;font-weight:700;font-size:.9rem;background:var(--verde);color:#fff;text-decoration:none;padding:.4rem .9rem;border-radius:999px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mat a.baixar{color:#0E1A12}}
+:root[data-theme="dark"] .mat a.baixar{color:#0E1A12}
+.regras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1.4rem}
+.regras div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1.3rem}
+.regras h3{font-size:1.05rem;margin-bottom:.5rem}
+.regras ul{margin:0;padding-left:1.1rem;display:grid;gap:.4rem;font-size:.95rem}
+footer.rodape{border-top:1px solid var(--line);padding-block:1.6rem 2.6rem;color:var(--muted);font-size:.86rem;display:grid;gap:.3rem}
+@media (max-width:760px){.sim3,.regras{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<main class="gutter">
+<div class="wrap">
+  <header class="topo">
+    <span class="eyebrow">Marca e materiais</span>
+    <h1>Para divulgar a proposta</h1>
+    <p>O símbolo, as cores, as letras e imagens prontas para o Instagram, o WhatsApp e a live. Pode baixar e compartilhar à vontade: todos os números são os mesmos do site, com as contas e as fontes no documento da live.</p>
+  </header>
+</div>
+
+<section class="sec" aria-labelledby="h-sim"><div class="wrap">
+  <span class="eyebrow">O símbolo</span>
+  <h2 id="h-sim">Três servidores e uma folha</h2>
+  <p>As três barras são os servidores, com as luzes acesas em amarelo. A folha sai de dentro deles: tecnologia que cresce junto com o verde. O nome vai sempre inteiro, Ecoparque Digital Maringá.</p>
+  <div class="sim3">
+    <div><figure class="esc"><img src="marca/logo-escuro.png" alt="Símbolo e nome sobre fundo escuro"></figure><figcaption>Sobre fundo escuro: o uso principal.</figcaption></div>
+    <div><figure class="cla"><img src="marca/logo-claro.png" alt="Símbolo e nome sobre fundo claro"></figure><figcaption>Sobre fundo claro.</figcaption></div>
+    <div><figure class="ver so"><img src="marca/simbolo.svg" alt="Só o símbolo"></figure><figcaption>Só o símbolo: foto de perfil e ícone.</figcaption></div>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-cor"><div class="wrap">
+  <span class="eyebrow">Cores</span>
+  <h2 id="h-cor">Verde de mata, terra de Maringá e a luz dos servidores</h2>
+  <p>Toque no código para copiar.</p>
+  <div class="cores">
+    <div class="cor"><i style="background:#121A15"></i><div><b>Noite</b><button data-c="#121A15">#121A15</button><span>Fundo principal, faixas e a barra do site.</span></div></div>
+    <div class="cor"><i style="background:#2E6A42"></i><div><b>Mata</b><button data-c="#2E6A42">#2E6A42</button><span>A cor do símbolo e dos botões.</span></div></div>
+    <div class="cor"><i style="background:#9FD8AE"></i><div><b>Folha</b><button data-c="#9FD8AE">#9FD8AE</button><span>A folha e os números bons sobre o escuro.</span></div></div>
+    <div class="cor"><i style="background:#F2C14E"></i><div><b>Luz</b><button data-c="#F2C14E">#F2C14E</button><span>Destaques curtos: etiquetas e "ao vivo".</span></div></div>
+    <div class="cor"><i style="background:#8E3B22"></i><div><b>Terra roxa</b><button data-c="#8E3B22">#8E3B22</button><span>Links e o que dizem os críticos (no claro).</span></div></div>
+    <div class="cor"><i style="background:#F4F5EF"></i><div><b>Papel</b><button data-c="#F4F5EF">#F4F5EF</button><span>Fundo das páginas de leitura.</span></div></div>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-let"><div class="wrap">
+  <span class="eyebrow">Letras</span>
+  <h2 id="h-let">Três famílias, todas gratuitas no Google Fonts</h2>
+  <div class="letras">
+    <div class="letra"><span class="amostra" style="font-family:var(--font-display);font-weight:880;font-stretch:108%">Data center sim, com garantias</span><b>Archivo, extranegrito e largo</b><small>Títulos e números grandes</small></div>
+    <div class="letra"><span class="amostra" style="font-family:var(--font-body)">Energia nova, quase sem água, nascentes protegidas.</span><b>Public Sans</b><small>Texto corrido</small></div>
+    <div class="letra"><span class="amostra" style="font-family:var(--font-mono);font-size:clamp(1.1rem,3vw,1.7rem)">~2,6 km · 0,05 L/kWh · 40 dB(A)</span><b>IBM Plex Mono</b><small>Etiquetas, unidades e endereços</small></div>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-mat"><div class="wrap">
+  <span class="eyebrow">Materiais prontos</span>
+  <h2 id="h-mat">Baixe e compartilhe</h2>
+  <p>Seis posts "O que dizem × o que é", um story com QR code, a capa da live e o símbolo. Tamanhos certos para cada rede.</p>
+  <div class="mats">
+    <div class="mat"><div class="fig"><img src="marca/post-agua.jpg" alt="Post sobre a água" loading="lazy"></div><div class="t"><h3>Post · Água</h3><span>1080 × 1350, feed do Instagram</span><a class="baixar" href="marca/post-agua.jpg" download>Baixar</a></div></div>
+    <div class="mat"><div class="fig"><img src="marca/post-energia.jpg" alt="Post sobre a energia" loading="lazy"></div><div class="t"><h3>Post · Energia</h3><span>1080 × 1350, feed do Instagram</span><a class="baixar" href="marca/post-energia.jpg" download>Baixar</a></div></div>
+    <div class="mat"><div class="fig"><img src="marca/post-calor.jpg" alt="Post sobre o calor" loading="lazy"></div><div class="t"><h3>Post · Calor</h3><span>1080 × 1350, feed do Instagram</span><a class="baixar" href="marca/post-calor.jpg" download>Baixar</a></div></div>
+    <div class="mat"><div class="fig"><img src="marca/post-barulho.jpg" alt="Post sobre o barulho" loading="lazy"></div><div class="t"><h3>Post · Barulho</h3><span>1080 × 1350, feed do Instagram</span><a class="baixar" href="marca/post-barulho.jpg" download>Baixar</a></div></div>
+    <div class="mat"><div class="fig"><img src="marca/post-dinheiro.jpg" alt="Post sobre o dinheiro" loading="lazy"></div><div class="t"><h3>Post · Dinheiro</h3><span>1080 × 1350, feed do Instagram</span><a class="baixar" href="marca/post-dinheiro.jpg" download>Baixar</a></div></div>
+    <div class="mat"><div class="fig"><img src="marca/post-tamanho.jpg" alt="Post sobre o tamanho" loading="lazy"></div><div class="t"><h3>Post · Tamanho</h3><span>1080 × 1350, feed do Instagram</span><a class="baixar" href="marca/post-tamanho.jpg" download>Baixar</a></div></div>
+    <div class="mat"><div class="fig"><img src="marca/story.jpg" alt="Story com QR code" loading="lazy"></div><div class="t"><h3>Story com QR code</h3><span>1080 × 1920, story e status do WhatsApp</span><a class="baixar" href="marca/story.jpg" download>Baixar</a></div></div>
+    <div class="mat"><div class="fig"><img src="marca/capa-live.jpg" alt="Capa da live" loading="lazy"></div><div class="t"><h3>Capa da live</h3><span>1920 × 1080, YouTube e transmissão</span><a class="baixar" href="marca/capa-live.jpg" download>Baixar</a></div></div>
+    <div class="mat"><div class="fig" style="background:#2E6A42"><img src="marca/perfil.png" alt="Foto de perfil" loading="lazy"></div><div class="t"><h3>Foto de perfil</h3><span>1080 × 1080, cabe no círculo</span><a class="baixar" href="marca/perfil.png" download>Baixar</a></div></div>
+    <div class="mat"><div class="fig"><img src="marca/logo-escuro.png" alt="Nome e símbolo" loading="lazy"></div><div class="t"><h3>Nome e símbolo</h3><span>PNG fundo escuro, PNG fundo claro e símbolo em SVG</span><div class="bts"><a class="baixar" href="marca/logo-escuro.png" download>Escuro</a><a class="baixar" href="marca/logo-claro.png" download>Claro</a><a class="baixar" href="marca/simbolo.svg" download>SVG</a></div></div></div>
+  </div>
+</div></section>
+
+<section class="sec" aria-labelledby="h-reg"><div class="wrap">
+  <span class="eyebrow">Cuidados</span>
+  <h2 id="h-reg">Para a proposta continuar confiável</h2>
+  <div class="regras">
+    <div><h3>Faça</h3><ul>
+      <li>Use os números exatamente como estão, com o "~" e as faixas.</li>
+      <li>Mande o link do site junto: lá estão as contas e as fontes.</li>
+      <li>Deixe espaço em volta do símbolo, pelo menos a largura de uma das barras.</li>
+    </ul></div>
+    <div><h3>Evite</h3><ul>
+      <li>Juntar o símbolo com marcas da prefeitura, da Maringá Data e Tecnologia ou de empresas: é uma proposta cidadã independente.</li>
+      <li>Arredondar ou trocar números, ou tirar o "estimado" e o "no máximo".</li>
+      <li>Mudar as cores do símbolo ou esticar a imagem.</li>
+    </ul></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="rodape gutter"><div class="wrap">
+  <p>Proposta cidadã independente. Não é documento da Prefeitura de Maringá, da Maringá Data e Tecnologia nem de nenhum investidor.</p>
+  <p>Para apresentar ao vivo, use o <a href="live.html">modo apresentação</a>. Atualizado em {{DATA}}.</p>
+</div></footer>
+
+<script>
+[].slice.call(document.querySelectorAll('.cor button')).forEach(function(b){b.addEventListener('click',function(){var c=b.dataset.c;function ok(){var t=b.textContent;b.textContent='copiado';setTimeout(function(){b.textContent=t},1200)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,function(){})}})});
+</script>

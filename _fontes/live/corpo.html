@@ -1,0 +1,509 @@
+<style>
+/* Modo apresentação da live: palco 16:9 que cabe em qualquer tela, um slide por vez.
+   Tudo medido em cqw (1% da largura do palco), então o slide é igual no notebook e no telão.
+   Só usa números que já estão publicados no site, com a fonte no documento da live. */
+:root{--bg:#0A0F0C;--tela:#121A15;--fg:#F2F6F1;--mut:#B9C6BC;--verde:#2E6A42;--menta:#9FD8AE;--sol:#F2C14E;--risco:#E0805C;--linha:rgba(242,246,241,.14);
+  --fd:"Archivo","Arial Narrow",system-ui,sans-serif;--fb:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:var(--fb);-webkit-font-smoothing:antialiased;overflow:hidden}
+.palco{position:fixed;inset:0;display:grid;place-items:center}
+.tela{position:relative;width:min(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;container-type:inline-size;overflow:hidden;background:var(--tela)}
+.s{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s .45s;padding:5cqw 6cqw;display:flex;flex-direction:column}
+.s.on{opacity:1;visibility:visible;transition:opacity .45s ease}
+.s>aside.nota{display:none}
+.bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.veu{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(10,15,12,.95) 0%,rgba(10,15,12,.82) 42%,rgba(10,15,12,.15) 82%),linear-gradient(0deg,rgba(10,15,12,.7),rgba(10,15,12,0) 40%)}
+.s>*:not(.bgimg):not(.veu):not(.ad):not(.ad-tit){position:relative;z-index:1}
+.olho{font-family:var(--fm);font-size:1.15cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--sol);margin:0 0 1.2cqw}
+h1,h2{font-family:var(--fd);font-weight:880;font-stretch:108%;line-height:1.02;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:6.2cqw}
+h2{font-size:3.6cqw;max-width:30ch}
+p{margin:0}
+.lead{font-size:1.9cqw;line-height:1.4;color:#D5DED6;max-width:52ch;margin-top:1.6cqw;text-wrap:pretty}
+.marca{display:flex;align-items:center;gap:1cqw;font-family:var(--fd);font-weight:800;font-size:1.5cqw}
+.marca svg{width:3cqw;height:3cqw}
+.rod{margin-top:auto;font-family:var(--fm);font-size:1cqw;color:var(--mut)}
+.meio{margin-block:auto}
+
+/* números grandes */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6cqw;margin-top:3cqw}
+.nums div{border-top:2px solid var(--menta);padding-top:1cqw}
+.nums b{display:block;font-family:var(--fd);font-weight:880;font-size:3.4cqw;line-height:1;font-variant-numeric:tabular-nums}
+.nums span{display:block;font-size:1.15cqw;line-height:1.35;color:var(--mut);margin-top:.6cqw}
+
+/* distância */
+.barras{display:grid;gap:2cqw;margin-top:3.2cqw;max-width:78cqw}
+.barra{display:grid;grid-template-columns:20cqw 1fr;gap:1.6cqw;align-items:center}
+.barra .r{font-size:1.5cqw;font-weight:700}
+.barra .r small{display:block;font-weight:400;font-size:1.05cqw;color:var(--mut)}
+.barra .b{height:3.2cqw;border-radius:0 .5cqw .5cqw 0;background:var(--risco);display:flex;align-items:center;justify-content:flex-end;padding-right:1cqw;font-family:var(--fm);font-size:1.25cqw;color:#1A0F0A;font-weight:500;min-width:7cqw}
+.barra.eco .b{background:var(--menta)}
+.obs{font-size:1.05cqw;color:var(--mut);margin-top:2cqw;max-width:80ch}
+
+/* seis casos */
+.casos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4cqw;margin-top:2.4cqw}
+.caso{background:rgba(242,246,241,.05);border:1px solid var(--linha);border-radius:1cqw;padding:1.4cqw 1.5cqw;display:grid;gap:.6cqw;align-content:start}
+.caso .tag{font-family:var(--fm);font-size:.95cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--risco)}
+.caso h3{font-family:var(--fd);font-size:1.6cqw;margin:0;font-weight:800}
+.caso p{font-size:1.15cqw;line-height:1.4;color:var(--mut)}
+.caso .em{font-size:1.2cqw;line-height:1.35;color:var(--fg);border-top:1px solid var(--linha);padding-top:.7cqw}
+.caso .em b{color:var(--menta);font-family:var(--fm);font-size:.9cqw;letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:.2cqw}
+
+/* o que dizem x o que é */
+.dz{display:grid;grid-template-columns:56fr 44fr;padding:0}
+.dz .txt{padding:5cqw 4cqw 4cqw 6cqw;display:flex;flex-direction:column;gap:1.4cqw;justify-content:center}
+.dz .fig{position:relative}
+.dz .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dz .fig::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--tela),rgba(18,26,21,0) 30%)}
+.dz .diz{font-size:2cqw;line-height:1.3;color:var(--mut)}
+.dz .diz s{text-decoration-color:var(--risco);text-decoration-thickness:.25cqw}
+.dz .diz small{display:block;font-family:var(--fm);font-size:1cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--risco);margin-bottom:.5cqw}
+.dz .e small{display:block;font-family:var(--fm);font-size:1cqw;letter-spacing:.1em;text-transform:uppercase;color:var(--menta);margin-bottom:.3cqw}
+.dz .e b{display:block;font-family:var(--fd);font-weight:880;font-stretch:108%;font-size:5.8cqw;line-height:1;color:var(--fg);font-variant-numeric:tabular-nums;white-space:nowrap}
+.dz .e p{font-size:1.6cqw;line-height:1.42;color:#D5DED6;margin-top:1cqw;max-width:40ch}
+
+/* quem decide */
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw;margin-top:3cqw}
+.tres div{background:rgba(242,246,241,.05);border:1px solid var(--linha);border-radius:1cqw;padding:2cqw}
+.tres b{display:block;font-family:var(--fd);font-weight:880;font-size:4.2cqw;line-height:1;color:var(--menta)}
+.tres strong{display:block;font-size:1.35cqw;margin-top:.5cqw}
+.tres p{font-size:1.25cqw;line-height:1.45;color:var(--mut);margin-top:1cqw}
+
+/* antes e depois */
+.ad{position:absolute;inset:0;--x:50%;z-index:0}
+.ad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ad .dep{clip-path:inset(0 0 0 var(--x))}
+.ad .fio{position:absolute;top:0;bottom:0;left:var(--x);width:.25cqw;background:var(--fg);transform:translateX(-50%);pointer-events:none}
+.ad .fio::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:4cqw;height:4cqw;border-radius:50%;background:var(--fg);color:var(--tela);display:grid;place-items:center;font-size:1.8cqw}
+.ad input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ad .rot{position:absolute;bottom:3cqw;font-family:var(--fm);font-size:1.2cqw;letter-spacing:.08em;text-transform:uppercase;background:rgba(10,15,12,.75);padding:.5cqw 1cqw;border-radius:.5cqw;pointer-events:none}
+.ad .rot.a{left:3cqw}.ad .rot.d{right:3cqw;color:var(--menta)}
+.ad-tit{position:absolute;left:0;right:0;top:0;padding:3.4cqw 6cqw 6cqw;background:linear-gradient(180deg,rgba(10,15,12,.88),rgba(10,15,12,0));pointer-events:none;z-index:2}
+.ad-tit h2{font-size:3cqw}
+.ad-tit p{font-size:1.2cqw;color:var(--mut);margin-top:.6cqw}
+
+/* etapas */
+.etapas{display:grid;grid-template-columns:repeat(5,1fr);gap:1cqw;margin-top:3cqw;counter-reset:e}
+.etapa{border-top:.35cqw solid var(--menta);padding-top:1cqw;display:grid;gap:.5cqw;align-content:start}
+.etapa .q{font-family:var(--fm);font-size:1.1cqw;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.etapa h3{margin:0;font-family:var(--fd);font-size:1.95cqw;font-weight:800;line-height:1.1}
+.etapa ul{margin:0;padding-left:1.2cqw;font-size:1.3cqw;line-height:1.4;color:#CFD8D1;display:grid;gap:.3cqw}
+.etapa .mw{font-family:var(--fm);font-size:1.15cqw;color:var(--sol);margin-top:.3cqw}
+.etapa:nth-child(1),.etapa:nth-child(2){border-top-color:var(--sol)}
+.cad{margin-top:auto;font-size:1.35cqw;line-height:1.45;color:#D5DED6;max-width:80ch;border-left:.3cqw solid var(--sol);padding-left:1.2cqw}
+
+/* dinheiro */
+.din{display:grid;grid-template-columns:1.25fr 1fr;gap:4cqw;margin-top:3cqw;align-items:start}
+.esc{display:grid;gap:2.2cqw}
+.esc .l{font-size:1.35cqw;color:var(--mut);margin-bottom:.6cqw}
+.esc .trilho{position:relative;height:3.4cqw;background:rgba(242,246,241,.06);border-radius:.5cqw}
+.esc .faixa{position:absolute;top:0;bottom:0;border-radius:.5cqw;background:var(--menta);display:flex;align-items:center;justify-content:center;font-family:var(--fm);font-weight:500;font-size:1.3cqw;color:#0E1A12}
+.esc .faixa.b{background:#6C8A72;color:var(--fg)}
+.esc .eixo{display:flex;justify-content:space-between;font-family:var(--fm);font-size:.95cqw;color:var(--mut)}
+.obra b{display:block;font-family:var(--fd);font-weight:880;font-size:4.2cqw;line-height:1;white-space:nowrap}
+.obra p{font-size:1.4cqw;line-height:1.45;color:var(--mut);margin-top:1cqw}
+
+/* Brasil e Maringá Gera */
+.br3{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4cqw;margin-top:3cqw}
+.br3 b{display:block;font-family:var(--fd);font-weight:880;font-size:6.4cqw;line-height:1;color:var(--fg)}
+.br3 strong{display:block;font-size:1.4cqw;margin-top:.6cqw}
+.br3 p{font-size:1.2cqw;line-height:1.45;color:var(--mut);margin-top:.6cqw}
+.gera b{display:block;font-family:var(--fd);font-weight:880;font-size:9cqw;line-height:1;color:var(--sol);margin-top:2.4cqw}
+.gera span{display:block;font-size:1.6cqw;color:#D5DED6;max-width:46ch;margin-top:.8cqw}
+
+/* fim */
+.fimg{display:grid;grid-template-columns:1fr auto;gap:5cqw;align-items:center;margin-block:auto}
+.qr{background:#F2F6F1;border-radius:1.2cqw;padding:1.4cqw;width:22cqw}
+.qr svg{display:block;width:100%;height:auto}
+.qr p{color:#121A15;font-family:var(--fm);font-size:1cqw;text-align:center;margin-top:.8cqw}
+.url{font-family:var(--fm);font-size:1.5cqw;color:var(--menta);margin-top:2cqw}
+
+/* controles */
+.ctl{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:rgba(10,15,12,.86);border:1px solid var(--linha);border-radius:999px;padding:5px;font-family:var(--fm);font-size:13px;z-index:10;transition:opacity .3s}
+.ctl button,.ctl a{background:none;border:0;color:var(--fg);font:inherit;padding:7px 12px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap}
+.ctl button:hover,.ctl a:hover{background:rgba(242,246,241,.1)}
+.ctl .pos{color:var(--mut);padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-height:520px),(max-width:700px){.ctl{font-size:11px;padding:3px;gap:2px}.ctl button,.ctl a{padding:5px 8px}.ctl #cheia,.ctl #abrenotas{display:none}}
+body.quieto .ctl{opacity:0;pointer-events:none}
+body.quieto{cursor:none}
+.prog{position:fixed;left:0;top:0;height:3px;background:var(--menta);z-index:10;transition:width .35s}
+[hidden]{display:none!important}
+.ajuda{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,15,12,.8);z-index:20}
+.ajuda div{background:var(--tela);border:1px solid var(--linha);border-radius:14px;padding:22px 26px;max-width:440px;font-size:15px;line-height:1.6}
+.ajuda kbd{font-family:var(--fm);background:rgba(242,246,241,.1);border-radius:5px;padding:1px 7px}
+.ajuda h3{font-family:var(--fd);margin:0 0 8px;font-size:20px}
+.ajuda button{margin-top:12px;background:var(--menta);color:#0E1A12;border:0;border-radius:999px;padding:8px 16px;font:600 14px var(--fb);cursor:pointer}
+.gira{display:none}
+@media (orientation:portrait) and (max-width:700px){.gira{display:block;position:fixed;top:max(12px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);font-family:var(--fm);font-size:12px;color:var(--mut);background:rgba(10,15,12,.86);padding:6px 12px;border-radius:999px;white-space:nowrap;z-index:10}}
+
+/* janela de notas de quem apresenta */
+body.notas{overflow:auto}
+body.notas .palco,body.notas .ctl,body.notas .prog,body.notas .gira{display:none}
+.np{display:none}
+body.notas .np{display:grid;grid-template-rows:auto 1fr auto;min-height:100dvh;padding:20px max(20px,env(safe-area-inset-left,0px)) 20px max(20px,env(safe-area-inset-right,0px));gap:16px;max-width:1100px;margin:0 auto}
+.np header{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--fm);font-size:14px;color:var(--mut);flex-wrap:wrap}
+.np .rel{font-size:28px;color:var(--fg);font-variant-numeric:tabular-nums}
+.np .corpo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+.np .agora h2{font-size:30px;max-width:none}
+.np .agora .olho{font-size:13px}
+.np .agora ul{font-size:21px;line-height:1.5;padding-left:1.2em;margin:14px 0 0;display:grid;gap:10px}
+.np .agora ul li::marker{color:var(--menta)}
+.np .prox{background:rgba(242,246,241,.05);border:1px solid var(--linha);border-radius:12px;padding:14px 16px}
+.np .prox small{font-family:var(--fm);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.np .prox p{font-family:var(--fd);font-size:20px;font-weight:800;margin-top:6px}
+.np footer{display:flex;gap:10px;flex-wrap:wrap}
+.np footer button{flex:1;min-width:140px;background:rgba(242,246,241,.08);border:1px solid var(--linha);color:var(--fg);font:600 18px var(--fb);padding:16px;border-radius:12px;cursor:pointer}
+.np footer button.p{background:var(--menta);color:#0E1A12;border-color:var(--menta)}
+@media (max-width:760px){.np .corpo{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){.s,.s.on{transition:none}.prog{transition:none}}
+</style>
+
+<div class="prog" id="prog"></div>
+<div class="gira">Gire o celular para ver maior</div>
+
+<div class="palco"><div class="tela" id="tela">
+
+<section class="s" data-t="Abertura">
+  <img class="bgimg" src="img/historia/onde-fica.webp" alt=""><div class="veu"></div>
+  <div class="marca">{{MARCA}}Ecoparque Digital Maringá</div>
+  <div class="meio">
+    <p class="olho">Proposta cidadã · Maringá, Paraná</p>
+    <h1>Data center sim,<br>com garantias</h1>
+    <p class="lead">O primeiro data center autossustentável e autogerenciável, em harmonia com a natureza, ao lado do aeroporto.</p>
+  </div>
+  <p class="rod">Proposta independente, feita por cidadãos. Não é documento da Prefeitura de Maringá, da Maringá Data e Tecnologia nem de nenhum investidor.</p>
+  <aside class="nota"><ul>
+    <li>Apresentar a proposta: um data center ao lado do aeroporto, com garantias escritas.</li>
+    <li>Deixar claro: é proposta cidadã independente, não é da prefeitura nem de investidor.</li>
+    <li>Tudo o que vai aparecer está no site, com as fontes.</li>
+  </ul></aside>
+</section>
+
+<section class="s" data-t="A ideia">
+  <img class="bgimg" src="img/historia/final.webp" alt=""><div class="veu"></div>
+  <div class="meio">
+    <p class="olho">A ideia</p>
+    <h2>No mundo, data centers criaram problemas. Em Maringá, o data center vira o exemplo.</h2>
+    <p class="lead">Cada crítica que apareceu lá fora tem aqui uma resposta medida e publicada ao vivo.</p>
+    <div class="nums">
+      <div><b>~2,6 km</b><span>até as casas mais próximas, em bairros de Paiçandu</span></div>
+      <div><b>&lt; 20 dB(A)</b><span>de ruído estimado na casa mais próxima; o contrato limita a 40</span></div>
+      <div><b>0,05 L/kWh</b><span>teto de água no ano, o limite da Lei do Redata; sem torre de água</span></div>
+      <div><b>10 MW</b><span>na fase 1, com teto de 30 MW no terreno</span></div>
+    </div>
+  </div>
+  <aside class="nota"><ul>
+    <li>Os quatro números que resumem tudo: distância, ruído, água e tamanho.</li>
+    <li>Ruído: menos de 20 dB(A) estimados na casa mais próxima; o contrato põe o limite em 40.</li>
+    <li>Água: teto de 0,05 litro por kWh, o limite da Lei do Redata. Sem torre de água.</li>
+  </ul></aside>
+</section>
+
+<section class="s" data-t="Longe das casas">
+  <p class="olho">Onde fica</p>
+  <h2>Ao lado do aeroporto, 13 vezes mais longe das casas</h2>
+  <div class="barras">
+    <div class="barra"><div class="r">Great Oak, Virgínia<small>zumbido desde 2022</small></div><div class="b" style="width:7.7%">~200 m</div></div>
+    <div class="barra"><div class="r">Chandler, Arizona<small>regras novas só em 2023</small></div><div class="b" style="width:30.8%">~800 m</div></div>
+    <div class="barra eco"><div class="r">Ecoparque Maringá<small>posição estimada</small></div><div class="b" style="width:100%">~2.600 m</div></div>
+  </div>
+  <p class="obs">Distâncias de Great Oak e Chandler segundo as reportagens citadas no mapa 3D, aba Comparar; a do Ecoparque, medida no OpenStreetMap. A prefeitura ainda não publicou o mapa do terreno: a posição é uma estimativa a partir dos documentos públicos.</p>
+  <aside class="nota"><ul>
+    <li>Great Oak: casas a ~200 m, zumbido desde 2022. Chandler: ~800 m.</li>
+    <li>Maringá: ~2,6 km até as casas mais próximas, em Paiçandu. Nenhuma moradia no mapa aberto num raio de 1,5 km.</li>
+    <li>Dizer que a posição é estimada: a prefeitura ainda não publicou o mapa do terreno.</li>
+  </ul></aside>
+</section>
+
+<section class="s" data-t="Seis casos de fora">
+  <p class="olho">O que deu errado lá fora</p>
+  <h2>Cada problema conhecido já tem resposta no contrato</h2>
+  <div class="casos">
+    <div class="caso"><span class="tag">Som</span><h3>Great Oak, Virgínia</h3><p>Zumbido grave e constante desde 2022. Casas a ~200 m.</p><p class="em"><b>Em Maringá</b>Casas a ~2.600 m, morro de terra, muro e cinturão verde</p></div>
+    <div class="caso"><span class="tag">Som</span><h3>Chandler, Arizona</h3><p>Zumbido do ar-condicionado industrial, pior à noite. Regras novas só em 2023.</p><p class="em"><b>Em Maringá</b>Estudo de ruído antes da licença, limite no contrato e medição pública</p></div>
+    <div class="caso"><span class="tag">Energia e ar</span><h3>Memphis, Tennessee</h3><p>Turbinas a gás no próprio terreno. Moradores relatam falta de ar e cheiro de gás.</p><p class="em"><b>Em Maringá</b>Sem gás: usina renovável nova contratada antes</p></div>
+    <div class="caso"><span class="tag">Rede elétrica</span><h3>Irlanda, região de Dublin</h3><p>22% da eletricidade do país em 2024. Novas ligações travadas desde 2021.</p><p class="em"><b>Em Maringá</b>7 a 8% do consumo da cidade na fase 1; teto de 30 MW</p></div>
+    <div class="caso"><span class="tag">Água</span><h3>Querétaro, México</h3><p>Aquífero em déficit, sem estudo de impacto e sem dados públicos de água.</p><p class="em"><b>Em Maringá</b>Circuito fechado, chuva primeiro, conta de água publicada</p></div>
+    <div class="caso"><span class="tag">Calor</span><h3>Estudo global de 2026</h3><p>Preprint estima ~2 °C a mais na superfície em volta de data centers de IA.</p><p class="em"><b>Em Maringá</b>Calor reaproveitado (10 a 30%), cinturão verde, casas a 2,6 km</p></div>
+  </div>
+  <aside class="nota"><ul>
+    <li>Os seis casos mais citados pelos críticos: barulho, gás, rede elétrica, água e calor.</li>
+    <li>Fontes: Potomac Local (jun/2025), Prefeitura de Chandler, Inside Climate News (jul/2025), CSO da Irlanda, Context (Thomson Reuters Foundation), arXiv 2603.20897.</li>
+    <li>O estudo do calor ainda não foi revisado por outros cientistas: dizer "preprint".</li>
+  </ul></aside>
+</section>
+
+<section class="s dz" data-t="Água">
+  <div class="txt">
+    <p class="diz"><small>O que dizem</small><s>vai gastar quase 1 milhão de litros por dia</s></p>
+    <div class="e"><small>O que é</small><b>~15 mil L/dia</b><p>no máximo, na média do ano: cerca de 45 vezes menos. O milhão vale para data center com torre de água, que aqui é proibida. O limite é 0,05 litro por kWh (Lei do Redata).</p></div>
+  </div>
+  <div class="fig"><img src="img/historia/agua.webp" alt="" loading="lazy"></div>
+  <aside class="nota"><ul>
+    <li>~15 mil litros por dia na média do ano, no máximo; de 7 a 23 m³ por dia conforme a estação.</li>
+    <li>Circuito fechado, sem torre de água. Chuva primeiro: ~20 mil m³ captáveis por ano.</li>
+    <li>Em racionamento, nada da rede vai para o resfriamento.</li>
+  </ul></aside>
+</section>
+
+<section class="s dz" data-t="Energia">
+  <div class="txt">
+    <p class="diz"><small>O que dizem</small><s>vai faltar luz e a conta vai subir</s></p>
+    <div class="e"><small>O que é</small><b>7 a 8%</b><p>do consumo médio de Maringá na fase 1, coberto por usina renovável nova contratada antes de ligar. Linha e subestação pagas pelo investidor. Teto de 30 MW.</p></div>
+  </div>
+  <div class="fig"><img src="img/historia/energia.webp" alt="" loading="lazy"></div>
+  <aside class="nota"><ul>
+    <li>Gás natural fica de fora. Usina nova contratada antes de ligar.</li>
+    <li>O estudo da Copel publicado antes da assinatura.</li>
+    <li>No Brasil o gargalo é a fila da transmissão, não a falta de energia.</li>
+  </ul></aside>
+</section>
+
+<section class="s dz" data-t="Calor">
+  <div class="txt">
+    <p class="diz"><small>O que dizem</small><s>vai esquentar a cidade</s></p>
+    <div class="e"><small>O que é</small><b>~0,01%</b><p>do sol que cai sobre o município: é o calor que o data center joga no ar. As casas estão a 2,6 km, e parte do calor vira peixe, hortaliça e café.</p></div>
+  </div>
+  <div class="fig"><img src="img/historia/calor.webp" alt="" loading="lazy"></div>
+  <aside class="nota"><ul>
+    <li>~10% do calor reaproveitado no início, meta de 30%.</li>
+    <li>Tilápia em galpões fechados, estufas com hortaliças para a merenda, secador de grãos e café.</li>
+  </ul></aside>
+</section>
+
+<section class="s dz" data-t="Barulho">
+  <div class="txt">
+    <p class="diz"><small>O que dizem</small><s>ninguém vai dormir</s></p>
+    <div class="e"><small>O que é</small><b>~19 dB(A)</b><p>nas casas de Paiçandu, a 2,6 km: mais baixo que um sussurro. O contrato limita a 40 dB(A), medido ao vivo, inclusive o zumbido grave.</p></div>
+  </div>
+  <div class="fig"><img src="img/historia/silencio.webp" alt="" loading="lazy"></div>
+  <aside class="nota"><ul>
+    <li>Morro de terra de 6 m com árvores nos lados norte e oeste.</li>
+    <li>Medição também em dB(C) para o zumbido grave, com monitores públicos na divisa.</li>
+    <li>No site, "E na sua casa?" mostra a distância e o ruído de qualquer endereço.</li>
+  </ul></aside>
+</section>
+
+<section class="s dz" data-t="Dinheiro">
+  <div class="txt">
+    <p class="diz"><small>O que dizem</small><s>só o investidor ganha</s></p>
+    <div class="e"><small>O que é</small><b>R$ 17 a 38 mi</b><p>por ano ficam em Maringá com as cláusulas certas, mais R$ 58 a 116 milhões na obra. E a cidade é sócia, pela Maringá Data e Tecnologia, com veto nas decisões estratégicas.</p></div>
+  </div>
+  <div class="fig"><img src="img/historia/terreno.webp" alt="" loading="lazy"></div>
+  <aside class="nota"><ul>
+    <li>Sem cláusulas especiais: R$ 9 a 22 milhões por ano. Com energia regional, compras locais e contrapartida: R$ 17 a 38 milhões.</li>
+    <li>Estimativas em faixas; as contas estão no estudo econômico.</li>
+  </ul></aside>
+</section>
+
+<section class="s dz" data-t="Tamanho">
+  <div class="txt">
+    <p class="diz"><small>O que dizem</small><s>um data center gasta o mesmo que 200 mil casas</s></p>
+    <div class="e"><small>O que é</small><b>10 MW</b><p>de servidores na fase 1, 12 a 14 MW no total. O número das 200 mil casas circula sem fonte localizada e se refere a um data center de 232 MW.</p></div>
+  </div>
+  <div class="fig"><img src="img/historia/pista.webp" alt="" loading="lazy"></div>
+  <aside class="nota"><ul>
+    <li>10 MW de servidores na fase 1; teto de 30 MW no terreno.</li>
+    <li>Cada degrau seguinte só vem com os números auditados do anterior.</li>
+  </ul></aside>
+</section>
+
+<section class="s" data-t="Quem decide">
+  <p class="olho">Quem decide</p>
+  <h2>Maringá é sócia e tem poder de veto</h2>
+  <p class="lead">O investidor privado controla o negócio e banca a obra, estimada em R$ 1,4 bilhão. A cidade entra pela Maringá Data e Tecnologia, a empresa pública criada para isso.</p>
+  <div class="tres">
+    <div><b>R$ 20 mi</b><strong>de capital da cidade, no máximo</strong><p>Sócia minoritária, com aportes de até R$ 20 milhões em quatro anos (Lei municipal 12.281/2026), R$ 10 milhões deles para o projeto técnico.</p></div>
+    <div><b>Veto</b><strong>nas decisões estratégicas</strong><p>A prefeitura prevê o direito de veto nos contratos da sociedade. Como sócia, a cidade também recebe a sua parte do resultado.</p></div>
+    <div><b>Por escrito</b><strong>o que esta proposta pede</strong><p>Que o acordo de acionistas seja publicado e diga que o veto vale para ruído, água, energia e cada degrau de crescimento.</p></div>
+  </div>
+  <p class="rod">Fonte: GMC Online.</p>
+  <aside class="nota"><ul>
+    <li>A prefeitura "prevê" o veto: por isso o pedido é publicar o acordo de acionistas.</li>
+    <li>O veto precisa cobrir ruído, água, energia e cada degrau, e dizer quanto do resultado volta para a cidade.</li>
+  </ul></aside>
+</section>
+
+<section class="s" data-t="Como vai ficar" style="padding:0">
+  <div class="ad" id="ad">
+    <img src="img/antes-depois/aerea-antes.webp" alt="O terreno hoje, lavoura" loading="lazy">
+    <img class="dep" src="img/antes-depois/aerea-depois.webp" alt="O mesmo lugar em 5 anos, com o parque" loading="lazy">
+    <div class="fio"></div>
+    <span class="rot a">Hoje</span><span class="rot d">Em 5 anos</span>
+    <input type="range" min="0" max="100" value="50" aria-label="Comparar hoje e em 5 anos">
+  </div>
+  <div class="ad-tit"><p class="olho">Como vai ficar</p><h2>Hoje é lavoura. Em 5 anos, um parque com o verde na frente</h2><p>Imagens do mapa 3D desta proposta, na posição estimada do terreno. É uma ilustração do plano, não um projeto de engenharia.</p></div>
+  <aside class="nota"><ul>
+    <li>Arrastar a barra devagar, da esquerda para a direita.</li>
+    <li>Para mostrar etapa por etapa: abrir o mapa 3D na linha do tempo (botão abaixo, "Mapa 3D").</li>
+  </ul></aside>
+</section>
+
+<section class="s" data-t="Etapa por etapa">
+  <p class="olho">Crescimento programado</p>
+  <h2>Etapa por etapa, o verde vem primeiro</h2>
+  <div class="etapas">
+    <div class="etapa"><span class="q">Meses 0 a 6</span><h3>Contrato e confiança</h3><ul><li>Mapa, matrícula e laudo do terreno publicados</li><li>Acordo de acionistas publicado, com o veto da cidade</li><li>Audiência pública e estudos antes da licença</li></ul><span class="mw">0 MW</span></div>
+    <div class="etapa"><span class="q">Meses 6 a 12</span><h3>Obra, com o verde na frente</h3><ul><li>Morro de terra com a terra da obra</li><li>Cinturão verde e nascentes</li><li>Cisternas, reúso, linha e subestação</li></ul><span class="mw">0 MW</span></div>
+    <div class="etapa"><span class="q">Meses 12 a 18</span><h3>Liga a fase 1</h3><ul><li>Resfriamento líquido</li><li>Painel público desde o primeiro dia</li><li>Tilápia e a primeira estufa</li></ul><span class="mw">10 MW · ~10% do calor</span></div>
+    <div class="etapa"><span class="q">Ano 2</span><h3>O calor vira negócio</h3><ul><li>Secador de grãos e café com cooperativa</li><li>Hortaliças para a merenda</li><li>Biodigestor</li></ul><span class="mw">Meta de 20% do calor</span></div>
+    <div class="etapa"><span class="q">Anos 3 a 5</span><h3>Cresce só com números</h3><ul><li>Degraus até 30 MW, cada um auditado</li><li>Centro de visitantes e trilha das nascentes</li></ul><span class="mw">Até 30 MW · 30% do calor</span></div>
+  </div>
+  <p class="cad">Cada degrau tem cadeado. Para passar dos 10 MW, o anterior precisa mostrar ruído, água e energia auditados, e uma usina nova equivalente precisa estar contratada.</p>
+  <aside class="nota"><ul>
+    <li>Nada liga antes do contrato, da audiência pública e das árvores plantadas.</li>
+    <li>Cadeado: cada degrau só abre com os números do anterior auditados.</li>
+  </ul></aside>
+</section>
+
+<section class="s" data-t="Quanto fica em Maringá">
+  <p class="olho">Estudo econômico</p>
+  <h2>Quanto fica em Maringá, em reais</h2>
+  <div class="din">
+    <div class="esc">
+      <div><p class="l">Por ano, sem cláusulas especiais</p><div class="trilho"><div class="faixa b" style="left:22.5%;width:32.5%">R$ 9 a 22 mi</div></div></div>
+      <div><p class="l">Por ano, com energia regional, compras locais e contrapartida anual</p><div class="trilho"><div class="faixa" style="left:42.5%;width:52.5%">R$ 17 a 38 mi</div></div></div>
+      <div class="eixo"><span>R$ 0</span><span>10</span><span>20</span><span>30</span><span>40 mi</span></div>
+    </div>
+    <div class="obra"><p class="l" style="font-size:1.35cqw;color:var(--mut);margin-bottom:.6cqw">Durante a obra</p><b>R$ 58 a 116 mi</b><p>para empresas da região. Por isso as cláusulas de compras e contratação local importam mais na construção.</p></div>
+  </div>
+  <p class="rod">Estimativas em faixas, com as contas e as fontes no estudo econômico. O que faz a diferença são as cláusulas do contrato.</p>
+  <aside class="nota"><ul>
+    <li>A diferença entre as duas faixas são as cláusulas: energia regional, compras locais e contrapartida.</li>
+    <li>Só a contrapartida de 1% devolve os R$ 20 milhões da cidade em 2 a 4 anos (modelo de nuvem e IA) ou 15 a 20 anos (aluguel de espaço).</li>
+  </ul></aside>
+</section>
+
+<section class="s" data-t="No Brasil">
+  <p class="olho">No Brasil</p>
+  <h2>Os parecidos com o Ecoparque já usam circuito fechado</h2>
+  <div class="br3">
+    <div><b>169</b><strong>data centers mapeados no Brasil, 5 no Paraná</strong><p>132 já operando (Maravalley, agosto de 2026).</p></div>
+    <div><b>0</b><strong>casos de falta de água ou de luz</strong><p>causada por data center já funcionando no Brasil. As queixas que existem são sobre projetos de 300 MW a 1 GW, no papel ou em obra.</p></div>
+    <div><b>38 GW</b><strong>em pedidos de ligação à rede</strong><p>O problema real no Brasil não é faltar energia, é a fila da transmissão (ministro de Minas e Energia, junho de 2026). Os 10 MW do Ecoparque são um pedido pequeno.</p></div>
+  </div>
+  <aside class="nota"><ul>
+    <li>Nenhuma falta de água ou de luz causada por data center em operação no Brasil.</li>
+    <li>As queixas são sobre projetos de 300 MW a 1 GW, no papel ou em obra.</li>
+  </ul></aside>
+</section>
+
+<section class="s" data-t="Maringá Gera">
+  <img class="bgimg" src="img/historia/energia.webp" alt="" loading="lazy"><div class="veu"></div>
+  <div class="meio gera">
+    <p class="olho">Energia cidadã · nome provisório do programa</p>
+    <h2>Maringá Gera</h2>
+    <p class="lead">Maringá já é uma cidade solar. O programa transforma essa força em usinas de cooperativas e empresas da região que vendem energia ao data center por contrato, com o dinheiro ficando com quem mora aqui.</p>
+    <b>320,6 MW</b><span>de energia solar já instalados em Maringá, a 2ª cidade do Paraná em energia solar (dados abertos da ANEEL)</span>
+  </div>
+  <aside class="nota"><ul>
+    <li>Nome do programa é provisório.</li>
+    <li>Detalhes e opções de preço na aba "Energia cidadã" do mapa 3D.</li>
+  </ul></aside>
+</section>
+
+<section class="s" data-t="Encerramento">
+  <img class="bgimg" src="img/historia/final.webp" alt="" loading="lazy"><div class="veu"></div>
+  <div class="marca">{{MARCA}}Ecoparque Digital Maringá</div>
+  <div class="fimg">
+    <div>
+      <p class="olho">A proposta em uma frase</p>
+      <h1 style="font-size:5.2cqw">Data center sim, com essas garantias</h1>
+      <p class="lead">Energia nova, quase sem água, nascentes protegidas, silêncio para os vizinhos e um painel público que qualquer pessoa confere no celular.</p>
+      <p class="url">aldenquesada.github.io/ecoparque-digital-maringa</p>
+    </div>
+    <div class="qr">{{QR}}<p>Aponte a câmera e veja tudo</p></div>
+  </div>
+  <p class="rod">Proposta cidadã independente. Todas as contas e fontes estão no site.</p>
+  <aside class="nota"><ul>
+    <li>Deixar o QR na tela por alguns segundos.</li>
+    <li>Convidar a abrir "E na sua casa?" no site e conferir a própria distância.</li>
+  </ul></aside>
+</section>
+
+</div></div>
+
+<nav class="ctl" aria-label="Controles da apresentação">
+  <button id="ant" aria-label="Slide anterior">‹</button>
+  <span class="pos" id="pos">1 / 1</span>
+  <button id="prx" aria-label="Próximo slide">›</button>
+  <button id="cheia" title="Tela cheia (F)">⛶ Tela cheia</button>
+  <button id="abrenotas" title="Abre as notas numa janela separada (N)">Notas</button>
+  <a href="mapa.html#crescimento" target="_blank" rel="noopener" title="Abre o mapa 3D numa aba nova">Mapa 3D ↗</a>
+  <button id="aj" aria-label="Atalhos do teclado">?</button>
+</nav>
+
+<div class="ajuda" id="ajuda" hidden><div>
+  <h3>Como apresentar</h3>
+  <p><kbd>→</kbd> ou <kbd>espaço</kbd> avança, <kbd>←</kbd> volta, <kbd>F</kbd> tela cheia, <kbd>N</kbd> abre as notas numa janela separada, <kbd>Home</kbd> e <kbd>End</kbd> vão ao primeiro e ao último.</p>
+  <p>Compartilhe só esta aba na live e deixe as notas na outra tela: as duas andam juntas. No celular, deslize para o lado.</p>
+  <button id="fechaaj">Entendi</button>
+</div></div>
+
+<div class="np" id="np">
+  <header><span>Notas de quem apresenta · <span id="npos"></span></span><span class="rel" id="rel">00:00</span><button id="zera" style="background:none;border:1px solid var(--linha);color:var(--mut);border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer">Zerar tempo</button></header>
+  <div class="corpo">
+    <div class="agora"><p class="olho" id="nolho">Agora</p><h2 id="ntit"></h2><div id="ntxt"></div></div>
+    <div class="prox"><small>Próximo</small><p id="nprx"></p></div>
+  </div>
+  <footer><button id="nant">‹ Voltar</button><button class="p" id="nprxb">Avançar ›</button></footer>
+</div>
+
+<script>
+(function(){
+  var S=[].slice.call(document.querySelectorAll('.s')),N=S.length,i=-1,bc=null;
+  var notas=location.hash==='#notas';
+  try{bc=new BroadcastChannel('eco-live')}catch(e){}
+  if(notas)document.body.classList.add('notas');
+  function $(id){return document.getElementById(id)}
+  function ir(k,deFora){
+    k=Math.max(0,Math.min(N-1,k));if(k===i)return;i=k;
+    S.forEach(function(s,j){s.classList.toggle('on',j===k);s.setAttribute('aria-hidden',j===k?'false':'true')});
+    $('pos').textContent=(k+1)+' / '+N;$('prog').style.width=((k+1)/N*100)+'%';
+    if(!notas){try{history.replaceState(null,'','#'+(k+1))}catch(e){}}
+    [k+1,k+2].forEach(function(j){if(S[j])[].slice.call(S[j].querySelectorAll('img[loading="lazy"]')).forEach(function(im){im.loading='eager'})});
+    if(bc&&!deFora)bc.postMessage({i:k});
+    pinta();
+  }
+  function pinta(){
+    var s=S[i],nx=S[i+1];
+    $('npos').textContent='slide '+(i+1)+' de '+N;
+    $('ntit').textContent=s.dataset.t;
+    var n=s.querySelector('aside.nota');$('ntxt').innerHTML=n?n.innerHTML:'';
+    $('nprx').textContent=nx?nx.dataset.t:'Fim da apresentação';
+  }
+  if(bc)bc.onmessage=function(e){var d=e.data||{};if(typeof d.i==='number')ir(d.i,true);if(d.pede&&!notas&&bc)bc.postMessage({i:i})};
+  var h=parseInt((location.hash||'').slice(1),10);ir(isNaN(h)?0:h-1,true);
+  if(notas&&bc)bc.postMessage({pede:1});
+
+  function prox(){ir(i+1)}function ant(){ir(i-1)}
+  $('prx').onclick=prox;$('ant').onclick=ant;$('nprxb').onclick=prox;$('nant').onclick=ant;
+  function cheia(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen().catch(function(){})}else if(d.requestFullscreen){d.requestFullscreen().catch(function(){})}}
+  function abreNotas(){window.open('live.html#notas','eco-notas','width=980,height=720')}
+  $('cheia').onclick=cheia;$('abrenotas').onclick=abreNotas;
+  $('aj').onclick=function(){$('ajuda').hidden=false};$('fechaaj').onclick=function(){$('ajuda').hidden=true};
+  document.addEventListener('keydown',function(e){
+    if(e.target&&e.target.type==='range')return;
+    if(e.metaKey||e.ctrlKey||e.altKey)return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();prox()}
+    else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();ant()}
+    else if(k==='Home'){ir(0)}else if(k==='End'){ir(N-1)}
+    else if(!notas&&(k==='f'||k==='F'))cheia();
+    else if(!notas&&(k==='n'||k==='N'))abreNotas();
+    else if(k==='?')$('ajuda').hidden=!$('ajuda').hidden;
+    else if(k==='Escape')$('ajuda').hidden=true;
+  });
+  // deslizar no celular
+  var x0=null;$('tela').addEventListener('pointerdown',function(e){if(e.target.type==='range')return;x0=e.clientX});
+  $('tela').addEventListener('pointerup',function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>50){dx<0?prox():ant()}});
+  // antes e depois
+  var ad=$('ad');if(ad){var rg=ad.querySelector('input');rg.addEventListener('input',function(){ad.style.setProperty('--x',rg.value+'%')})}
+  // controles somem quando o mouse para
+  var t=null;function acorda(){document.body.classList.remove('quieto');clearTimeout(t);t=setTimeout(function(){if(!$('ajuda').hidden)return;document.body.classList.add('quieto')},2600)}
+  if(!notas){['mousemove','pointerdown','keydown'].forEach(function(ev){document.addEventListener(ev,acorda)});acorda()}
+  // relógio das notas
+  var t0=Date.now();$('zera').onclick=function(){t0=Date.now()};
+  if(notas)setInterval(function(){var s=Math.floor((Date.now()-t0)/1000);$('rel').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500);
+})();
+</script>

@@ -29,6 +29,8 @@ const SITE = {
   documento: { arq: 'documento.html', titulo: 'Documento da live · Ecoparque Digital Maringá', desc: 'Cada crítica aos data centers com a resposta, os números, o exemplo de fora e o que Maringá aplica.' },
   estudo: { arq: 'estudo.html', titulo: 'Estudo econômico · Ecoparque Digital Maringá', desc: 'Quanto Maringá ganha com o data center, em reais: receita por ano, compras locais na obra e empregos.' },
   painel: { arq: 'painel.html', titulo: 'Painel público · Ecoparque Digital Maringá', desc: 'Protótipo com dados simulados do painel que mostra ruído, água, energia e calor ao vivo, cada número ao lado do limite do contrato.' },
+  live: { arq: 'live.html', titulo: 'Apresentação · Ecoparque Digital Maringá', desc: 'A proposta em 17 slides para apresentar ao vivo: tela cheia, setas do teclado e notas numa janela separada.' },
+  marca: { arq: 'marca.html', titulo: 'Marca e materiais · Ecoparque Digital Maringá', desc: 'O símbolo, as cores, as letras e as imagens prontas para divulgar a proposta nas redes e no WhatsApp.' },
   autocritica: { arq: 'autocritica.html', titulo: 'Autocrítica · Ecoparque Digital Maringá', desc: 'A proposta revisada como faria um crítico bem informado: o que mudou da versão 1 e por quê.' },
 };
 function metaDe(id) {
@@ -245,6 +247,43 @@ ${corpo}
 </body></html>
 `;
 }
+// QR em SVG, feito aqui (sem serviço de fora)
+function qrSvg(texto) {
+  const QR = require(path.join(DEPS, 'qrcode'));
+  const q = QR.create(texto, { errorCorrectionLevel: 'M' });
+  const n = q.modules.size, d = q.modules.data, m = 2;
+  let dd = '';
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (d[y * n + x]) dd += `M${x + m} ${y + m}h1v1h-1z`;
+  return `<svg viewBox="0 0 ${n + 2 * m} ${n + 2 * m}" shape-rendering="crispEdges" role="img" aria-label="QR code do site"><path d="${dd}" fill="#121A15"/></svg>`;
+}
+const FONTES_LINK = `<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Public+Sans:ital,wght@0,400..700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">`;
+function montarLive() {
+  const corpo = fs.readFileSync(F('live/corpo.html'), 'utf8').split('{{MARCA}}').join(MARCA).replace('{{QR}}', qrSvg(BASE));
+  return `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${SITE.live.titulo}</title>
+${metaDe('live')}
+${FONTES_LINK}
+<link rel="preload" as="image" href="img/historia/onde-fica.webp">
+</head><body>
+${corpo}
+</body></html>
+`;
+}
+function montarMarca() {
+  const corpo = fs.readFileSync(F('marca/corpo.html'), 'utf8').split('{{MARCA}}').join(MARCA).replace('{{DATA}}', HOJE);
+  return `<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>${SITE.marca.titulo}</title>
+${metaDe('marca')}
+${FONTES_LINK}
+</head><body>
+${navPara('marca.html')}
+${corpo}
+</body></html>
+`;
+}
 const saidas = {
   'index.html': montarInicio(),
   'mapa.html': montarMapa(),
@@ -252,7 +291,9 @@ const saidas = {
   'autocritica.html': montarPagina('autocritica', 'autocritica.html'),
   'documento.html': montarDocumento(),
   'painel.html': montarPainel(),
+  'live.html': montarLive(),
 };
+if (fs.existsSync(F('marca/corpo.html'))) saidas['marca.html'] = montarMarca();
 for (const [arq, html] of Object.entries(saidas)) {
   if (/—/.test(html)) console.warn('AVISO: travessão em', arq);
   if (/claude\.ai\/artifact/.test(html)) throw new Error('sobrou link claude.ai em ' + arq);
